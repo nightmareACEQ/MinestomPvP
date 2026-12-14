@@ -78,7 +78,7 @@ public class PvPClient implements ClientModInitializer {
             return ActionResult.PASS;
         });
         ClientTickEvents.END_CLIENT_TICK.register(this::onTick);
-        HudRenderCallback.EVENT.register((drawContext, tickDelta) -> HudManager.render(drawContext, tickDelta));
+        HudRenderCallback.EVENT.register((drawContext, tickCounter) -> HudManager.render(drawContext, tickCounter.getTickDelta(false)));
 
         LOGGER.info("PvPClient initialized ({} modules)", moduleManager.getModules().size());
     }

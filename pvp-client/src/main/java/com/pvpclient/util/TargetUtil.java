@@ -35,7 +35,7 @@ public final class TargetUtil {
 
     private static Comparator<PlayerEntity> comparatorFor(String mode, ClientPlayerEntity player) {
         return switch (mode) {
-            case "Lowest Health" -> Comparator.comparingDouble(LivingEntity::getHealth)
+            case "Lowest Health" -> Comparator.comparingDouble((PlayerEntity candidate) -> candidate.getHealth())
                     .thenComparingDouble(candidate -> candidate.distanceTo(player));
             case "Crosshair" -> Comparator.comparingDouble(candidate -> angleTo(player, candidate));
             default -> Comparator.comparingDouble(candidate -> candidate.distanceTo(player));

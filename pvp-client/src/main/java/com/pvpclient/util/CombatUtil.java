@@ -111,7 +111,7 @@ public final class CombatUtil {
         if (player == null) {
             return 0.0;
         }
-        double damage = player.getAttributeValue(net.minecraft.entity.attribute.EntityAttributes.ATTACK_DAMAGE);
+        double damage = player.getAttributeValue(net.minecraft.entity.attribute.EntityAttributes.GENERIC_ATTACK_DAMAGE);
         int sharpness = EnchantUtil.getLevel(player.getMainHandStack(), net.minecraft.enchantment.Enchantments.SHARPNESS);
         damage += 1.0 + 0.5 * sharpness;
         return damage;

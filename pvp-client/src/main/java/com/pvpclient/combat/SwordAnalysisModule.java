@@ -39,8 +39,8 @@ public class SwordAnalysisModule extends Module {
         if (!holdingSword) {
             return;
         }
-        damage = player.getAttributeValue(net.minecraft.entity.attribute.EntityAttributes.ATTACK_DAMAGE);
-        speed = player.getAttributeValue(net.minecraft.entity.attribute.EntityAttributes.ATTACK_SPEED);
+        damage = player.getAttributeValue(net.minecraft.entity.attribute.EntityAttributes.GENERIC_ATTACK_DAMAGE);
+        speed = player.getAttributeValue(net.minecraft.entity.attribute.EntityAttributes.GENERIC_ATTACK_SPEED);
         sharpness = EnchantUtil.sharpness(held);
         fireAspect = EnchantUtil.fireAspect(held);
         sweepingEdge = EnchantUtil.getLevel(held, net.minecraft.enchantment.Enchantments.SWEEPING_EDGE);

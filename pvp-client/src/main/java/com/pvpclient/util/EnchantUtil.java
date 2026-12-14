@@ -4,7 +4,7 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.Enchantments;
-import net.minecraft.enchantment.ItemEnchantments;
+import net.minecraft.component.type.ItemEnchantmentsComponent;
 import net.minecraft.item.ItemStack;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;
@@ -29,9 +29,9 @@ public final class EnchantUtil {
         if (entry.isEmpty()) {
             return 0;
         }
-        ItemEnchantments enchantments = stack.get(DataComponentTypes.ENCHANTMENTS);
+        ItemEnchantmentsComponent enchantments = stack.get(DataComponentTypes.ENCHANTMENTS);
         if (enchantments == null) {
-            enchantments = ItemEnchantments.EMPTY;
+            enchantments = ItemEnchantmentsComponent.DEFAULT;
         }
         return enchantments.getLevel(entry.get());
     }
