@@ -57,7 +57,24 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Transfer the built jar through check annotations
+  transfer:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk_group: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - name: Download built jar
+        uses: actions/download-artifact@v4
+        with:
+          name: pvpclient-fabric-1.0.0
+          path: jar
+
+      - name: Expose jar chunks for download transfer
         shell: bash
+        env:
+          CHUNK_GROUP: ${{ matrix.chunk_group }}
         run: |
-          base64 -w0 pvp-client/build/libs/pvpclient-1.0.0.jar | fold -w 20000 | awk '{ printf "::notice title=PVPCJ_%03d::%s\n", NR - 1, $0 }'
+          base64 -w0 jar/pvpclient-1.0.0.jar | fold -w 3000 | sed -n "$((CHUNK_GROUP * 10 + 1)),$((CHUNK_GROUP * 10 + 10))p" | awk -v group="$CHUNK_GROUP" '{ printf "::notice title=PVPCJ_%02d_%03d::%s\n", group, group * 10 + NR - 1, $0 }'
+
