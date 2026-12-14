@@ -6,7 +6,7 @@ import com.pvpclient.module.ModuleCategory;
 import com.pvpclient.potion.PotionTracker;
 import com.pvpclient.setting.BooleanSetting;
 import com.pvpclient.setting.NumberSetting;
-import net.minecraft.client.Minecraft;
+import net.minecraft.client.MinecraftClient;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -24,7 +24,7 @@ public final class PotionWarningsModule extends Module {
     private final Set<String> warned = new HashSet<>();
 
     public PotionWarningsModule() { super("PotionWarnings", "Per-effect potion expiration warnings", ModuleCategory.PLAYER); }
-    @Override protected void onTick(Minecraft client) {
+    @Override protected void onTick(MinecraftClient client) {
         for (PotionTracker.EffectInfo effect : PotionTracker.get().getCurrentEffects()) {
             int threshold = threshold(effect.displayName());
             if (threshold <= 0) continue;

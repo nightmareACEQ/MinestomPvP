@@ -4,9 +4,9 @@ import com.pvpclient.PvPClient;
 import com.pvpclient.config.Theme;
 import com.pvpclient.misc.NotificationsModule;
 import com.pvpclient.util.RenderUtil;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.font.TextRenderer;
+import net.minecraft.client.gui.DrawContext;
 
 import java.util.Deque;
 
@@ -25,9 +25,9 @@ public class NotificationsHud extends HudElement {
     }
 
     @Override
-    public void render(GuiGraphics context) {
-        Minecraft client = Minecraft.getInstance();
-        Font textRenderer = client.textRenderer;
+    public void render(DrawContext context) {
+        MinecraftClient client = MinecraftClient.getInstance();
+        TextRenderer textRenderer = client.textRenderer;
         Theme theme = PvPClient.getInstance().getConfigManager().getTheme();
         NotificationsModule module = module();
         if (module == null) {

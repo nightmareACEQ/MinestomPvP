@@ -4,7 +4,7 @@ import com.pvpclient.PvPClient;
 import com.pvpclient.module.Module;
 import com.pvpclient.module.ModuleCategory;
 import com.pvpclient.setting.StringSetting;
-import net.minecraft.client.Minecraft;
+import net.minecraft.client.MinecraftClient;
 
 /** Profile switch action; profile path sanitization is enforced by ConfigManager. */
 public final class ProfileManagerModule extends Module {
@@ -22,7 +22,7 @@ public final class ProfileManagerModule extends Module {
         }
         setEnabled(false);
     }
-    @Override protected void onTick(Minecraft client) { }
+    @Override protected void onTick(MinecraftClient client) { }
     public String status() { return status; }
     @Override public String getStatusText() { return status(); }
 }

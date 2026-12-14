@@ -5,10 +5,10 @@ import com.pvpclient.module.ModuleCategory;
 import com.pvpclient.setting.BooleanSetting;
 import com.pvpclient.util.CombatState;
 import com.pvpclient.util.EnchantUtil;
-import net.minecraft.client.Minecraft;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.entity.EquipmentSlot;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.item.ItemStack;
 
 /**
  * Target equipment awareness: armor pieces, durability, Protection levels and
@@ -25,7 +25,7 @@ public class EquipmentAwarenessModule extends Module {
     }
 
     @Override
-    protected void onTick(Minecraft client) {
+    protected void onTick(MinecraftClient client) {
         LivingEntity target = CombatState.get().getTarget();
         if (target == null) {
             summary = "No target";

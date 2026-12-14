@@ -5,7 +5,7 @@ import com.pvpclient.hud.HudManager;
 import com.pvpclient.module.Module;
 import com.pvpclient.module.ModuleCategory;
 import com.pvpclient.setting.NumberSetting;
-import net.minecraft.client.Minecraft;
+import net.minecraft.client.MinecraftClient;
 
 /** Reusable control for independently enabling a registered HUD element. */
 public class HudControlModule extends Module {
@@ -25,7 +25,7 @@ public class HudControlModule extends Module {
     }
 
     @Override
-    protected void onTick(Minecraft client) {
+    protected void onTick(MinecraftClient client) {
         HudElement element = HudManager.get(elementId);
         if (element == null) { status = "HUD element not registered"; return; }
         element.setScale(scale.getFloat());

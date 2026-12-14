@@ -4,11 +4,11 @@ import com.pvpclient.module.Module;
 import com.pvpclient.module.ModuleCategory;
 import com.pvpclient.setting.BooleanSetting;
 import com.pvpclient.util.CombatState;
-import net.minecraft.client.Minecraft;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.entity.EquipmentSlot;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
 
 /**
  * Shield status detection: is the target blocking, how long have they been
@@ -28,7 +28,7 @@ public class ShieldStatusModule extends Module {
     }
 
     @Override
-    protected void onTick(Minecraft client) {
+    protected void onTick(MinecraftClient client) {
         LivingEntity target = CombatState.get().getTarget();
         if (target == null) {
             targetBlocking = false;

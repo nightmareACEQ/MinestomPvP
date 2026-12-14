@@ -5,7 +5,7 @@ import com.pvpclient.module.ModuleCategory;
 import com.pvpclient.setting.ColorSetting;
 import com.pvpclient.setting.ModeSetting;
 import com.pvpclient.setting.NumberSetting;
-import net.minecraft.client.Minecraft;
+import net.minecraft.client.MinecraftClient;
 
 import java.util.List;
 
@@ -17,7 +17,7 @@ public final class CustomCrosshairModule extends Module {
     private final NumberSetting thickness = registerSetting(new NumberSetting("Thickness", "Line thickness", 1, 1, 4, 1));
     private final ColorSetting color = registerSetting(new ColorSetting("Color", "Crosshair ARGB color", 0xFFE879F9));
     public CustomCrosshairModule() { super("CustomCrosshair", "Draw a configurable crosshair overlay (vanilla crosshair remains enabled)", ModuleCategory.RENDER); }
-    @Override protected void onTick(Minecraft client) { }
+    @Override protected void onTick(MinecraftClient client) { }
     public String getShape() { return shape.getValue(); }
     public int getSize() { return size.getInt(); }
     public int getGap() { return gap.getInt(); }

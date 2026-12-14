@@ -92,7 +92,7 @@ public class KitManager {
 
     public Kit createKitFromCurrentLoadout(String name, String description) {
         Map<String, Integer> items = new LinkedHashMap<>();
-        var client = net.minecraft.client.Minecraft.getInstance();
+        var client = net.minecraft.client.MinecraftClient.getInstance();
         if (client.player != null) {
             var inventory = client.player.getInventory();
             for (int i = 0; i < inventory.size(); i++) {

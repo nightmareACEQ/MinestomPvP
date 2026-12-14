@@ -4,7 +4,7 @@ import com.pvpclient.module.Module;
 import com.pvpclient.module.ModuleCategory;
 import com.pvpclient.setting.ColorSetting;
 import com.pvpclient.util.CombatState;
-import net.minecraft.client.Minecraft;
+import net.minecraft.client.MinecraftClient;
 
 /**
  * Shield disable indicator: shows DISABLED / BLOCKING / OPEN with a
@@ -26,7 +26,7 @@ public class ShieldIndicatorModule extends Module {
     }
 
     @Override
-    protected void onTick(Minecraft client) {
+    protected void onTick(MinecraftClient client) {
         boolean disabled = CombatState.get().getLastAxeHitMs() > 0
                 && System.currentTimeMillis() - CombatState.get().getLastAxeHitMs() < 1600
                 && !CombatState.get().isTargetBlocking();

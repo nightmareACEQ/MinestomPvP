@@ -2,7 +2,7 @@ package com.pvpclient.hud;
 
 import com.pvpclient.PvPClient;
 import com.pvpclient.render.CustomCrosshairModule;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.DrawContext;
 
 /** Configurable geometric crosshair overlay drawn at the center of the screen. */
 public final class CustomCrosshairHud extends HudElement {
@@ -12,7 +12,7 @@ public final class CustomCrosshairHud extends HudElement {
         var module = client == null ? null : client.getModuleManager().getByName("CustomCrosshair");
         return module instanceof CustomCrosshairModule crosshair && crosshair.isEnabled();
     }
-    @Override public void render(GuiGraphics context) {
+    @Override public void render(DrawContext context) {
         var instance = PvPClient.getInstance();
         if (instance == null) return;
         var candidate = instance.getModuleManager().getByName("CustomCrosshair");

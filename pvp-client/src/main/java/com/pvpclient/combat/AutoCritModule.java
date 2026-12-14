@@ -7,10 +7,10 @@ import com.pvpclient.setting.ModeSetting;
 import com.pvpclient.setting.NumberSetting;
 import com.pvpclient.util.CombatState;
 import com.pvpclient.util.CombatUtil;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.network.protocol.game.ServerboundMovePlayerPacket;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.network.packet.c2s.play.PlayerMoveC2SPacket;
 
 import java.util.List;
 
@@ -44,8 +44,8 @@ public class AutoCritModule extends Module {
     }
 
     @Override
-    protected void onTick(Minecraft client) {
-        LocalPlayer player = client.player;
+    protected void onTick(MinecraftClient client) {
+        ClientPlayerEntity player = client.player;
         if (player == null || client.world == null) return;
         if (queuedTarget == null) return;
         if (!isEnabled() || queuedTarget.isRemoved() || queuedTarget.getHealth() <= 0
@@ -62,7 +62,7 @@ public class AutoCritModule extends Module {
             replayingAttack = true;
             try {
                 client.interactionManager.attackEntity(player, target);
-                player.swingHand(net.minecraft.world.InteractionHand.MAIN_HAND);
+                player.swingHand(net.minecraft.util.Hand.MAIN_HAND);
             } finally {
                 replayingAttack = false;
                 restoreSprint(player);
@@ -71,8 +71,8 @@ public class AutoCritModule extends Module {
     }
 
     /** Returns true only when the vanilla attack should be delayed for a jump. */
-    public boolean onAttackAttempt(Minecraft client, LivingEntity target) {
-        LocalPlayer player = client.player;
+    public boolean onAttackAttempt(MinecraftClient client, LivingEntity target) {
+        ClientPlayerEntity player = client.player;
         if (!isEnabled() || replayingAttack || player == null || target == null || client.world == null) return false;
         if (onlyWithSword.getValue() && !isCritWeapon(player)) return false;
         if (requireTarget.getValue() && target.distanceTo(player) > 4.5) return false;
@@ -97,37 +97,37 @@ public class AutoCritModule extends Module {
     protected void onDisable() {
         queuedTarget = null;
         replayingAttack = false;
-        restoreSprint(Minecraft.getInstance().player);
+        restoreSprint(MinecraftClient.getInstance().player);
     }
 
-    private void restoreSprint(LocalPlayer player) {
+    private void restoreSprint(ClientPlayerEntity player) {
         if (resumeSprint && player != null && clientForwardHeld()) player.setSprinting(true);
         resumeSprint = false;
     }
 
     private boolean clientForwardHeld() {
-        Minecraft client = Minecraft.getInstance();
+        MinecraftClient client = MinecraftClient.getInstance();
         return client.options != null && client.options.forwardKey.isPressed();
     }
 
-    private boolean isCritWeapon(LocalPlayer player) {
+    private boolean isCritWeapon(ClientPlayerEntity player) {
         var item = player.getMainHandStack().getItem();
-        return item == net.minecraft.world.item.Items.NETHERITE_SWORD
-                || item == net.minecraft.world.item.Items.DIAMOND_SWORD
-                || item == net.minecraft.world.item.Items.IRON_SWORD
-                || item == net.minecraft.world.item.Items.STONE_SWORD
-                || item == net.minecraft.world.item.Items.MACE;
+        return item == net.minecraft.item.Items.NETHERITE_SWORD
+                || item == net.minecraft.item.Items.DIAMOND_SWORD
+                || item == net.minecraft.item.Items.IRON_SWORD
+                || item == net.minecraft.item.Items.STONE_SWORD
+                || item == net.minecraft.item.Items.MACE;
     }
 
-    private void sendCritPackets(LocalPlayer player) {
+    private void sendCritPackets(ClientPlayerEntity player) {
         double y = player.getY();
-        player.networkHandler.sendPacket(new ServerboundMovePlayerPacket.PositionAndOnGround(
+        player.networkHandler.sendPacket(new PlayerMoveC2SPacket.PositionAndOnGround(
                 player.getX(), y + 0.0625, player.getZ(), false));
-        player.networkHandler.sendPacket(new ServerboundMovePlayerPacket.PositionAndOnGround(
+        player.networkHandler.sendPacket(new PlayerMoveC2SPacket.PositionAndOnGround(
                 player.getX(), y, player.getZ(), false));
-        player.networkHandler.sendPacket(new ServerboundMovePlayerPacket.PositionAndOnGround(
+        player.networkHandler.sendPacket(new PlayerMoveC2SPacket.PositionAndOnGround(
                 player.getX(), y + 0.011, player.getZ(), false));
-        player.networkHandler.sendPacket(new ServerboundMovePlayerPacket.PositionAndOnGround(
+        player.networkHandler.sendPacket(new PlayerMoveC2SPacket.PositionAndOnGround(
                 player.getX(), y, player.getZ(), false));
     }
 

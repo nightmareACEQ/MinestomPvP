@@ -5,10 +5,10 @@ import com.pvpclient.module.ModuleCategory;
 import com.pvpclient.setting.BooleanSetting;
 import com.pvpclient.setting.NumberSetting;
 import com.pvpclient.setting.StringSetting;
-import net.minecraft.client.Minecraft;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.sound.SoundEvent;
+import net.minecraft.text.Text;
+import net.minecraft.util.Identifier;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
@@ -18,8 +18,8 @@ import java.util.Deque;
  * titles), optional sounds, per-category toggles.
  */
 public class NotificationsModule extends Module {
-    private static final SoundEvent NOTIFY_SOUND = SoundEvent.of(ResourceLocation.of("minecraft:ui.button.click"));
-    private static final SoundEvent WARNING_SOUND = SoundEvent.of(ResourceLocation.of("minecraft:block.note_block.bass"));
+    private static final SoundEvent NOTIFY_SOUND = SoundEvent.of(Identifier.of("minecraft:ui.button.click"));
+    private static final SoundEvent WARNING_SOUND = SoundEvent.of(Identifier.of("minecraft:block.note_block.bass"));
 
     private final BooleanSetting showModuleToggles = registerSetting(
             new BooleanSetting("Module toggles", "Notify when modules are enabled/disabled", true));
@@ -34,7 +34,7 @@ public class NotificationsModule extends Module {
     private final NumberSetting durationSeconds = registerSetting(
             new NumberSetting("Duration", "Seconds each notification stays visible", 4, 1, 15, 0.5));
     private final StringSetting prefix = registerSetting(
-            new StringSetting("Prefix", "Component shown before every notification", "PvPClient", 32));
+            new StringSetting("Prefix", "Text shown before every notification", "PvPClient", 32));
 
     private final Deque<Notification> notifications = new ArrayDeque<>();
 
@@ -53,12 +53,12 @@ public class NotificationsModule extends Module {
         while (notifications.size() > maxVisible.getInt()) {
             notifications.removeFirst();
         }
-        Minecraft client = Minecraft.getInstance();
+        MinecraftClient client = MinecraftClient.getInstance();
         if (playSounds.getValue() && client.player != null) {
             client.player.playSound(warning ? WARNING_SOUND : NOTIFY_SOUND, 0.4f, warning ? 0.8f : 1.0f);
         }
         if (client.player != null) {
-            client.player.sendMessage(Component.literal("[" + prefix.getValue() + "] " + title + ": " + message), false);
+            client.player.sendMessage(Text.literal("[" + prefix.getValue() + "] " + title + ": " + message), false);
         }
     }
 

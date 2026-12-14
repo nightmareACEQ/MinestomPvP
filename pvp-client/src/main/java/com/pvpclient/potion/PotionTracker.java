@@ -1,9 +1,9 @@
 package com.pvpclient.potion;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.entity.effect.StatusEffectCategory;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -38,20 +38,20 @@ public final class PotionTracker {
     private final List<String> newlyExpired = new ArrayList<>();
     private List<EffectInfo> currentEffects = List.of();
 
-    public void tick(Minecraft client) {
-        LocalPlayer player = client.player;
+    public void tick(MinecraftClient client) {
+        ClientPlayerEntity player = client.player;
         if (player == null) {
             currentEffects = List.of();
             return;
         }
-        Collection<MobEffectInstance> effects = player.getStatusEffects();
+        Collection<StatusEffectInstance> effects = player.getStatusEffects();
         List<EffectInfo> infos = new ArrayList<>();
         Map<String, Integer> seen = new LinkedHashMap<>();
-        for (MobEffectInstance instance : effects) {
+        for (StatusEffectInstance instance : effects) {
             String key = instance.getTranslationKey();
             String display = displayName(key);
             infos.add(new EffectInfo(key, display, instance.getAmplifier(), instance.getDuration(),
-                    instance.getEffectType().value().getCategory() == MobEffectCategory.HARMFUL));
+                    instance.getEffectType().value().getCategory() == StatusEffectCategory.HARMFUL));
             seen.put(key, instance.getDuration());
             firstSeenMs.putIfAbsent(key, System.currentTimeMillis());
         }

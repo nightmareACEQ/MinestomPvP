@@ -6,8 +6,8 @@ import com.pvpclient.setting.BooleanSetting;
 import com.pvpclient.setting.NumberSetting;
 import com.pvpclient.util.CombatState;
 import com.pvpclient.util.CombatUtil;
-import net.minecraft.client.Minecraft;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.entity.LivingEntity;
 
 /**
  * Cobweb target detection: alerts when the target becomes trapped, tracks
@@ -28,7 +28,7 @@ public class CobwebDetectModule extends Module {
     }
 
     @Override
-    protected void onTick(Minecraft client) {
+    protected void onTick(MinecraftClient client) {
         LivingEntity target = CombatState.get().getTarget();
         boolean trapped = target != null && client.world != null && CombatUtil.isInCobweb(client.world, target);
         if (trapped && !wasTrapped) {

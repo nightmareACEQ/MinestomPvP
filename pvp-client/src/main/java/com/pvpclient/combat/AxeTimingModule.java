@@ -4,8 +4,8 @@ import com.pvpclient.module.Module;
 import com.pvpclient.module.ModuleCategory;
 import com.pvpclient.setting.NumberSetting;
 import com.pvpclient.util.CombatState;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.network.ClientPlayerEntity;
 
 /**
  * Axe timing: attack cooldown for axes (slower than swords), shield-disable
@@ -24,8 +24,8 @@ public class AxeTimingModule extends Module {
     }
 
     @Override
-    protected void onTick(Minecraft client) {
-        LocalPlayer player = client.player;
+    protected void onTick(MinecraftClient client) {
+        ClientPlayerEntity player = client.player;
         if (player == null) {
             return;
         }

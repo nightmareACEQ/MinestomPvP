@@ -4,7 +4,7 @@ import com.pvpclient.module.Module;
 import com.pvpclient.module.ModuleCategory;
 import com.pvpclient.setting.BooleanSetting;
 import com.pvpclient.setting.NumberSetting;
-import net.minecraft.client.Minecraft;
+import net.minecraft.client.MinecraftClient;
 
 /** Shared movement telemetry with a feature-specific measurement per module. */
 public class MovementInsightModule extends Module {
@@ -23,7 +23,7 @@ public class MovementInsightModule extends Module {
     }
 
     @Override
-    protected void onTick(Minecraft client) {
+    protected void onTick(MinecraftClient client) {
         var player = client.player;
         if (player == null) { summary = "Waiting for player"; return; }
         boolean forward = client.options.forwardKey.isPressed();

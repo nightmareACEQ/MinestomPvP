@@ -5,7 +5,7 @@ import com.pvpclient.module.ModuleCategory;
 import com.pvpclient.setting.BooleanSetting;
 import com.pvpclient.setting.ColorSetting;
 import com.pvpclient.setting.NumberSetting;
-import net.minecraft.client.Minecraft;
+import net.minecraft.client.MinecraftClient;
 
 /** Configuration for the compact target HUD. */
 public final class TargetHudModule extends Module {
@@ -16,7 +16,7 @@ public final class TargetHudModule extends Module {
     private final BooleanSetting showDistance = registerSetting(new BooleanSetting("Show distance", "Draw distance and status", true));
 
     public TargetHudModule() { super("TargetHud", "Compact target health, armor, distance and status panel", ModuleCategory.RENDER); }
-    @Override protected void onTick(Minecraft client) { }
+    @Override protected void onTick(MinecraftClient client) { }
     public NumberSetting getWidth() { return width; }
     public NumberSetting getHeight() { return height; }
     public ColorSetting getAccent() { return accent; }

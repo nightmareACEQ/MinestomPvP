@@ -5,9 +5,9 @@ import com.pvpclient.config.Theme;
 import com.pvpclient.player.PotionTimerModule;
 import com.pvpclient.potion.PotionTracker;
 import com.pvpclient.util.RenderUtil;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.font.TextRenderer;
+import net.minecraft.client.gui.DrawContext;
 
 import java.util.Comparator;
 import java.util.List;
@@ -28,9 +28,9 @@ public class PotionTimerHud extends HudElement {
     }
 
     @Override
-    public void render(GuiGraphics context) {
-        Minecraft client = Minecraft.getInstance();
-        Font textRenderer = client.textRenderer;
+    public void render(DrawContext context) {
+        MinecraftClient client = MinecraftClient.getInstance();
+        TextRenderer textRenderer = client.textRenderer;
         Theme theme = PvPClient.getInstance().getConfigManager().getTheme();
         PotionTimerModule module = module();
         if (module == null) {

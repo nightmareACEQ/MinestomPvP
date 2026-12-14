@@ -5,11 +5,11 @@ import com.pvpclient.module.ModuleCategory;
 import com.pvpclient.setting.BooleanSetting;
 import com.pvpclient.setting.NumberSetting;
 import com.pvpclient.util.CombatState;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
 
 /**
  * Auto shield disable: when the target is blocking, switches to an axe in the
@@ -31,8 +31,8 @@ public class AutoShieldDisableModule extends Module {
     }
 
     @Override
-    protected void onTick(Minecraft client) {
-        LocalPlayer player = client.player;
+    protected void onTick(MinecraftClient client) {
+        ClientPlayerEntity player = client.player;
         if (player == null) {
             return;
         }
@@ -69,7 +69,7 @@ public class AutoShieldDisableModule extends Module {
         return !stack.isEmpty() && stack.getItem().toString().contains("axe");
     }
 
-    private int findAxe(LocalPlayer player) {
+    private int findAxe(ClientPlayerEntity player) {
         for (int i = 0; i < 9; i++) {
             ItemStack stack = player.getInventory().getStack(i);
             if (stack.isOf(Items.NETHERITE_AXE) || stack.isOf(Items.DIAMOND_AXE)
@@ -82,7 +82,7 @@ public class AutoShieldDisableModule extends Module {
 
     @Override
     protected void onDisable() {
-        var player = Minecraft.getInstance().player;
+        var player = MinecraftClient.getInstance().player;
         if (switched && player != null && previousSlot >= 0) player.getInventory().selectedSlot = previousSlot;
         switched = false;
         previousSlot = -1;

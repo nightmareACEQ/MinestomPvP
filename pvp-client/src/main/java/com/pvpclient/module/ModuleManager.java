@@ -5,7 +5,7 @@ import com.pvpclient.misc.*;
 import com.pvpclient.movement.*;
 import com.pvpclient.player.*;
 import com.pvpclient.render.*;
-import net.minecraft.client.Minecraft;
+import net.minecraft.client.MinecraftClient;
 
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -161,14 +161,14 @@ public class ModuleManager {
         return results;
     }
 
-    public void tick(Minecraft client) {
+    public void tick(MinecraftClient client) {
         for (Module module : modules) {
             module.tick(client);
         }
     }
 
     /** Edge-triggered custom module hotkeys, polled once per client tick. */
-    public void tickKeybinds(Minecraft client) {
+    public void tickKeybinds(MinecraftClient client) {
         if (client.getWindow() == null) return;
         for (Module module : modules) {
             int key = module.getKeybind().getValue();

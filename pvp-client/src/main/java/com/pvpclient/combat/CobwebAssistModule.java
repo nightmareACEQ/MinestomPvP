@@ -5,10 +5,10 @@ import com.pvpclient.module.ModuleCategory;
 import com.pvpclient.setting.BooleanSetting;
 import com.pvpclient.setting.NumberSetting;
 import com.pvpclient.util.CombatState;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.core.BlockPos;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.util.math.BlockPos;
 
 /**
  * Cobweb placement assistance: highlights the best placement block (target
@@ -28,8 +28,8 @@ public class CobwebAssistModule extends Module {
     }
 
     @Override
-    protected void onTick(Minecraft client) {
-        LocalPlayer player = client.player;
+    protected void onTick(MinecraftClient client) {
+        ClientPlayerEntity player = client.player;
         LivingEntity target = CombatState.get().getTarget();
         if (player == null || client.world == null || target == null) {
             bestBlock = null;

@@ -1,14 +1,14 @@
 package com.pvpclient.util;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.Enchantments;
-import net.minecraft.world.item.enchantment.ItemEnchantments;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.core.Holder;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.component.DataComponentTypes;
+import net.minecraft.enchantment.Enchantment;
+import net.minecraft.enchantment.Enchantments;
+import net.minecraft.component.type.ItemEnchantmentsComponent;
+import net.minecraft.item.ItemStack;
+import net.minecraft.registry.RegistryKey;
+import net.minecraft.registry.RegistryKeys;
+import net.minecraft.registry.entry.RegistryEntry;
 
 /**
  * Enchantment lookup helper for 1.21 component-based enchantments.
@@ -17,26 +17,26 @@ public final class EnchantUtil {
     private EnchantUtil() {
     }
 
-    public static int getLevel(ItemStack stack, ResourceKey<Enchantment> key) {
+    public static int getLevel(ItemStack stack, RegistryKey<Enchantment> key) {
         if (stack == null || stack.isEmpty()) {
             return 0;
         }
-        Minecraft client = Minecraft.getInstance();
+        MinecraftClient client = MinecraftClient.getInstance();
         if (client.world == null) {
             return 0;
         }
-        var entry = client.world.getRegistryManager().get(Registries.ENCHANTMENT).getEntry(key);
+        var entry = client.world.getRegistryManager().get(RegistryKeys.ENCHANTMENT).getEntry(key);
         if (entry.isEmpty()) {
             return 0;
         }
-        ItemEnchantments enchantments = stack.get(DataComponents.ENCHANTMENTS);
+        ItemEnchantmentsComponent enchantments = stack.get(DataComponentTypes.ENCHANTMENTS);
         if (enchantments == null) {
-            enchantments = ItemEnchantments.DEFAULT;
+            enchantments = ItemEnchantmentsComponent.DEFAULT;
         }
         return enchantments.getLevel(entry.get());
     }
 
-    public static boolean has(ItemStack stack, ResourceKey<Enchantment> key) {
+    public static boolean has(ItemStack stack, RegistryKey<Enchantment> key) {
         return getLevel(stack, key) > 0;
     }
 
@@ -76,11 +76,11 @@ public final class EnchantUtil {
         return getLevel(stack, Enchantments.MENDING);
     }
 
-    public static Holder<Enchantment> entry(ResourceKey<Enchantment> key) {
-        Minecraft client = Minecraft.getInstance();
+    public static RegistryEntry<Enchantment> entry(RegistryKey<Enchantment> key) {
+        MinecraftClient client = MinecraftClient.getInstance();
         if (client.world == null) {
             return null;
         }
-        return client.world.getRegistryManager().get(Registries.ENCHANTMENT).getEntry(key).orElse(null);
+        return client.world.getRegistryManager().get(RegistryKeys.ENCHANTMENT).getEntry(key).orElse(null);
     }
 }

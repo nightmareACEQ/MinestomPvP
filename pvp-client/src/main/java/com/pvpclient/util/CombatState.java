@@ -1,11 +1,11 @@
 package com.pvpclient.util;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.AxeItem;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
+import net.minecraft.item.AxeItem;
 
 /**
  * Central combat telemetry shared by all combat modules: current target, fall
@@ -48,8 +48,8 @@ public final class CombatState {
     private double lastDamageDealt;
     private long sessionStartMs = System.currentTimeMillis();
 
-    public void tick(Minecraft client) {
-        LocalPlayer player = client.player;
+    public void tick(MinecraftClient client) {
+        ClientPlayerEntity player = client.player;
         if (player == null) {
             return;
         }

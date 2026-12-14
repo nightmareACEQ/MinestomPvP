@@ -5,19 +5,19 @@ import com.pvpclient.config.Theme;
 import com.pvpclient.hud.HudElement;
 import com.pvpclient.hud.HudManager;
 import com.pvpclient.util.RenderUtil;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.network.chat.Component;
+import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.text.Text;
 
 /** Live editor: drag elements, mouse-wheel resize, right-click visibility, R resets layout. */
 public final class HudEditorScreen extends Screen {
     private HudElement selected;
     private int dragX, dragY;
     private boolean dragging;
-    public HudEditorScreen() { super(Component.literal("PvPClient HUD Editor")); }
+    public HudEditorScreen() { super(Text.literal("PvPClient HUD Editor")); }
     @Override public boolean shouldPause() { return false; }
 
-    @Override public void render(GuiGraphics context, int mouseX, int mouseY, float delta) {
+    @Override public void render(DrawContext context, int mouseX, int mouseY, float delta) {
         Theme theme = PvPClient.getInstance().getConfigManager().getTheme();
         context.fill(0, 0, width, height, 0x30000000);
         RenderUtil.drawRoundedRect(context, 10, 10, 250, 42, 7, theme.getPanelBackground());

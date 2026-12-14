@@ -5,8 +5,8 @@ import com.pvpclient.module.ModuleCategory;
 import com.pvpclient.setting.NumberSetting;
 import com.pvpclient.util.CombatState;
 import com.pvpclient.util.CombatUtil;
-import net.minecraft.client.Minecraft;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.entity.LivingEntity;
 
 /**
  * Stunweb timing: predicts the best moment to place a cobweb (target speed,
@@ -26,7 +26,7 @@ public class StunwebTimingModule extends Module {
     }
 
     @Override
-    protected void onTick(Minecraft client) {
+    protected void onTick(MinecraftClient client) {
         LivingEntity target = CombatState.get().getTarget();
         if (target == null || client.player == null) {
             goodTiming = false;

@@ -1,6 +1,6 @@
 package com.pvpclient.hud;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.DrawContext;
 
 /**
  * A single HUD element. Every element is independently movable, resizable,
@@ -77,7 +77,7 @@ public abstract class HudElement {
     }
 
     /** Renders the element at its current position. Returns the drawn size. */
-    public abstract void render(GuiGraphics context);
+    public abstract void render(DrawContext context);
 
     /** Whether the element should render right now (module enabled, data available, ...). */
     public abstract boolean shouldRender();

@@ -3,7 +3,7 @@ package com.pvpclient.module;
 import com.pvpclient.PvPClient;
 import com.pvpclient.setting.KeybindSetting;
 import com.pvpclient.setting.Setting;
-import net.minecraft.client.Minecraft;
+import net.minecraft.client.MinecraftClient;
 import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
@@ -99,7 +99,7 @@ public abstract class Module {
     }
 
     /** Called every client tick while the module is enabled. */
-    protected void onTick(Minecraft client) {
+    protected void onTick(MinecraftClient client) {
     }
 
     /** Called once when the module is enabled. */
@@ -111,7 +111,7 @@ public abstract class Module {
     }
 
     /** Called on the render thread for HUD data providers. */
-    public void tick(Minecraft client) {
+    public void tick(MinecraftClient client) {
         if (enabled) {
             onTick(client);
         }

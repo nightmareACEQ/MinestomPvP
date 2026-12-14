@@ -3,7 +3,7 @@ package com.pvpclient.movement;
 import com.pvpclient.module.Module;
 import com.pvpclient.module.ModuleCategory;
 import com.pvpclient.setting.BooleanSetting;
-import net.minecraft.client.Minecraft;
+import net.minecraft.client.MinecraftClient;
 
 /** Holds vanilla sprint while forward input and vanilla eligibility conditions are met. */
 public final class AutoSprintModule extends Module {
@@ -14,7 +14,7 @@ public final class AutoSprintModule extends Module {
     public AutoSprintModule() { super("AutoSprint", "Automatically maintains sprint when eligible", ModuleCategory.MOVEMENT); }
 
     @Override
-    protected void onTick(Minecraft client) {
+    protected void onTick(MinecraftClient client) {
         if (client.player == null) return;
         var player = client.player;
         boolean forward = client.options.forwardKey.isPressed();

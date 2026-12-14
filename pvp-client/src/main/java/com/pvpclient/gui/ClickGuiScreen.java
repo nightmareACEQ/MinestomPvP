@@ -6,9 +6,9 @@ import com.pvpclient.module.Module;
 import com.pvpclient.module.ModuleCategory;
 import com.pvpclient.setting.*;
 import com.pvpclient.util.RenderUtil;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.network.chat.Component;
+import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.text.Text;
 
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -25,10 +25,10 @@ public final class ClickGuiScreen extends Screen {
     private StringSetting editingString;
     private KeybindSetting binding;
 
-    public ClickGuiScreen() { super(Component.literal("PvPClient ClickGUI")); for (ModuleCategory c : ModuleCategory.values()) scroll.put(c, 0); }
+    public ClickGuiScreen() { super(Text.literal("PvPClient ClickGUI")); for (ModuleCategory c : ModuleCategory.values()) scroll.put(c, 0); }
     @Override public boolean shouldPause() { return false; }
 
-    @Override public void render(GuiGraphics context, int mouseX, int mouseY, float delta) {
+    @Override public void render(DrawContext context, int mouseX, int mouseY, float delta) {
         Theme theme = PvPClient.getInstance().getConfigManager().getTheme();
         float scale = theme.getGuiScale();
         context.fill(0, 0, width, height, 0x35000000);
@@ -73,7 +73,7 @@ public final class ClickGuiScreen extends Screen {
         super.render(context, mouseX, mouseY, delta);
     }
 
-    private void drawPanel(GuiGraphics context, Theme theme, int x, int y, int w, int h, ModuleCategory category, int header, int rowHeight, int mx, int my) {
+    private void drawPanel(DrawContext context, Theme theme, int x, int y, int w, int h, ModuleCategory category, int header, int rowHeight, int mx, int my) {
         RenderUtil.drawShadow(context, x, y, w, h, 9);
         RenderUtil.drawRoundedRect(context, x, y, w, h, 9, theme.getPanelBackground());
         RenderUtil.drawRoundedBorder(context, x, y, w, h, 9, theme.getPanelBorder());
@@ -115,7 +115,7 @@ public final class ClickGuiScreen extends Screen {
         RenderUtil.drawText(context, textRenderer, count, x + 8, y + h - 14, theme.getTextSecondary());
     }
 
-    private void drawSetting(GuiGraphics context, Theme theme, Setting<?> setting, int x, int y, int w) {
+    private void drawSetting(DrawContext context, Theme theme, Setting<?> setting, int x, int y, int w) {
         String name = setting.getName();
         String value;
         if (setting instanceof BooleanSetting b) value = b.getValue() ? "ON" : "OFF";

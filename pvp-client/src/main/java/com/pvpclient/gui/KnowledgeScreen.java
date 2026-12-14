@@ -4,9 +4,9 @@ import com.pvpclient.PvPClient;
 import com.pvpclient.config.Theme;
 import com.pvpclient.knowledge.KnowledgeEntry;
 import com.pvpclient.util.RenderUtil;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.network.chat.Component;
+import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.text.Text;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -18,11 +18,11 @@ public final class KnowledgeScreen extends Screen {
     private boolean creating;
     private KnowledgeEntry editingEntry;
     private int selected;
-    public KnowledgeScreen() { super(Component.literal("PvP Knowledge")); }
+    public KnowledgeScreen() { super(Text.literal("PvP Knowledge")); }
     @Override public boolean shouldPause() { return false; }
     private List<KnowledgeEntry> results() { return PvPClient.getInstance().getKnowledgeManager().search(query); }
 
-    @Override public void render(GuiGraphics context, int mouseX, int mouseY, float delta) {
+    @Override public void render(DrawContext context, int mouseX, int mouseY, float delta) {
         Theme theme = PvPClient.getInstance().getConfigManager().getTheme();
         context.fill(0, 0, width, height, 0x52000000);
         int x = width / 2 - Math.min(260, width / 2 - 18), y = 28, w = Math.min(520, width - 36), h = height - 56;

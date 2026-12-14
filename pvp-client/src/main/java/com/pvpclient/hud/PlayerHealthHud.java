@@ -3,10 +3,10 @@ package com.pvpclient.hud;
 import com.pvpclient.PvPClient;
 import com.pvpclient.config.Theme;
 import com.pvpclient.util.RenderUtil;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.font.TextRenderer;
+import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.network.ClientPlayerEntity;
 
 /**
  * Local health HUD: health, absorption, armor points and hunger.
@@ -19,18 +19,18 @@ public class PlayerHealthHud extends HudElement {
     @Override
     public boolean shouldRender() {
         var client = PvPClient.getInstance();
-        return Minecraft.getInstance().player != null && client != null
+        return MinecraftClient.getInstance().player != null && client != null
                 && client.getModuleManager().getByName("PlayerInfo").isEnabled();
     }
 
     @Override
-    public void render(GuiGraphics context) {
-        Minecraft client = Minecraft.getInstance();
-        LocalPlayer player = client.player;
+    public void render(DrawContext context) {
+        MinecraftClient client = MinecraftClient.getInstance();
+        ClientPlayerEntity player = client.player;
         if (player == null) {
             return;
         }
-        Font textRenderer = client.textRenderer;
+        TextRenderer textRenderer = client.textRenderer;
         Theme theme = PvPClient.getInstance().getConfigManager().getTheme();
 
         String health = String.format("HP %.1f / %.1f", player.getHealth(), player.getMaxHealth());
