@@ -36,7 +36,6 @@ jobs:
           set +e
           ./gradlew build --no-daemon > build.log 2>&1
           result=$?
-          cat build.log
           if [ "$result" -ne 0 ]; then
             {
               echo "### Build failed — complete build log"
@@ -48,6 +47,15 @@ jobs:
             echo "::error::$diagnostics"
           fi
           exit "$result"
+
+      - name: Upload build log for compiler diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pvpclient-build-log
+          path: pvp-client/build.log
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Upload Fabric mod jar
         uses: actions/upload-artifact@v4
