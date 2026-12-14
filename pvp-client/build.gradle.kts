@@ -15,14 +15,6 @@ java {
     withSourcesJar()
 }
 
-loom {
-    mods {
-        "pvpclient" {
-            sourceSet(sourceSets["main"])
-        }
-    }
-}
-
 repositories {
     mavenCentral()
     maven("https://maven.fabricmc.net/")
@@ -49,9 +41,9 @@ tasks.withType<ProcessResources>().configureEach {
     filesMatching("fabric.mod.json") {
         expand(
             "version" to project.version,
-            "minecraft_version" to project.property("minecraft_version"),
-            "loader_version" to project.property("loader_version"),
-            "fabric_api_version" to project.property("fabric_api_version"),
+            "minecraft_version" to (project.property("minecraft_version") as String),
+            "loader_version" to (project.property("loader_version") as String),
+            "fabric_api_version" to (project.property("fabric_api_version") as String),
         )
     }
 }
