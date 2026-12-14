@@ -60,8 +60,8 @@ public class AutoCritModule extends Module {
             queuedTarget = null;
             replayingAttack = true;
             try {
-                client.gameMode.attackEntity(player, target);
-                player.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+                client.gameMode.attack(player, target);
+                player.swing(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
             } finally {
                 replayingAttack = false;
                 restoreSprint(player);
@@ -83,13 +83,13 @@ public class AutoCritModule extends Module {
                 resumeSprint = true;
                 player.setSprinting(false);
             }
-            player.jump();
+            player.jumpFromGround();
             return true;
         }
         if (mode.is("Packet") && player.onGround()) {
             queuedTarget = target;
             queuedSinceMs = System.currentTimeMillis();
-            player.jump();
+            player.jumpFromGround();
             return true;
         }
         return false;

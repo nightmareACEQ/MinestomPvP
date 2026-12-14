@@ -25,15 +25,15 @@ public final class EnchantUtil {
         if (client.level == null) {
             return 0;
         }
-        var entry = client.level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getHolder(key);
-        if (entry.isEmpty()) {
+        var entry = client.level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).get(key);
+        if (entry == null) {
             return 0;
         }
         ItemEnchantments enchantments = stack.get(DataComponents.ENCHANTMENTS);
         if (enchantments == null) {
             enchantments = ItemEnchantments.EMPTY;
         }
-        return enchantments.getLevel(entry.get());
+        return enchantments.getLevel(entry);
     }
 
     public static boolean has(ItemStack stack, ResourceKey<Enchantment> key) {
@@ -81,6 +81,6 @@ public final class EnchantUtil {
         if (client.level == null) {
             return null;
         }
-        return client.level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getHolder(key).orElse(null);
+        return client.level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).get(key);
     }
 }

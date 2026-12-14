@@ -7,6 +7,7 @@ import com.pvpclient.setting.NumberSetting;
 import com.pvpclient.setting.StringSetting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -19,8 +20,8 @@ import java.util.Deque;
  * titles), optional sounds, per-category toggles.
  */
 public class NotificationsModule extends Module {
-    private static final SoundEvent NOTIFY_SOUND = SoundEvents.UI_BUTTON_CLICK;
-    private static final SoundEvent WARNING_SOUND = SoundEvents.NOTE_BLOCK_BASS;
+    private static final Holder<SoundEvent> NOTIFY_SOUND = SoundEvents.UI_BUTTON_CLICK;
+    private static final Holder<SoundEvent> WARNING_SOUND = SoundEvents.NOTE_BLOCK_BASS;
 
     private final BooleanSetting showModuleToggles = registerSetting(
             new BooleanSetting("Module toggles", "Notify when modules are enabled/disabled", true));

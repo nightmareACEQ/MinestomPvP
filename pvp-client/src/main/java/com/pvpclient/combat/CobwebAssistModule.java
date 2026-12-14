@@ -41,8 +41,8 @@ public class CobwebAssistModule extends Module {
         double predictedZ = target.getZ() + velocity.z * predictBlocks.getValue();
         bestBlock = new BlockPos((int) Math.floor(predictedX), target.blockPosition().getY(), (int) Math.floor(predictedZ));
         valid = client.level.getBlockState(bestBlock).isAir()
-                && client.level.getBlockState(bestBlock.below()).blocksMotion()
-                && bestBlock.getCenter().distanceToSqr(player.position()) <= 36;
+                && client.level.getBlockState(bestBlock.below()).isSolid()
+                && net.minecraft.world.phys.Vec3.atCenterOf(bestBlock).distanceToSqr(player.position()) <= 36;
     }
 
     public BlockPos getBestBlock() {

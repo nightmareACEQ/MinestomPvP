@@ -72,13 +72,13 @@ public class AutoStunwebModule extends Module {
 
         }
         BlockPos below = feet.below();
-        if (!client.level.getBlockState(below).blocksMotion()) {
+        if (!client.level.getBlockState(below).isSolid()) {
             restoreSlot(player);
             return;
         }
-        BlockHitResult hit = new BlockHitResult(feet.getCenter(), Direction.UP, below, false);
+        BlockHitResult hit = new BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(feet), Direction.UP, below, false);
         client.gameMode.useItemOn(player, InteractionHand.MAIN_HAND, hit);
-        player.swing(InteractionHand.MAIN_HAND);
+        player.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
         lastPlaceMs = System.currentTimeMillis();
         CombatState.get().onStunwebAttempt();
         restoreSlot(player);
