@@ -11,7 +11,7 @@ on:
       - ".github/workflows/build-pvp-client.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -63,3 +63,15 @@ jobs:
           path: pvp-client/build/libs/pvpclient-1.0.0.jar
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publish direct JAR download
+        if: github.event_name == 'workflow_dispatch'
+        working-directory: pvp-client
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh release create pvpclient-26.3-1.0.0 build/libs/pvpclient-1.0.0.jar
+          --repo "$GITHUB_REPOSITORY"
+          --target "$GITHUB_SHA"
+          --title "PvPClient 1.0.0 for Minecraft 26.3"
+          --notes "Fabric client mod build for Minecraft 26.3. Install the jar in your mods folder with Fabric API for 26.3."
