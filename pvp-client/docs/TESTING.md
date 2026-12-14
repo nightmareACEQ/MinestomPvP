@@ -5,8 +5,8 @@
 - **Java syntax:** `java-parser` 3.0.1 parsed 129 Java source files with 0 syntax errors after the main implementation pass. Re-run after final edits; this parser does not resolve symbols or validate Minecraft/Fabric methods.
 - **Bundled JSON:** Python's standard `json` module can parse each bundled data JSON; included as a repeatable one-shot check below.
 - **Module registration:** source scan found 82 `new ...Module()` registrations and no missing registered module source file.
-- **Minecraft/Gradle compile:** not run successfully. The root Gradle wrapper exists, but Java is not installed; `./gradlew :pvp-client:build` exits immediately because `JAVA_HOME` and `java` are missing. Fabric Maven/Maven Central were also unreachable in earlier probes. Therefore mapped API symbol errors may remain.
-- **In-game/client test:** not performed. No compiled jar or running Minecraft client is available in this environment.
+- **Minecraft/Gradle compile:** passed in GitHub Actions workflow run [49411525908](https://github.com/nightmareACEQ/MinestomPvP/actions/runs/49411525908) using Java 25, Loom 1.19.7, Minecraft 26.4, and Fabric API 0.169.3+26.4. The published jar is [pvpclient-1.1.0.jar](https://github.com/nightmareACEQ/MinestomPvP/releases/download/pvpclient-26.4-1.1.0/pvpclient-1.1.0.jar). Local compilation is unavailable because this workspace has no Java installation.
+- **In-game/client test:** not performed. Compilation does not verify GUI appearance, input ordering, runtime performance, or server behavior.
 
 Run local checks from the project root:
 
@@ -22,7 +22,7 @@ PY
 gradle :pvp-client:build
 ```
 
-Once built, test in a disposable 1.21.1 Fabric instance (single-player first):
+Test in a disposable Minecraft 26.4 Fabric instance (single-player first):
 
 1. Open Right Shift GUI at 16:9, 4:3 and small GUI scales; exercise category scrolling/search and module toggles.
 2. Expand every module and verify each setting type, custom keybind edge behavior, reset, and profile reload.

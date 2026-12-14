@@ -2,7 +2,7 @@
 
 A client-side Minecraft 26.4 project focused on SMP combat telemetry, inventory awareness, compact HUDs, configurable modules, local profiles, PvP notes, and practice-kit records. The ClickGUI uses five narrow dark translucent category panels, pink/purple highlights, expandable settings, and the world visible behind it.
 
-> **Build status:** the Minecraft 26.4 port is being validated in GitHub Actions. A direct jar download will be linked here after a successful build.
+> **Build status:** verified on GitHub Actions run [49411525908](https://github.com/nightmareACEQ/MinestomPvP/actions/runs/49411525908). Download the compiled [PvPClient 1.1.0 jar for Minecraft 26.4](https://github.com/nightmareACEQ/MinestomPvP/releases/download/pvpclient-26.4-1.1.0/pvpclient-1.1.0.jar).
 
 ## Compatibility
 

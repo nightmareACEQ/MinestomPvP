@@ -4,8 +4,8 @@
 
 ```text
 pvp-client/
-├── build.gradle.kts                 Loom/Fabric dependencies and Java 21 build
-├── gradle.properties                Minecraft, Yarn, Loader, Fabric API versions
+├── build.gradle.kts                 Loom/Fabric dependencies and Java 25 build
+├── gradle.properties                Minecraft 26.4, Loader, Fabric API versions
 ├── settings.gradle.kts              Standalone project plugin repositories
 ├── README.md                        Build, install and controls
 ├── docs/
