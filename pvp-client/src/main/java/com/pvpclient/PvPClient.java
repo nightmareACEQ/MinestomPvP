@@ -35,7 +35,7 @@ import org.slf4j.LoggerFactory;
 
 /**
  * PvPClient entrypoint. Wires together modules, config, HUD, knowledge and kits.
- * Target: Minecraft 26.3, Fabric Loader 0.20.x, Fabric API 0.169.x, Java 25.
+ * Target: Minecraft 26.4, Fabric Loader 0.20.x, Fabric API 0.169.x, Java 25.
  */
 public class PvPClient implements ClientModInitializer {
     public static final String MOD_ID = "pvpclient";

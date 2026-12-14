@@ -71,6 +71,6 @@ public final class TargetUtil {
     }
 
     public static LivingEntity crosshairTarget(Minecraft client) {
-        return null; // 26.3 exposes crosshair picking through the updated camera targeting pipeline.
+        return null; // TODO: port crosshair target lookup to the 26.4 camera targeting API.
     }
 }

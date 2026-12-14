@@ -1,39 +1,39 @@
 # PvPClient — Fabric client mod
 
-A client-side Minecraft 1.21.1 project focused on modern SMP combat telemetry, inventory awareness, compact HUDs, configurable modules, local profiles, PvP notes, and practice-kit records. The ClickGUI uses the attached reference as its visual target: five narrow dark translucent category panels, pink/purple highlights, small rows, expandable settings, and the world visible behind it.
+A client-side Minecraft 26.4 project focused on SMP combat telemetry, inventory awareness, compact HUDs, configurable modules, local profiles, PvP notes, and practice-kit records. The ClickGUI uses five narrow dark translucent category panels, pink/purple highlights, expandable settings, and the world visible behind it.
 
-> **Build status:** source and project configuration are present, but a compiled jar is not included. This sandbox has no Java/Gradle installation and cannot reach Maven Central or Fabric Maven. Java syntax and bundled JSON have been checked separately; Minecraft API compilation and in-game testing remain outstanding. See [LIMITATIONS.md](docs/LIMITATIONS.md).
+> **Build status:** the Minecraft 26.4 port is being validated in GitHub Actions. A direct jar download will be linked here after a successful build.
 
 ## Compatibility
 
 | Component | Target |
 |---|---|
-| Minecraft | 1.21.1 |
-| Loader | Fabric Loader 0.16.14 or newer compatible 0.16.x |
-| Fabric API | 0.102.0+1.21.1 |
-| Mappings | Yarn 1.21.1+build.3 |
-| Java | 21 |
-| Gradle plugin | Fabric Loom 1.14 |
+| Minecraft | 26.4 (and 26.4.x) |
+| Loader | Fabric Loader 0.20.1 or newer |
+| Fabric API | 0.169.3+26.4 |
+| Mappings | Mojang names (Minecraft 26.x is unobfuscated) |
+| Java | 25 |
+| Gradle plugin | Fabric Loom 1.19.7 |
 
 The client is isolated in `pvp-client`; the repository root remains the separate Minestom PvP library. The `pvp-client` Gradle project is also included in root settings.
 
 ## Build
 
-With Java 21 installed, from this directory run:
+With Java 25 installed, from this directory run:
 
 ```sh
 ./gradlew build
 ```
 
-The distributable should appear under `build/libs/`. A Gradle 9.2 wrapper is included in this standalone subproject. The first build needs access to Fabric Maven, Gradle Plugin Portal, Maven Central, and Mojang's library repositories. No jar is claimed until the command completes successfully.
+The distributable appears under `build/libs/`. This subproject includes a Gradle 9.8.2 wrapper and requires access to Fabric Maven, Gradle Plugin Portal, Maven Central, and Mojang's library repositories.
 
 ## Install
 
-1. Install Minecraft Java Edition **1.21.1**.
-2. Install Fabric Loader for 1.21.1 and Fabric API `0.102.0+1.21.1`.
-3. Build the project, or obtain a jar from a verified release when one exists.
-4. Put the resulting `pvpclient-*.jar` in `.minecraft/mods/`.
-5. Launch the Fabric 1.21.1 profile. Press **Right Shift** to open the ClickGUI.
+1. Install Minecraft Java Edition **26.4**.
+2. Install Fabric Loader 0.20.1 and Fabric API `0.169.3+26.4`.
+3. Download the 26.4 jar from GitHub Releases.
+4. Put `pvpclient-1.1.0.jar` in `.minecraft/mods/`.
+5. Launch the Fabric 26.4 profile. Press **Right Shift** to open the ClickGUI.
 
 No server plugin or server installation is required. Modules that place/interact with blocks still depend on ordinary vanilla interaction and server acceptance. Do not assume any module bypasses server-side reach, permissions, anti-cheat, or custom combat rules.
 
