@@ -43,8 +43,7 @@ jobs:
             cat build.log
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
-            diagnostics=$(grep -A4 -B1 -E ':[0-9]+: error:' build.log | python3 -c 'import sys; s=sys.stdin.read(); print(s.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A"))')
-            echo "::error::$diagnostics"
+            python3 ../.github/scripts/emit_build_errors.py build.log
           fi
           exit "$result"
 
