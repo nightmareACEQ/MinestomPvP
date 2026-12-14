@@ -18,19 +18,36 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Java 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "21"
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v5
 
       - name: Build mod
-        run: ./gradlew :pvp-client:build --no-daemon
+        shell: bash
+        run: |
+          set +e
+          ./gradlew :pvp-client:build --no-daemon > build.log 2>&1
+          result=$?
+          cat build.log
+          if [ "$result" -ne 0 ]; then
+            {
+              echo "### Build failed — final 120 log lines"
+              echo '```text'
+              tail -n 120 build.log
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            grep -Ei '(^e: |error:|what went wrong:|execution failed|could not (resolve|find|download)|failed to)' build.log | tail -n 30 | while IFS= read -r line; do
+              echo "::error::$line"
+            done
+          fi
+          exit "$result"
 
       - name: Upload Fabric mod jar
         uses: actions/upload-artifact@v4
