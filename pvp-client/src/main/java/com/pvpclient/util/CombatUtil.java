@@ -112,13 +112,13 @@ public final class CombatUtil {
             return 0.0;
         }
         double damage = player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
-        int sharpness = EnchantUtil.getLevel(player.getMainHandStack(), net.minecraft.world.item.enchantment.Enchantments.SHARPNESS);
+        int sharpness = EnchantUtil.getLevel(player.getMainHandItem(), net.minecraft.world.item.enchantment.Enchantments.SHARPNESS);
         damage += 1.0 + 0.5 * sharpness;
         return damage;
     }
 
     public static boolean isInCobweb(Level world, Entity entity) {
-        return world != null && entity != null && world.getBlockState(entity.getBlockPos()).isOf(Blocks.COBWEB);
+        return world != null && entity != null && world.getBlockState(entity.blockPosition()).isOf(Blocks.COBWEB);
     }
 
     public static double distanceTo(Entity from, Entity to) {

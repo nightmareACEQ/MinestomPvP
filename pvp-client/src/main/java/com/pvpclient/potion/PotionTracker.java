@@ -44,7 +44,7 @@ public final class PotionTracker {
             currentEffects = List.of();
             return;
         }
-        Collection<MobEffectInstance> effects = player.getStatusEffects();
+        Collection<MobEffectInstance> effects = player.getActiveEffects();
         List<EffectInfo> infos = new ArrayList<>();
         Map<String, Integer> seen = new LinkedHashMap<>();
         for (MobEffectInstance instance : effects) {

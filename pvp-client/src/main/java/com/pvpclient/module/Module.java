@@ -4,7 +4,6 @@ import com.pvpclient.PvPClient;
 import com.pvpclient.setting.KeybindSetting;
 import com.pvpclient.setting.Setting;
 import net.minecraft.client.Minecraft;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -27,7 +26,7 @@ public abstract class Module {
         this.name = name;
         this.description = description;
         this.category = category;
-        this.keybind = new KeybindSetting("Keybind", "Toggle key for " + name, GLFW.GLFW_KEY_UNKNOWN);
+        this.keybind = new KeybindSetting("Keybind", "Toggle key for " + name, -1);
         registerSetting(keybind);
     }
 

@@ -27,7 +27,7 @@ public class CooldownTrackModule extends Module {
         if (player == null) {
             return;
         }
-        cooldown = player.getAttackCooldownProgress(0.5f);
+        cooldown = player.getAttackStrengthScale(0.5f);
         double perTick = player.getAttackCooldownProgressPerTick();
         msUntilFull = perTick <= 0 ? 0 : (long) ((1.0 - cooldown) / perTick * 50.0);
     }

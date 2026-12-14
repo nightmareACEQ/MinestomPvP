@@ -43,8 +43,14 @@ jobs:
               tail -n 120 build.log
               echo '```'
             } >> "$GITHUB_STEP_SUMMARY"
-            details=$(grep -A4 -Ei '(error:|cannot find symbol|symbol:|location:|package .* does not exist|^e: |\.gradle\.kts:[0-9]+|caused by|could not|failed|fabricmc|fabric-loom|https?://|what went wrong|resource missing)' build.log | tail -n 80 | tr '\n' ' ' | sed 's/%/%25/g')
-            echo "::error title=Build diagnostics::$details"
+            grep -A4 -E '(error:|package .* does not exist)' build.log | head -n 200 > diagnostics.txt || true
+          python - <<'PY'
+          from pathlib import Path
+          text = Path("diagnostics.txt").read_text().replace("--\\n", "").replace("\\n", " | ")
+          text = text.replace("%", "%25")
+          for index, start in enumerate(range(0, min(len(text), 30000), 2600)):
+              print(f"::error title=Build diagnostics {index + 1:02d}::{text[start:start + 2600]}")
+          PY
           else
             tail -n 12 build.log
           fi

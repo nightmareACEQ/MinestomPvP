@@ -23,12 +23,11 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.InteractionResult;
-import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.KeyMapping;
 import com.mojang.blaze3d.platform.InputConstants;
-import org.lwjgl.glfw.GLFW;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -61,8 +60,8 @@ public class PvPClient implements ClientModInitializer {
         knowledgeManager.init();
         kitManager.init();
 
-        clickGuiKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
-                "key.pvpclient.clickgui", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_SHIFT, "key.categories.pvpclient"));
+        clickGuiKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+                "key.pvpclient.clickgui", InputConstants.Type.KEYBOARD, InputConstants.KEY_RIGHT_SHIFT, KeyMapping.Category.MISC));
 
         AttackEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
             if (player == Minecraft.getInstance().player) {
@@ -72,7 +71,7 @@ public class PvPClient implements ClientModInitializer {
                         return InteractionResult.FAIL;
                     }
                     CombatState.get().setTarget(living);
-                    CombatState.get().onAttack(living, player.getMainHandStack());
+                    CombatState.get().onAttack(living, player.getMainHandItem());
                 }
             }
             return InteractionResult.PASS;
@@ -96,7 +95,7 @@ public class PvPClient implements ClientModInitializer {
     }
 
     private void onTick(Minecraft client) {
-        if (clickGuiKey.wasPressed()) {
+        if (clickGuiKey.consumeClick()) {
             if (client.currentScreen == null) {
                 client.setScreen(new ClickGuiScreen());
             } else if (client.currentScreen instanceof ClickGuiScreen) {

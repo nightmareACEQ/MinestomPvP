@@ -17,7 +17,7 @@ public final class TargetHudModule extends Module {
 
     public TargetHudModule() { super("TargetHud", "Compact target health, armor, distance and status panel", ModuleCategory.RENDER); }
     @Override protected void onTick(Minecraft client) { }
-    public NumberSetting getWidth() { return width; }
+    public NumberSetting width() { return width; }
     public NumberSetting getHeight() { return height; }
     public ColorSetting getAccent() { return accent; }
     public boolean showArmor() { return showArmor.getValue(); }

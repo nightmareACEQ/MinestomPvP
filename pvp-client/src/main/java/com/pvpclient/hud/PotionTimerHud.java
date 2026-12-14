@@ -47,7 +47,7 @@ public class PotionTimerHud extends HudElement {
         int width = 0;
         for (PotionTracker.EffectInfo effect : effects) {
             String label = label(effect);
-            width = Math.max(width, textRenderer.getWidth(label) + 10);
+            width = Math.max(width, textRenderer.width(label) + 10);
         }
         int height = effects.size() * lineHeight + 4;
         setSize(width, height);

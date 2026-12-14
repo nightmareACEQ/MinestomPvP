@@ -33,7 +33,7 @@ public class CobwebInventoryModule extends Module {
         totalCobwebs = 0;
         hotbarCobwebs = 0;
         for (int i = 0; i < inventory.size(); i++) {
-            ItemStack stack = inventory.getStack(i);
+            ItemStack stack = inventory.getItem(i);
             if (stack.isOf(Items.COBWEB)) {
                 totalCobwebs += stack.getCount();
                 if (i < 9) {

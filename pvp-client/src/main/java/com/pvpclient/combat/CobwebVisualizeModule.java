@@ -34,7 +34,7 @@ public class CobwebVisualizeModule extends Module {
     @Override
     protected void onTick(Minecraft client) {
         LocalPlayer player = client.player;
-        if (player == null || client.world == null) {
+        if (player == null || client.level == null) {
             nearbyCobwebs.clear();
             ticksUntilScan = 0;
             return;
@@ -42,14 +42,14 @@ public class CobwebVisualizeModule extends Module {
         if (ticksUntilScan-- > 0) return;
         ticksUntilScan = scanInterval.getInt() - 1;
         nearbyCobwebs.clear();
-        BlockPos center = player.getBlockPos();
+        BlockPos center = player.blockPosition();
         int radius = scanRadius.getInt();
         for (int x = -radius; x <= radius; x++) {
             for (int y = -2; y <= 2; y++) {
                 for (int z = -radius; z <= radius; z++) {
                     if (x * x + z * z > radius * radius) continue;
                     BlockPos pos = center.add(x, y, z);
-                    if (client.world.getBlockState(pos).isOf(net.minecraft.world.level.block.Blocks.COBWEB)) {
+                    if (client.level.getBlockState(pos).isOf(net.minecraft.world.level.block.Blocks.COBWEB)) {
                         nearbyCobwebs.add(pos.toImmutable());
                     }
                 }
@@ -64,11 +64,11 @@ public class CobwebVisualizeModule extends Module {
     public String summary() {
         StringBuilder builder = new StringBuilder("Cobwebs " + nearbyCobwebs.size());
         if (!nearbyCobwebs.isEmpty()) {
-            BlockPos nearest = nearbyCobwebs.stream().min(java.util.Comparator.comparingDouble(pos -> pos.getSquaredDistance(net.minecraft.client.Minecraft.getInstance().player.getBlockPos()))).orElseThrow();
+            BlockPos nearest = nearbyCobwebs.stream().min(java.util.Comparator.comparingDouble(pos -> pos.getSquaredDistance(net.minecraft.client.Minecraft.getInstance().player.blockPosition()))).orElseThrow();
             builder.append(" nearest ").append(nearest.toShortString());
         }
         if (showBestBlock.getValue() && CombatState.get().getTarget() != null) {
-            builder.append(" · target feet ").append(CombatState.get().getTarget().getBlockPos().toShortString());
+            builder.append(" · target feet ").append(CombatState.get().getTarget().blockPosition().toShortString());
         }
         if (CombatState.get().isTargetTrapped()) builder.append(" TRAPPED");
         return builder.toString();

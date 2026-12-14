@@ -2,10 +2,9 @@ package com.pvpclient.setting;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonPrimitive;
-import org.lwjgl.glfw.GLFW;
 
 /**
- * Keybind setting storing a GLFW key code. {@link GLFW#GLFW_KEY_UNKNOWN} means unbound.
+ * Keybind setting storing the platform key code; -1 means unbound.
  */
 public class KeybindSetting extends Setting<Integer> {
     public KeybindSetting(String name, String description, int defaultKey) {
@@ -13,7 +12,7 @@ public class KeybindSetting extends Setting<Integer> {
     }
 
     public boolean isBound() {
-        return getValue() != GLFW.GLFW_KEY_UNKNOWN;
+        return getValue() != -1;
     }
 
     public boolean matches(int keyCode) {

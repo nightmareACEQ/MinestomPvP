@@ -56,7 +56,7 @@ public class CombatStatsHud extends HudElement {
         String[] lines = lineList.toArray(String[]::new);
         int width = 0;
         for (String line : lines) {
-            width = Math.max(width, textRenderer.getWidth(line) + 12);
+            width = Math.max(width, textRenderer.width(line) + 12);
         }
         int height = lines.length * 10 + 6;
         setSize(width, height);

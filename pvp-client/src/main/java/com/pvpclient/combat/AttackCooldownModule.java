@@ -32,7 +32,7 @@ public class AttackCooldownModule extends Module {
         if (player == null) {
             return;
         }
-        cooldown = player.getAttackCooldownProgress(0.5f);
+        cooldown = player.getAttackStrengthScale(0.5f);
     }
 
     public boolean isAttackAllowed() {

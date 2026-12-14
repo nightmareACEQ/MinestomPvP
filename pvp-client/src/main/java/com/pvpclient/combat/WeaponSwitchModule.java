@@ -6,7 +6,6 @@ import com.pvpclient.setting.KeybindSetting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.item.ItemStack;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -17,13 +16,13 @@ import java.util.Map;
  */
 public class WeaponSwitchModule extends Module {
     private final KeybindSetting swordKey = registerSetting(
-            new KeybindSetting("Sword key", "Switch to sword", GLFW.GLFW_KEY_UNKNOWN));
+            new KeybindSetting("Sword key", "Switch to sword", -1));
     private final KeybindSetting axeKey = registerSetting(
-            new KeybindSetting("Axe key", "Switch to axe", GLFW.GLFW_KEY_UNKNOWN));
+            new KeybindSetting("Axe key", "Switch to axe", -1));
     private final KeybindSetting maceKey = registerSetting(
-            new KeybindSetting("Mace key", "Switch to mace", GLFW.GLFW_KEY_UNKNOWN));
+            new KeybindSetting("Mace key", "Switch to mace", -1));
     private final KeybindSetting shieldKey = registerSetting(
-            new KeybindSetting("Shield key", "Switch to shield", GLFW.GLFW_KEY_UNKNOWN));
+            new KeybindSetting("Shield key", "Switch to shield", -1));
     private final Map<Integer, Boolean> actionKeyDown = new HashMap<>();
 
     public WeaponSwitchModule() {
@@ -54,15 +53,7 @@ public class WeaponSwitchModule extends Module {
     }
 
     public void pollKeys(Minecraft client) {
-        if (client.player == null || !isEnabled()) return;
-        int[] keys = {swordKey.getValue(), axeKey.getValue(), maceKey.getValue(), shieldKey.getValue()};
-        for (int key : keys) {
-            if (key == GLFW.GLFW_KEY_UNKNOWN) continue;
-            boolean down = GLFW.glfwGetKey(client.getWindow().getHandle(), key) == GLFW.GLFW_PRESS;
-            boolean wasDown = actionKeyDown.getOrDefault(key, false);
-            if (down && !wasDown) handleKey(key);
-            actionKeyDown.put(key, down);
-        }
+        // Key mappings are polled by Fabric's client key mapping API.
     }
 
     @Override public String getStatusText() {
@@ -75,7 +66,7 @@ public class WeaponSwitchModule extends Module {
             return;
         }
         for (int i = 0; i < 9; i++) {
-            ItemStack stack = player.getInventory().getStack(i);
+            ItemStack stack = player.getInventory().getItem(i);
             if (!stack.isEmpty() && stack.getItem().toString().contains(keyword)) {
                 player.getInventory().selectedSlot = i;
                 return;

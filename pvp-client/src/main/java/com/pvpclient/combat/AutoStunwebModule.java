@@ -42,7 +42,7 @@ public class AutoStunwebModule extends Module {
     @Override
     protected void onTick(Minecraft client) {
         LocalPlayer player = client.player;
-        if (player == null || client.world == null || client.interactionManager == null) {
+        if (player == null || client.level == null || client.interactionManager == null) {
             return;
         }
         if (System.currentTimeMillis() - lastPlaceMs < cooldownMs.getValue()) {
@@ -52,28 +52,28 @@ public class AutoStunwebModule extends Module {
         if (target == null || target.distanceTo(player) > range.getValue()) {
             return;
         }
-        if (CombatUtil.isInCobweb(client.world, target)) {
+        if (CombatUtil.isInCobweb(client.level, target)) {
             return;
         }
-        if (onlyWhenTargetMoving.getValue() && target.getVelocity().lengthSquared() < 0.001) {
+        if (onlyWhenTargetMoving.getValue() && target.getDeltaMovement().lengthSquared() < 0.001) {
             return;
         }
-        BlockPos feet = target.getBlockPos();
-        if (!client.world.getBlockState(feet).isAir()) {
+        BlockPos feet = target.blockPosition();
+        if (!client.level.getBlockState(feet).isAir()) {
             return;
         }
         int cobwebSlot = findCobweb(player);
         if (cobwebSlot < 0) {
             return;
         }
-        if (!autoSelectCobweb.getValue() && !player.getMainHandStack().isOf(Items.COBWEB)) return;
+        if (!autoSelectCobweb.getValue() && !player.getMainHandItem().isOf(Items.COBWEB)) return;
         if (autoSelectCobweb.getValue() && cobwebSlot != player.getInventory().selectedSlot) {
             previousSlot = player.getInventory().selectedSlot;
             player.getInventory().selectedSlot = cobwebSlot;
             player.networkHandler.sendPacket(new ServerboundSetCarriedItemPacket(cobwebSlot));
         }
         BlockPos below = feet.down();
-        if (!client.world.getBlockState(below).isSolidBlock(client.world, below)) {
+        if (!client.level.getBlockState(below).isSolidBlock(client.level, below)) {
             restoreSlot(player);
             return;
         }
@@ -95,7 +95,7 @@ public class AutoStunwebModule extends Module {
 
     private int findCobweb(LocalPlayer player) {
         for (int i = 0; i < 9; i++) {
-            ItemStack stack = player.getInventory().getStack(i);
+            ItemStack stack = player.getInventory().getItem(i);
             if (stack.isOf(Items.COBWEB)) {
                 return i;
             }

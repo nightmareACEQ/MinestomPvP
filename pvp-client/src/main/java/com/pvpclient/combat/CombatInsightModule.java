@@ -44,18 +44,18 @@ public class CombatInsightModule extends Module {
 
     @Override
     protected void onTick(Minecraft client) {
-        if (client.player == null || client.world == null) {
+        if (client.player == null || client.level == null) {
             summary = "Waiting for world";
             return;
         }
         var player = client.player;
         LivingEntity target = CombatState.get().getTarget();
         double distance = target == null ? -1 : target.distanceTo(player);
-        ItemStack hand = player.getMainHandStack();
+        ItemStack hand = player.getMainHandItem();
         switch (metric) {
-            case WIND_CHARGE_AWARE -> summary = "Wind charges " + count(player, Items.WIND_CHARGE) + (target != null && target.getVelocity().y > threshold.getValue() ? " · target launched" : "");
-            case WIND_CHARGE_TIMING -> summary = target == null ? "No target" : String.format("Target %.1fm · vertical %.2f", distance, target.getVelocity().y);
-            case LAUNCH_ANALYSIS -> summary = target == null ? "No target" : String.format("Launch velocity %.2f / %.2f / %.2f", target.getVelocity().x, target.getVelocity().y, target.getVelocity().z);
+            case WIND_CHARGE_AWARE -> summary = "Wind charges " + count(player, Items.WIND_CHARGE) + (target != null && target.getDeltaMovement().y > threshold.getValue() ? " · target launched" : "");
+            case WIND_CHARGE_TIMING -> summary = target == null ? "No target" : String.format("Target %.1fm · vertical %.2f", distance, target.getDeltaMovement().y);
+            case LAUNCH_ANALYSIS -> summary = target == null ? "No target" : String.format("Launch velocity %.2f / %.2f / %.2f", target.getDeltaMovement().x, target.getDeltaMovement().y, target.getDeltaMovement().z);
             case WIND_CHARGE_INVENTORY -> summary = "Charges " + count(player, Items.WIND_CHARGE) + " · hotbar " + countHotbar(player, Items.WIND_CHARGE);
             case STUN_SLAM -> summary = String.format("Axe window %dms · fall %.1fm", CombatState.get().stunSlamWindowRemainingMs((long) (threshold.getValue() * 1000)), CombatState.get().getFallDistance());
             case STUN_SLAM_TIMING -> summary = target == null ? "No target" : String.format("Window %dms · target %.1fm", CombatState.get().stunSlamWindowRemainingMs((long) (threshold.getValue() * 1000)), distance);
@@ -73,11 +73,11 @@ public class CombatInsightModule extends Module {
             case MACE_TRAINING -> summary = String.format("Mace practice · hits %d · best combo %d", CombatState.get().getTotalHits(), CombatState.get().getBestCombo());
             case MACE_INDICATORS -> summary = String.format("Fall %.1fm · mace %s", CombatState.get().getFallDistance(), hand.isOf(Items.MACE) ? "ready" : "not held");
             case PEARL_ASSIST -> summary = "Pearls " + count(player, Items.ENDER_PEARL) + " · target " + (target == null ? "none" : String.format("%.1fm", distance));
-            case POTION_ASSIST -> summary = client.player.getStatusEffects().size() + " active effects · health " + String.format("%.1f", player.getHealth());
-            case KNOCKBACK_INFO -> summary = target == null ? "No target" : String.format("Target velocity %.2f blocks/tick", target.getVelocity().length());
+            case POTION_ASSIST -> summary = client.player.getActiveEffects().size() + " active effects · health " + String.format("%.1f", player.getHealth());
+            case KNOCKBACK_INFO -> summary = target == null ? "No target" : String.format("Target velocity %.2f blocks/tick", target.getDeltaMovement().length());
             case ARMOR_INFO -> summary = String.format("Armor %.0f · toughness %.1f", CombatUtil.armorPoints(player), CombatUtil.toughness(player));
             case PROJECTILE_INFO -> summary = "Pearls " + count(player, Items.ENDER_PEARL) + " · charges " + count(player, Items.WIND_CHARGE);
-            case TARGET_MOVEMENT -> summary = target == null ? "No target" : String.format("Speed %.2f · horizontal %.2f", target.getVelocity().length(), Math.sqrt(target.getVelocity().x * target.getVelocity().x + target.getVelocity().z * target.getVelocity().z));
+            case TARGET_MOVEMENT -> summary = target == null ? "No target" : String.format("Speed %.2f · horizontal %.2f", target.getDeltaMovement().length(), Math.sqrt(target.getDeltaMovement().x * target.getDeltaMovement().x + target.getDeltaMovement().z * target.getDeltaMovement().z));
             case POSITIONING -> summary = target == null ? "No target" : String.format("Range %.1fm · vertical delta %.1fm", distance, target.getY() - player.getY());
             case WEAPON_ATTRIBUTES -> summary = String.format("Attack %.1f · held %s", player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE), hand.isEmpty() ? "empty" : hand.getName().getString());
             case REACH_INSPECTOR -> summary = target == null ? "No target · client melee reach is server-dependent" : String.format("Target %.2fm · vanilla hitbox checks apply", distance);
@@ -89,19 +89,19 @@ public class CombatInsightModule extends Module {
         }
     }
 
-    private static int count(net.minecraft.client.player.LocalPlayer player, net.minecraft.item.Item item) {
+    private static int count(net.minecraft.client.player.LocalPlayer player, net.minecraft.world.item.Item item) {
         int total = 0;
         for (int i = 0; i < player.getInventory().size(); i++) {
-            ItemStack stack = player.getInventory().getStack(i);
+            ItemStack stack = player.getInventory().getItem(i);
             if (stack.isOf(item)) total += stack.getCount();
         }
         return total;
     }
 
-    private static int countHotbar(net.minecraft.client.player.LocalPlayer player, net.minecraft.item.Item item) {
+    private static int countHotbar(net.minecraft.client.player.LocalPlayer player, net.minecraft.world.item.Item item) {
         int total = 0;
         for (int i = 0; i < 9; i++) {
-            ItemStack stack = player.getInventory().getStack(i);
+            ItemStack stack = player.getInventory().getItem(i);
             if (stack.isOf(item)) total += stack.getCount();
         }
         return total;

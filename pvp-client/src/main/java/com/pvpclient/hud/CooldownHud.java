@@ -33,9 +33,9 @@ public class CooldownHud extends HudElement {
         Font textRenderer = client.textRenderer;
         Theme theme = PvPClient.getInstance().getConfigManager().getTheme();
 
-        float progress = player.getAttackCooldownProgress(0.5f);
+        float progress = player.getAttackStrengthScale(0.5f);
         String label = String.format("Cooldown %d%%", Math.round(progress * 100));
-        int width = textRenderer.getWidth(label) + 12;
+        int width = textRenderer.width(label) + 12;
         int height = 16;
         setSize(width, height);
 
