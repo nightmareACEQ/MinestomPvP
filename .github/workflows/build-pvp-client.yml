@@ -33,7 +33,8 @@ jobs:
         shell: bash
         run: |
           set +e
-          ./gradlew :pvp-client:build --no-daemon > build.log 2>&1
+          cd pvp-client
+          ./gradlew build --no-daemon > build.log 2>&1
           result=$?
           if [ "$result" -ne 0 ]; then
             {
