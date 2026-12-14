@@ -31,7 +31,9 @@ public final class ClickGuiScreen extends Screen {
 
     public ClickGuiScreen() { super(Component.literal("PvPClient ClickGUI")); for (ModuleCategory c : ModuleCategory.values()) scroll.put(c, 0); }
 
-    @Override public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+    @Override public void extractRenderState(GuiGraphicsExtractor context) {
+        int mouseX = context.mouseX();
+        int mouseY = context.mouseY();
         Theme theme = PvPClient.getInstance().getConfigManager().getTheme();
         float scale = theme.getGuiScale();
         context.fill(0, 0, width, height, 0x35000000);
@@ -73,7 +75,7 @@ public final class ClickGuiScreen extends Screen {
         context.fill(themeX + 116, themeY + 25, themeX + 136, themeY + 45, theme.getAccentPrimary());
         context.fill(themeX + 138, themeY + 25, themeX + 148, themeY + 45, theme.getAccentSecondary());
         RenderUtil.drawText(context, font, "Pink · Purple · Rose · Cyan", themeX + 10, themeY + 57, theme.getTextSecondary());
-        super.extractRenderState(context, mouseX, mouseY, delta);
+        super.extractRenderState(context);
     }
 
     private void drawPanel(GuiGraphicsExtractor context, Theme theme, int x, int y, int w, int h, ModuleCategory category, int header, int rowHeight, int mx, int my) {

@@ -20,7 +20,9 @@ public final class HudEditorScreen extends Screen {
     private boolean dragging;
     public HudEditorScreen() { super(Component.literal("PvPClient HUD Editor")); }
 
-    @Override public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+    @Override public void extractRenderState(GuiGraphicsExtractor context) {
+        int mouseX = context.mouseX();
+        int mouseY = context.mouseY();
         Theme theme = PvPClient.getInstance().getConfigManager().getTheme();
         context.fill(0, 0, width, height, 0x30000000);
         RenderUtil.drawRoundedRect(context, 10, 10, 250, 42, 7, theme.getPanelBackground());
@@ -37,7 +39,7 @@ public final class HudEditorScreen extends Screen {
             context.fill(element.getX() + w, element.getY(), element.getX() + w + 1, element.getY() + h, color);
             RenderUtil.drawText(context, font, element.getDisplayName(), element.getX(), Math.max(0, element.getY() - 12), theme.getTextPrimary());
         }
-        super.extractRenderState(context, mouseX, mouseY, delta);
+        super.extractRenderState(context);
     }
 
     @Override public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {

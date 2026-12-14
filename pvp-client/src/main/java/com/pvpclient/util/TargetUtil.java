@@ -5,7 +5,6 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.Comparator;
@@ -48,7 +47,7 @@ public final class TargetUtil {
         }
         Vec3 look = player.getLookAngle();
         Vec3 to = candidate.getEyePosition().subtract(player.getEyePosition()).normalize();
-        double dot = Mth.clamp(look.dot(to), -1.0, 1.0);
+        double dot = Math.max(-1.0, Math.min(1.0, look.dot(to)));
         double angle = Math.toDegrees(Math.acos(dot));
         return angle <= fovDegrees / 2.0;
     }
@@ -56,7 +55,7 @@ public final class TargetUtil {
     public static double angleTo(LocalPlayer player, Entity candidate) {
         Vec3 look = player.getLookAngle();
         Vec3 to = candidate.getEyePosition().subtract(player.getEyePosition()).normalize();
-        double dot = Mth.clamp(look.dot(to), -1.0, 1.0);
+        double dot = Math.max(-1.0, Math.min(1.0, look.dot(to)));
         return Math.toDegrees(Math.acos(dot));
     }
 

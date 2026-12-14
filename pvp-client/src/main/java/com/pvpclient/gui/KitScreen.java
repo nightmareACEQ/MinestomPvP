@@ -36,7 +36,9 @@ public final class KitScreen extends Screen {
         if (state.getTotalMisses() > lastMisses) { active.recordAttempt(Math.max(1, System.currentTimeMillis() - lastActionMs), false); lastMisses = state.getTotalMisses(); lastActionMs = System.currentTimeMillis(); }
     }
 
-    @Override public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+    @Override public void extractRenderState(GuiGraphicsExtractor context) {
+        int mouseX = context.mouseX();
+        int mouseY = context.mouseY();
         Theme theme = PvPClient.getInstance().getConfigManager().getTheme();
         context.fill(0, 0, width, height, 0x52000000);
         int x = width / 2 - Math.min(250, width / 2 - 18), y = 32, w = Math.min(500, width - 36), h = height - 64;
@@ -62,7 +64,7 @@ public final class KitScreen extends Screen {
             RenderUtil.drawText(context, font, clip(kit.getItems().toString(), 75), x + 18, infoY + 27, theme.getTextSecondary());
         }
         RenderUtil.drawText(context, font, "Practice scenarios: sword combo, axe-shield, stunweb, wind-charge, mace, potion timing", x + 18, infoY + 48, theme.getTextSecondary());
-        super.extractRenderState(context, mouseX, mouseY, delta);
+        super.extractRenderState(context);
     }
 
     @Override public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {

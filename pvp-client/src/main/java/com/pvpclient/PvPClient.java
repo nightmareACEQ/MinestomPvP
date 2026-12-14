@@ -80,7 +80,7 @@ public class PvPClient implements ClientModInitializer {
         });
         ClientTickEvents.END_CLIENT_TICK.register(this::onTick);
         HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, Identifier.fromNamespaceAndPath(MOD_ID, "hud"),
-                (graphics, deltaTracker) -> HudManager.render(graphics, deltaTracker.getGameTimeDeltaPartialTick(false)));
+                graphics -> HudManager.render(graphics, graphics.partialTicks()));
 
         LOGGER.info("PvPClient initialized ({} modules)", moduleManager.getModules().size());
     }
