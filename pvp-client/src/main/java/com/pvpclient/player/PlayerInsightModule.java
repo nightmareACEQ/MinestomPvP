@@ -6,9 +6,9 @@ import com.pvpclient.setting.BooleanSetting;
 import com.pvpclient.setting.NumberSetting;
 import com.pvpclient.util.CombatState;
 import com.pvpclient.util.CombatUtil;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.entity.EquipmentSlot;
-import net.minecraft.item.ItemStack;
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ItemStack;
 
 /** Player-category telemetry modules share sampling code but each reports a distinct data set. */
 public class PlayerInsightModule extends Module {
@@ -19,7 +19,7 @@ public class PlayerInsightModule extends Module {
     private String summary = "Waiting for player";
     protected PlayerInsightModule(String name, String description, Metric metric) { super(name, description, ModuleCategory.PLAYER); this.metric = metric; }
 
-    @Override protected void onTick(MinecraftClient client) {
+    @Override protected void onTick(Minecraft client) {
         var player = client.player;
         if (player == null) { summary = "Waiting for player"; return; }
         var target = CombatState.get().getTarget();
@@ -28,8 +28,8 @@ public class PlayerInsightModule extends Module {
             case TARGET -> summary = target == null ? "No target" : String.format("%s · %.1f HP · %.1fm", target.getName().getString(), target.getHealth(), target.distanceTo(player));
             case INVENTORY -> {
                 int empty = 0;
-                for (int i = 0; i < player.getInventory().size(); i++) if (player.getInventory().getStack(i).isEmpty()) empty++;
-                summary = "Empty slots " + empty + " · selected " + player.getMainHandStack().getName().getString();
+                for (int i = 0; i < player.getInventory().size(); i++) if (player.getInventory().getItem(i).isEmpty()) empty++;
+                summary = "Empty slots " + empty + " · selected " + player.getMainHandItem().getName().getString();
                 if (empty <= alertThreshold.getInt()) summary += " · nearly full";
             }
             case COMBAT -> summary = target == null ? "Not in tracked combat" : String.format("Target %s · combo %d · hit %dms ago", target.getName().getString(), CombatState.get().getComboHits(), Math.max(0, System.currentTimeMillis() - CombatState.get().getLastHitMs()));
@@ -37,7 +37,7 @@ public class PlayerInsightModule extends Module {
                 int remaining = 0; int pieces = 0;
                 EquipmentSlot[] slots = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
                 for (EquipmentSlot slot : slots) { ItemStack stack = player.getEquippedStack(slot); if (!stack.isEmpty()) { pieces++; if (stack.isDamageable()) remaining += stack.getMaxDamage() - stack.getDamage(); } }
-                summary = "Armor " + pieces + "/4 · durability " + remaining + (includeOffhand.getValue() ? " · offhand " + player.getOffHandStack().getName().getString() : "");
+                summary = "Armor " + pieces + "/4 · durability " + remaining + (includeOffhand.getValue() ? " · offhand " + player.getOffhandItem().getName().getString() : "");
             }
             case STATS -> summary = String.format("Hits %d · misses %d · best combo %d · accuracy %.0f%%", CombatState.get().getTotalHits(), CombatState.get().getTotalMisses(), CombatState.get().getBestCombo(), CombatState.get().getTotalHits() + CombatState.get().getTotalMisses() == 0 ? 0 : 100.0 * CombatState.get().getTotalHits() / (CombatState.get().getTotalHits() + CombatState.get().getTotalMisses()));
         }

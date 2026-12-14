@@ -5,9 +5,9 @@ import com.pvpclient.config.Theme;
 import com.pvpclient.knowledge.ResearchRepo;
 import com.pvpclient.knowledge.ResearchVideo;
 import com.pvpclient.util.RenderUtil;
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.text.Text;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
 import net.minecraft.util.Util;
 
 import java.util.List;
@@ -17,12 +17,12 @@ public final class ResearchScreen extends Screen {
     private String query = "";
     private int selected;
     private boolean videosTab;
-    public ResearchScreen() { super(Text.literal("PvP Research")); }
+    public ResearchScreen() { super(Component.literal("PvP Research")); }
     @Override public boolean shouldPause() { return false; }
     private List<ResearchRepo> repos() { return PvPClient.getInstance().getKnowledgeManager().getRepos().stream().filter(r -> query.isBlank() || (r.getName()+r.getPurpose()+r.getMechanics()).toLowerCase().contains(query.toLowerCase())).toList(); }
     private List<ResearchVideo> videos() { return PvPClient.getInstance().getKnowledgeManager().searchVideos(query); }
 
-    @Override public void render(DrawContext context, int mouseX, int mouseY, float delta) {
+    @Override public void render(GuiGraphics context, int mouseX, int mouseY, float delta) {
         Theme theme = PvPClient.getInstance().getConfigManager().getTheme();
         context.fill(0, 0, width, height, 0x52000000);
         int x = width / 2 - Math.min(260, width / 2 - 18), y = 26, w = Math.min(520, width - 36), h = height - 52;
@@ -60,7 +60,7 @@ public final class ResearchScreen extends Screen {
         }
         super.render(context, mouseX, mouseY, delta);
     }
-    private void drawDetail(DrawContext context, Theme theme, int x, int y, int w, String detail) {
+    private void drawDetail(GuiGraphics context, Theme theme, int x, int y, int w, String detail) {
         RenderUtil.drawRoundedRect(context, x + 10, y, w - 20, 78, 5, theme.getModuleBackground());
         String clipped = clip(detail, 86);
         RenderUtil.drawText(context, textRenderer, clipped, x + 18, y + 10, theme.getTextSecondary());

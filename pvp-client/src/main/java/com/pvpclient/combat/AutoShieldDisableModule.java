@@ -5,11 +5,11 @@ import com.pvpclient.module.ModuleCategory;
 import com.pvpclient.setting.BooleanSetting;
 import com.pvpclient.setting.NumberSetting;
 import com.pvpclient.util.CombatState;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.entity.LivingEntity;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
 /**
  * Auto shield disable: when the target is blocking, switches to an axe in the
@@ -31,8 +31,8 @@ public class AutoShieldDisableModule extends Module {
     }
 
     @Override
-    protected void onTick(MinecraftClient client) {
-        ClientPlayerEntity player = client.player;
+    protected void onTick(Minecraft client) {
+        LocalPlayer player = client.player;
         if (player == null) {
             return;
         }
@@ -51,10 +51,10 @@ public class AutoShieldDisableModule extends Module {
             }
             return;
         }
-        if (requireCooldown.getValue() && player.getAttackCooldownProgress(0.5f) < 0.9f) {
+        if (requireCooldown.getValue() && player.getAttackStrengthScale(0.5f) < 0.9f) {
             return;
         }
-        if (isAxe(player.getMainHandStack())) {
+        if (isAxe(player.getMainHandItem())) {
             return;
         }
         int axeSlot = findAxe(player);
@@ -69,9 +69,9 @@ public class AutoShieldDisableModule extends Module {
         return !stack.isEmpty() && stack.getItem().toString().contains("axe");
     }
 
-    private int findAxe(ClientPlayerEntity player) {
+    private int findAxe(LocalPlayer player) {
         for (int i = 0; i < 9; i++) {
-            ItemStack stack = player.getInventory().getStack(i);
+            ItemStack stack = player.getInventory().getItem(i);
             if (stack.isOf(Items.NETHERITE_AXE) || stack.isOf(Items.DIAMOND_AXE)
                     || stack.isOf(Items.IRON_AXE) || stack.isOf(Items.STONE_AXE)) {
                 return i;
@@ -82,7 +82,7 @@ public class AutoShieldDisableModule extends Module {
 
     @Override
     protected void onDisable() {
-        var player = MinecraftClient.getInstance().player;
+        var player = Minecraft.getInstance().player;
         if (switched && player != null && previousSlot >= 0) player.getInventory().selectedSlot = previousSlot;
         switched = false;
         previousSlot = -1;

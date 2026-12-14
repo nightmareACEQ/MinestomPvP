@@ -4,9 +4,9 @@ import com.pvpclient.module.Module;
 import com.pvpclient.module.ModuleCategory;
 import com.pvpclient.setting.BooleanSetting;
 import com.pvpclient.util.CombatState;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.entity.LivingEntity;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.entity.LivingEntity;
 
 /**
  * Shield interaction analysis: facing angle (shields only block frontal
@@ -25,8 +25,8 @@ public class ShieldAnalysisModule extends Module {
     }
 
     @Override
-    protected void onTick(MinecraftClient client) {
-        ClientPlayerEntity player = client.player;
+    protected void onTick(Minecraft client) {
+        LocalPlayer player = client.player;
         LivingEntity target = CombatState.get().getTarget();
         if (player == null || target == null) {
             facingAngle = -1;

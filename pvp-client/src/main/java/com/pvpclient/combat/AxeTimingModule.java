@@ -4,8 +4,8 @@ import com.pvpclient.module.Module;
 import com.pvpclient.module.ModuleCategory;
 import com.pvpclient.setting.NumberSetting;
 import com.pvpclient.util.CombatState;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
 
 /**
  * Axe timing: attack cooldown for axes (slower than swords), shield-disable
@@ -24,14 +24,14 @@ public class AxeTimingModule extends Module {
     }
 
     @Override
-    protected void onTick(MinecraftClient client) {
-        ClientPlayerEntity player = client.player;
+    protected void onTick(Minecraft client) {
+        LocalPlayer player = client.player;
         if (player == null) {
             return;
         }
-        holdingAxe = !player.getMainHandStack().isEmpty()
-                && player.getMainHandStack().getItem().toString().contains("axe");
-        cooldown = player.getAttackCooldownProgress(0.5f);
+        holdingAxe = !player.getMainHandItem().isEmpty()
+                && player.getMainHandItem().getItem().toString().contains("axe");
+        cooldown = player.getAttackStrengthScale(0.5f);
         double perTick = player.getAttackCooldownProgressPerTick();
         msUntilFullDamage = perTick <= 0 ? 0 : (long) ((1.0 - cooldown) / perTick * 50.0);
     }

@@ -6,9 +6,9 @@ import com.pvpclient.kits.Kit;
 import com.pvpclient.kits.TrainingSession;
 import com.pvpclient.util.CombatState;
 import com.pvpclient.util.RenderUtil;
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.text.Text;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
 
 import java.util.List;
 
@@ -21,7 +21,7 @@ public final class KitScreen extends Screen {
     private TrainingSession lastSession;
     private int lastHits, lastMisses;
     private long lastActionMs;
-    public KitScreen() { super(Text.literal("Kits and Training")); }
+    public KitScreen() { super(Component.literal("Kits and Training")); }
     @Override public boolean shouldPause() { return false; }
     private List<Kit> kits() { return PvPClient.getInstance().getKitManager().getKits(); }
 
@@ -33,7 +33,7 @@ public final class KitScreen extends Screen {
         if (state.getTotalMisses() > lastMisses) { active.recordAttempt(Math.max(1, System.currentTimeMillis() - lastActionMs), false); lastMisses = state.getTotalMisses(); lastActionMs = System.currentTimeMillis(); }
     }
 
-    @Override public void render(DrawContext context, int mouseX, int mouseY, float delta) {
+    @Override public void render(GuiGraphics context, int mouseX, int mouseY, float delta) {
         Theme theme = PvPClient.getInstance().getConfigManager().getTheme();
         context.fill(0, 0, width, height, 0x52000000);
         int x = width / 2 - Math.min(250, width / 2 - 18), y = 32, w = Math.min(500, width - 36), h = height - 64;

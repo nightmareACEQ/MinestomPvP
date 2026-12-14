@@ -5,7 +5,7 @@ import com.pvpclient.module.ModuleCategory;
 import com.pvpclient.setting.BooleanSetting;
 import com.pvpclient.setting.NumberSetting;
 import com.pvpclient.util.CombatState;
-import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.Minecraft;
 
 /**
  * Combo assistance: combo counter, combo timer, best combo and combo
@@ -24,7 +24,7 @@ public class ComboAssistModule extends Module {
     }
 
     @Override
-    protected void onTick(MinecraftClient client) {
+    protected void onTick(Minecraft client) {
         CombatState state = CombatState.get();
         if (state.getComboHits() == milestone.getInt() && System.currentTimeMillis() - state.getLastHitMs() < 500) {
             var notifications = PvPClientNotifications.get();

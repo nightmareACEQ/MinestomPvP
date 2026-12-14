@@ -3,10 +3,10 @@ package com.pvpclient.combat;
 import com.pvpclient.module.Module;
 import com.pvpclient.module.ModuleCategory;
 import com.pvpclient.setting.NumberSetting;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
 /**
  * Cobweb inventory awareness: total cobweb count, hotbar count and low-stock
@@ -24,8 +24,8 @@ public class CobwebInventoryModule extends Module {
     }
 
     @Override
-    protected void onTick(MinecraftClient client) {
-        ClientPlayerEntity player = client.player;
+    protected void onTick(Minecraft client) {
+        LocalPlayer player = client.player;
         if (player == null) {
             return;
         }
@@ -33,7 +33,7 @@ public class CobwebInventoryModule extends Module {
         totalCobwebs = 0;
         hotbarCobwebs = 0;
         for (int i = 0; i < inventory.size(); i++) {
-            ItemStack stack = inventory.getStack(i);
+            ItemStack stack = inventory.getItem(i);
             if (stack.isOf(Items.COBWEB)) {
                 totalCobwebs += stack.getCount();
                 if (i < 9) {

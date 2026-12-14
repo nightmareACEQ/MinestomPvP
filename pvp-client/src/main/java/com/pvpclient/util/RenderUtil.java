@@ -1,8 +1,9 @@
 package com.pvpclient.util;
 
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.font.TextRenderer;
-import net.minecraft.client.gui.DrawContext;
+import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
 
 /**
  * Rounded-rectangle and text helpers that reproduce the reference GUI look:
@@ -12,7 +13,7 @@ public final class RenderUtil {
     private RenderUtil() {
     }
 
-    public static void drawRoundedRect(DrawContext context, int x, int y, int width, int height, float radius, int color) {
+    public static void drawRoundedRect(GuiGraphics context, int x, int y, int width, int height, float radius, int color) {
         if (width <= 0 || height <= 0) {
             return;
         }
@@ -32,7 +33,7 @@ public final class RenderUtil {
         }
     }
 
-    public static void drawRoundedBorder(DrawContext context, int x, int y, int width, int height, float radius, int color) {
+    public static void drawRoundedBorder(GuiGraphics context, int x, int y, int width, int height, float radius, int color) {
         int r = (int) Math.min(radius, Math.min(width, height) / 2.0f);
         context.fill(x + r, y, x + width - r, y + 1, color);
         context.fill(x + r, y + height - 1, x + width - r, y + height, color);
@@ -49,7 +50,7 @@ public final class RenderUtil {
         }
     }
 
-    public static void drawShadow(DrawContext context, int x, int y, int width, int height, float radius) {
+    public static void drawShadow(GuiGraphics context, int x, int y, int width, int height, float radius) {
         drawRoundedRect(context, x + 2, y + 3, width, height, radius, 0x40000000);
     }
 
@@ -66,12 +67,12 @@ public final class RenderUtil {
         return Math.round(from + (to - from) * t);
     }
 
-    public static void drawText(DrawContext context, TextRenderer textRenderer, String text, int x, int y, int color) {
+    public static void drawText(GuiGraphics context, Font textRenderer, String text, int x, int y, int color) {
         context.drawText(textRenderer, text, x, y, color, true);
     }
 
-    public static void drawCenteredText(DrawContext context, TextRenderer textRenderer, String text, int centerX, int y, int color) {
-        int width = textRenderer.getWidth(text);
+    public static void drawCenteredText(GuiGraphics context, Font textRenderer, String text, int centerX, int y, int color) {
+        int width = textRenderer.width(text);
         context.drawText(textRenderer, text, centerX - width / 2, y, color, true);
     }
 
@@ -80,13 +81,7 @@ public final class RenderUtil {
     }
 
     public static String keyName(int keyCode) {
-        if (keyCode == org.lwjgl.glfw.GLFW.GLFW_KEY_UNKNOWN) {
-            return "None";
-        }
-        String name = org.lwjgl.glfw.GLFW.glfwGetKeyName(keyCode, 0);
-        if (name == null) {
-            return "Key " + keyCode;
-        }
-        return name.toUpperCase();
+        if (keyCode == -1) return "None";
+        return InputConstants.getKey(keyCode, 0).getDisplayName().getString();
     }
 }

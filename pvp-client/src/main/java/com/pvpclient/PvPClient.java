@@ -21,14 +21,13 @@ import com.pvpclient.util.CombatState;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
-import net.minecraft.entity.LivingEntity;
-import net.minecraft.util.ActionResult;
-import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.InteractionResult;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.option.KeyBinding;
-import net.minecraft.client.util.InputUtil;
-import org.lwjgl.glfw.GLFW;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.KeyMapping;
+import com.mojang.blaze3d.platform.InputConstants;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -46,7 +45,7 @@ public class PvPClient implements ClientModInitializer {
     private ConfigManager configManager;
     private KnowledgeManager knowledgeManager;
     private KitManager kitManager;
-    private KeyBinding clickGuiKey;
+    private KeyMapping clickGuiKey;
 
     @Override
     public void onInitializeClient() {
@@ -61,21 +60,21 @@ public class PvPClient implements ClientModInitializer {
         knowledgeManager.init();
         kitManager.init();
 
-        clickGuiKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-                "key.pvpclient.clickgui", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_SHIFT, "key.categories.pvpclient"));
+        clickGuiKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+                "key.pvpclient.clickgui", InputConstants.Type.KEYBOARD, InputConstants.KEY_RIGHT_SHIFT, KeyMapping.Category.MISC));
 
         AttackEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
-            if (player == MinecraftClient.getInstance().player) {
+            if (player == Minecraft.getInstance().player) {
                 if (entity instanceof LivingEntity living) {
                     var autoCrit = moduleManager.getByName("AutoCrit");
-                    if (autoCrit instanceof AutoCritModule crit && crit.onAttackAttempt(MinecraftClient.getInstance(), living)) {
-                        return ActionResult.FAIL;
+                    if (autoCrit instanceof AutoCritModule crit && crit.onAttackAttempt(Minecraft.getInstance(), living)) {
+                        return InteractionResult.FAIL;
                     }
                     CombatState.get().setTarget(living);
-                    CombatState.get().onAttack(living, player.getMainHandStack());
+                    CombatState.get().onAttack(living, player.getMainHandItem());
                 }
             }
-            return ActionResult.PASS;
+            return InteractionResult.PASS;
         });
         ClientTickEvents.END_CLIENT_TICK.register(this::onTick);
         HudRenderCallback.EVENT.register((drawContext, tickCounter) -> HudManager.render(drawContext, tickCounter.getTickDelta(false)));
@@ -95,8 +94,8 @@ public class PvPClient implements ClientModInitializer {
         HudManager.register(new CustomCrosshairHud());
     }
 
-    private void onTick(MinecraftClient client) {
-        if (clickGuiKey.wasPressed()) {
+    private void onTick(Minecraft client) {
+        if (clickGuiKey.consumeClick()) {
             if (client.currentScreen == null) {
                 client.setScreen(new ClickGuiScreen());
             } else if (client.currentScreen instanceof ClickGuiScreen) {

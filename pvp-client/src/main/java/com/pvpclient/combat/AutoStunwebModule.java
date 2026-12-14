@@ -6,16 +6,16 @@ import com.pvpclient.setting.BooleanSetting;
 import com.pvpclient.setting.NumberSetting;
 import com.pvpclient.util.CombatState;
 import com.pvpclient.util.CombatUtil;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.entity.LivingEntity;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
-import net.minecraft.network.packet.c2s.play.UpdateSelectedSlotC2SPacket;
-import net.minecraft.util.Hand;
-import net.minecraft.util.hit.BlockHitResult;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.Direction;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.network.protocol.game.ServerboundSetCarriedItemPacket;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 
 /**
  * Auto stunweb: places a cobweb at the target's feet when the target is in
@@ -40,9 +40,9 @@ public class AutoStunwebModule extends Module {
     }
 
     @Override
-    protected void onTick(MinecraftClient client) {
-        ClientPlayerEntity player = client.player;
-        if (player == null || client.world == null || client.interactionManager == null) {
+    protected void onTick(Minecraft client) {
+        LocalPlayer player = client.player;
+        if (player == null || client.level == null || client.interactionManager == null) {
             return;
         }
         if (System.currentTimeMillis() - lastPlaceMs < cooldownMs.getValue()) {
@@ -52,50 +52,50 @@ public class AutoStunwebModule extends Module {
         if (target == null || target.distanceTo(player) > range.getValue()) {
             return;
         }
-        if (CombatUtil.isInCobweb(client.world, target)) {
+        if (CombatUtil.isInCobweb(client.level, target)) {
             return;
         }
-        if (onlyWhenTargetMoving.getValue() && target.getVelocity().lengthSquared() < 0.001) {
+        if (onlyWhenTargetMoving.getValue() && target.getDeltaMovement().lengthSquared() < 0.001) {
             return;
         }
-        BlockPos feet = target.getBlockPos();
-        if (!client.world.getBlockState(feet).isAir()) {
+        BlockPos feet = target.blockPosition();
+        if (!client.level.getBlockState(feet).isAir()) {
             return;
         }
         int cobwebSlot = findCobweb(player);
         if (cobwebSlot < 0) {
             return;
         }
-        if (!autoSelectCobweb.getValue() && !player.getMainHandStack().isOf(Items.COBWEB)) return;
+        if (!autoSelectCobweb.getValue() && !player.getMainHandItem().isOf(Items.COBWEB)) return;
         if (autoSelectCobweb.getValue() && cobwebSlot != player.getInventory().selectedSlot) {
             previousSlot = player.getInventory().selectedSlot;
             player.getInventory().selectedSlot = cobwebSlot;
-            player.networkHandler.sendPacket(new UpdateSelectedSlotC2SPacket(cobwebSlot));
+            player.networkHandler.sendPacket(new ServerboundSetCarriedItemPacket(cobwebSlot));
         }
         BlockPos below = feet.down();
-        if (!client.world.getBlockState(below).isSolidBlock(client.world, below)) {
+        if (!client.level.getBlockState(below).isSolidBlock(client.level, below)) {
             restoreSlot(player);
             return;
         }
         BlockHitResult hit = new BlockHitResult(feet.toCenterPos(), Direction.UP, below, false);
-        client.interactionManager.interactBlock(player, Hand.MAIN_HAND, hit);
-        player.swingHand(Hand.MAIN_HAND);
+        client.interactionManager.interactBlock(player, InteractionHand.MAIN_HAND, hit);
+        player.swingHand(InteractionHand.MAIN_HAND);
         lastPlaceMs = System.currentTimeMillis();
         CombatState.get().onStunwebAttempt();
         restoreSlot(player);
     }
 
-    private void restoreSlot(ClientPlayerEntity player) {
+    private void restoreSlot(LocalPlayer player) {
         if (autoSelectCobweb.getValue() && previousSlot >= 0) {
             player.getInventory().selectedSlot = previousSlot;
-            player.networkHandler.sendPacket(new UpdateSelectedSlotC2SPacket(previousSlot));
+            player.networkHandler.sendPacket(new ServerboundSetCarriedItemPacket(previousSlot));
             previousSlot = -1;
         }
     }
 
-    private int findCobweb(ClientPlayerEntity player) {
+    private int findCobweb(LocalPlayer player) {
         for (int i = 0; i < 9; i++) {
-            ItemStack stack = player.getInventory().getStack(i);
+            ItemStack stack = player.getInventory().getItem(i);
             if (stack.isOf(Items.COBWEB)) {
                 return i;
             }

@@ -1,11 +1,11 @@
 package com.pvpclient.hud;
 
 import com.pvpclient.PvPClient;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.entity.EquipmentSlot;
-import net.minecraft.item.ItemStack;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ItemStack;
 
 /**
  * Worn armor + held items with durability bars.
@@ -18,14 +18,14 @@ public class ArmorHud extends HudElement {
     @Override
     public boolean shouldRender() {
         var client = PvPClient.getInstance();
-        return MinecraftClient.getInstance().player != null && client != null
+        return Minecraft.getInstance().player != null && client != null
                 && client.getModuleManager().getByName("EquipmentInfo").isEnabled();
     }
 
     @Override
-    public void render(DrawContext context) {
-        MinecraftClient client = MinecraftClient.getInstance();
-        ClientPlayerEntity player = client.player;
+    public void render(GuiGraphics context) {
+        Minecraft client = Minecraft.getInstance();
+        LocalPlayer player = client.player;
         if (player == null) {
             return;
         }

@@ -4,7 +4,7 @@ import com.pvpclient.module.Module;
 import com.pvpclient.module.ModuleCategory;
 import com.pvpclient.setting.BooleanSetting;
 import com.pvpclient.setting.NumberSetting;
-import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.Minecraft;
 
 /** Shared movement telemetry with a feature-specific measurement per module. */
 public class MovementInsightModule extends Module {
@@ -23,13 +23,13 @@ public class MovementInsightModule extends Module {
     }
 
     @Override
-    protected void onTick(MinecraftClient client) {
+    protected void onTick(Minecraft client) {
         var player = client.player;
         if (player == null) { summary = "Waiting for player"; return; }
         boolean forward = client.options.forwardKey.isPressed();
         boolean back = client.options.backKey.isPressed();
         boolean sprint = player.isSprinting();
-        double horizontal = Math.sqrt(player.getVelocity().x * player.getVelocity().x + player.getVelocity().z * player.getVelocity().z);
+        double horizontal = Math.sqrt(player.getDeltaMovement().x * player.getDeltaMovement().x + player.getDeltaMovement().z * player.getDeltaMovement().z);
         if (sprint != previousSprinting) {
             sprintTransitions++;
             lastSprintToggle = System.currentTimeMillis();
@@ -41,8 +41,8 @@ public class MovementInsightModule extends Module {
             case S_TAP -> summary = "Back " + (back ? "held" : "idle") + " · forward " + (forward ? "held" : "idle");
             case SPRINT_RESET -> summary = "Sprint transitions " + sprintTransitions + " · last " + (lastSprintToggle == 0 ? "—" : (System.currentTimeMillis() - lastSprintToggle) + "ms");
             case SPEED -> summary = String.format("Horizontal %.3f blocks/tick", horizontal);
-            case JUMP -> summary = String.format("Jump %s · vertical %.3f", player.isOnGround() ? "grounded" : "airborne", player.getVelocity().y);
-            case STATS -> summary = String.format("Speed %.3f · sprint %s · %s", horizontal, sprint ? "on" : "off", showVertical.getValue() ? String.format("Y %.3f", player.getVelocity().y) : "vertical hidden");
+            case JUMP -> summary = String.format("Jump %s · vertical %.3f", player.isOnGround() ? "grounded" : "airborne", player.getDeltaMovement().y);
+            case STATS -> summary = String.format("Speed %.3f · sprint %s · %s", horizontal, sprint ? "on" : "off", showVertical.getValue() ? String.format("Y %.3f", player.getDeltaMovement().y) : "vertical hidden");
         }
         if (horizontal < threshold.getValue() && metric == Metric.SPEED) summary += " · below threshold";
     }

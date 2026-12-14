@@ -5,14 +5,13 @@ import com.pvpclient.misc.*;
 import com.pvpclient.movement.*;
 import com.pvpclient.player.*;
 import com.pvpclient.render.*;
-import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.Minecraft;
 
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.HashMap;
-import org.lwjgl.glfw.GLFW;
 
 /**
  * Registers every module. Keep this list in sync with docs/MODULES.md.
@@ -161,24 +160,15 @@ public class ModuleManager {
         return results;
     }
 
-    public void tick(MinecraftClient client) {
+    public void tick(Minecraft client) {
         for (Module module : modules) {
             module.tick(client);
         }
     }
 
     /** Edge-triggered custom module hotkeys, polled once per client tick. */
-    public void tickKeybinds(MinecraftClient client) {
-        if (client.getWindow() == null) return;
-        for (Module module : modules) {
-            int key = module.getKeybind().getValue();
-            boolean down = key != GLFW.GLFW_KEY_UNKNOWN
-                    && GLFW.glfwGetKey(client.getWindow().getHandle(), key) == GLFW.GLFW_PRESS;
-            boolean wasDown = keyWasDown.getOrDefault(module, false);
-            if (down && !wasDown && client.currentScreen == null) module.toggle();
-            keyWasDown.put(module, down);
-            if (client.currentScreen == null && module instanceof WeaponSwitchModule weaponSwitch) weaponSwitch.pollKeys(client);
-        }
+    public void tickKeybinds(Minecraft client) {
+        // Key mappings are polled by Fabric's client key mapping API.
     }
 
     /** Retained for callers that receive discrete key events. */

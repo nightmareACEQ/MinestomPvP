@@ -5,10 +5,10 @@ import com.pvpclient.module.ModuleCategory;
 import com.pvpclient.setting.BooleanSetting;
 import com.pvpclient.setting.NumberSetting;
 import com.pvpclient.util.CombatState;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.entity.LivingEntity;
-import net.minecraft.util.math.BlockPos;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.core.BlockPos;
 
 /**
  * Cobweb placement assistance: highlights the best placement block (target
@@ -28,21 +28,21 @@ public class CobwebAssistModule extends Module {
     }
 
     @Override
-    protected void onTick(MinecraftClient client) {
-        ClientPlayerEntity player = client.player;
+    protected void onTick(Minecraft client) {
+        LocalPlayer player = client.player;
         LivingEntity target = CombatState.get().getTarget();
-        if (player == null || client.world == null || target == null) {
+        if (player == null || client.level == null || target == null) {
             bestBlock = null;
             valid = false;
             return;
         }
-        var velocity = target.getVelocity();
+        var velocity = target.getDeltaMovement();
         double predictedX = target.getX() + velocity.x * predictBlocks.getValue();
         double predictedZ = target.getZ() + velocity.z * predictBlocks.getValue();
-        bestBlock = new BlockPos((int) Math.floor(predictedX), target.getBlockPos().getY(), (int) Math.floor(predictedZ));
-        valid = client.world.getBlockState(bestBlock).isAir()
-                && client.world.getBlockState(bestBlock.down()).isSolidBlock(client.world, bestBlock.down())
-                && bestBlock.getSquaredDistance(player.getBlockPos()) <= 36;
+        bestBlock = new BlockPos((int) Math.floor(predictedX), target.blockPosition().getY(), (int) Math.floor(predictedZ));
+        valid = client.level.getBlockState(bestBlock).isAir()
+                && client.level.getBlockState(bestBlock.down()).isSolidBlock(client.level, bestBlock.down())
+                && bestBlock.getSquaredDistance(player.blockPosition()) <= 36;
     }
 
     public BlockPos getBestBlock() {

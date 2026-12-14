@@ -5,7 +5,7 @@ import com.pvpclient.module.ModuleCategory;
 import com.pvpclient.setting.BooleanSetting;
 import com.pvpclient.setting.ModeSetting;
 import com.pvpclient.setting.NumberSetting;
-import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.Minecraft;
 
 import java.util.List;
 import java.util.Map;
@@ -32,7 +32,7 @@ public final class PotionTimerModule extends Module {
     private final Map<String, Boolean> visibility = new ConcurrentHashMap<>();
     private final Map<String, Integer> warningOverrides = new ConcurrentHashMap<>();
     public PotionTimerModule() { super("PotionTimer", "Compact timer HUD for active potion effects", ModuleCategory.RENDER); }
-    @Override protected void onTick(MinecraftClient client) { }
+    @Override protected void onTick(Minecraft client) { }
     public boolean isEffectVisible(String key) {
         Boolean custom = visibility.get(key);
         if (custom != null) return custom;

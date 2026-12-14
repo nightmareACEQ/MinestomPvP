@@ -5,12 +5,12 @@ import com.pvpclient.config.Theme;
 import com.pvpclient.render.TargetHudModule;
 import com.pvpclient.util.CombatState;
 import com.pvpclient.util.RenderUtil;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.font.TextRenderer;
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.entity.EquipmentSlot;
-import net.minecraft.entity.LivingEntity;
-import net.minecraft.item.ItemStack;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
 
 /**
  * Compact, customizable target HUD: name, health bar, absorption, armor items,
@@ -28,9 +28,9 @@ public class TargetHud extends HudElement {
     }
 
     @Override
-    public void render(DrawContext context) {
-        MinecraftClient client = MinecraftClient.getInstance();
-        TextRenderer textRenderer = client.textRenderer;
+    public void render(GuiGraphics context) {
+        Minecraft client = Minecraft.getInstance();
+        Font textRenderer = client.textRenderer;
         Theme theme = PvPClient.getInstance().getConfigManager().getTheme();
         TargetHudModule module = module();
         LivingEntity target = CombatState.get().getTarget();
@@ -38,7 +38,7 @@ public class TargetHud extends HudElement {
             return;
         }
 
-        int width = (int) (module.getWidth().getValue() * getScale());
+        int width = (int) (module.width().getValue() * getScale());
         int height = (int) (module.getHeight().getValue() * getScale());
         setSize(width, height);
 
@@ -61,7 +61,7 @@ public class TargetHud extends HudElement {
             context.fill(barX, barY, barX + fillWidth, barY + barHeight, healthColor);
         }
         String healthText = String.format("%.1f", target.getHealth());
-        RenderUtil.drawText(context, textRenderer, healthText, barX + barWidth - textRenderer.getWidth(healthText), barY - 8, theme.getTextSecondary());
+        RenderUtil.drawText(context, textRenderer, healthText, barX + barWidth - textRenderer.width(healthText), barY - 8, theme.getTextSecondary());
 
         int armorY = barY + barHeight + 5;
         if (module.showArmor()) {

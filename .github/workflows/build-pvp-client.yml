@@ -20,40 +20,37 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v5
 
-      - name: Set up Java 21
+      - name: Set up Java 25
         uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: "21"
+          java-version: "25"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v5
 
       - name: Build mod
+        working-directory: pvp-client
         shell: bash
         run: |
           set +e
-          ./gradlew :pvp-client:build --no-daemon > build.log 2>&1
+          ./gradlew build --no-daemon > build.log 2>&1
           result=$?
           cat build.log
           if [ "$result" -ne 0 ]; then
             {
-              echo "### Build failed — final 120 log lines"
+              echo "### Build failed — complete build log"
               echo '```text'
-              tail -n 120 build.log
+              cat build.log
               echo '```'
             } >> "$GITHUB_STEP_SUMMARY"
-            grep -Ei '(error|^e: |\.gradle\.kts:[0-9]+|caused by|could not|failed|fabricmc|fabric-loom|https?://|what went wrong|resource missing)' build.log | tail -n 40 | while IFS= read -r line; do
-              echo "::error::$line"
-            done
           fi
           exit "$result"
 
       - name: Upload Fabric mod jar
         uses: actions/upload-artifact@v4
         with:
-          name: pvpclient-fabric-1.0.0
+          name: pvpclient-fabric-26.3
           path: pvp-client/build/libs/pvpclient-1.0.0.jar
           if-no-files-found: error
           retention-days: 30
-

@@ -7,8 +7,8 @@ import com.pvpclient.setting.ColorSetting;
 import com.pvpclient.setting.NumberSetting;
 import com.pvpclient.util.CombatState;
 import com.pvpclient.util.CombatUtil;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
 
 /**
  * Critical-hit readiness indicator: can-crit state, cooldown %, fall distance.
@@ -35,13 +35,13 @@ public class CritInfoModule extends Module {
     }
 
     @Override
-    protected void onTick(MinecraftClient client) {
-        ClientPlayerEntity player = client.player;
+    protected void onTick(Minecraft client) {
+        LocalPlayer player = client.player;
         if (player == null) {
             return;
         }
         fallDistance = CombatState.get().getFallDistance();
-        cooldown = player.getAttackCooldownProgress(0.5f);
+        cooldown = player.getAttackStrengthScale(0.5f);
         critReady = CombatUtil.canCrit(player, fallDistance) && cooldown >= 0.9f;
     }
 

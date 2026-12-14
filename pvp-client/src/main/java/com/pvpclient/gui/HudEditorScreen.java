@@ -5,19 +5,19 @@ import com.pvpclient.config.Theme;
 import com.pvpclient.hud.HudElement;
 import com.pvpclient.hud.HudManager;
 import com.pvpclient.util.RenderUtil;
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.text.Text;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
 
 /** Live editor: drag elements, mouse-wheel resize, right-click visibility, R resets layout. */
 public final class HudEditorScreen extends Screen {
     private HudElement selected;
     private int dragX, dragY;
     private boolean dragging;
-    public HudEditorScreen() { super(Text.literal("PvPClient HUD Editor")); }
+    public HudEditorScreen() { super(Component.literal("PvPClient HUD Editor")); }
     @Override public boolean shouldPause() { return false; }
 
-    @Override public void render(DrawContext context, int mouseX, int mouseY, float delta) {
+    @Override public void render(GuiGraphics context, int mouseX, int mouseY, float delta) {
         Theme theme = PvPClient.getInstance().getConfigManager().getTheme();
         context.fill(0, 0, width, height, 0x30000000);
         RenderUtil.drawRoundedRect(context, 10, 10, 250, 42, 7, theme.getPanelBackground());
@@ -25,7 +25,7 @@ public final class HudEditorScreen extends Screen {
         RenderUtil.drawText(context, textRenderer, "Right-click toggle · R reset · Esc close", 20, 32, theme.getTextSecondary());
         for (HudElement element : HudManager.getElements()) {
             if (!element.isVisible()) continue;
-            int w = Math.max(32, element.getWidth()); int h = Math.max(16, element.getHeight());
+            int w = Math.max(32, element.width()); int h = Math.max(16, element.getHeight());
             int color = element == selected ? theme.getAccentPrimary() : 0xA0FFFFFF;
             context.fill(element.getX() - 2, element.getY() - 2, element.getX() + w + 2, element.getY() + h + 2, 0x25000000);
             context.fill(element.getX() - 1, element.getY() - 1, element.getX() + w + 1, element.getY(), color);
