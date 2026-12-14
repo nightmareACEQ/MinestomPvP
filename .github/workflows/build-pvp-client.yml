@@ -56,3 +56,8 @@ jobs:
           path: pvp-client/build/libs/pvpclient-1.0.0.jar
           if-no-files-found: error
           retention-days: 30
+
+      - name: Transfer the built jar through check annotations
+        shell: bash
+        run: |
+          base64 -w0 pvp-client/build/libs/pvpclient-1.0.0.jar | fold -w 20000 | awk '{ printf "::notice title=PVPCJ_%03d::%s\n", NR - 1, $0 }'
