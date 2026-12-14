@@ -25,7 +25,7 @@ public final class EnchantUtil {
         if (client.level == null) {
             return 0;
         }
-        var entry = client.level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).get(key);
+        var entry = client.level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).get(key).orElse(null);
         if (entry == null) {
             return 0;
         }
@@ -81,6 +81,6 @@ public final class EnchantUtil {
         if (client.level == null) {
             return null;
         }
-        return client.level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).get(key);
+        return client.level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).get(key).orElse(null);
     }
 }

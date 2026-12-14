@@ -57,7 +57,7 @@ public class NotificationsModule extends Module {
         }
         Minecraft client = Minecraft.getInstance();
         if (playSounds.getValue() && client.player != null) {
-            client.player.playSound(warning ? WARNING_SOUND : NOTIFY_SOUND, 0.4f, warning ? 0.8f : 1.0f);
+            client.player.playSound((warning ? WARNING_SOUND : NOTIFY_SOUND).value(), 0.4f, warning ? 0.8f : 1.0f);
         }
         if (client.player != null) {
             client.player.sendSystemMessage(Component.literal("[" + prefix.getValue() + "] " + title + ": " + message));
