@@ -38,7 +38,7 @@ public class ArmorHud extends HudElement {
         for (EquipmentSlot slot : slots) {
             ItemStack stack = player.getItemBySlot(slot);
             if (!stack.isEmpty()) {
-                context.drawItem(stack, x, y);
+                context.item(stack, x, y);
                 if (stack.isDamageableItem()) {
                     float fraction = 1.0f - (float) stack.getDamageValue() / stack.getMaxDamage();
                     int barWidth = 16;

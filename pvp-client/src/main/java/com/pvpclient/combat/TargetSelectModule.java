@@ -72,6 +72,6 @@ public class TargetSelectModule extends Module {
     @Override public String getStatusText() {
         LivingEntity target = CombatState.get().getTarget();
         var player = net.minecraft.client.Minecraft.getInstance().player;
-        return target == null || player == null ? "No target · " + mode.getValue() : target.getName().getString() + " · " + String.format("%.1fm", target.distanceTo(player));
+        return target == null || player == null ? "No target · " + mode.getValue() : target.getDisplayName().getString() + " · " + String.format("%.1fm", target.distanceTo(player));
     }
 }

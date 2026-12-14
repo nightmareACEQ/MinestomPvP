@@ -68,7 +68,7 @@ public class WeaponSwitchModule extends Module {
         for (int i = 0; i < 9; i++) {
             ItemStack stack = player.getInventory().getItem(i);
             if (!stack.isEmpty() && stack.getItem().toString().contains(keyword)) {
-                player.getInventory().selectedSlot = i;
+                player.getInventory().setSelectedSlot(i);
                 return;
             }
         }

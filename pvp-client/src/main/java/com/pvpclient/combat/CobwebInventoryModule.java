@@ -32,7 +32,7 @@ public class CobwebInventoryModule extends Module {
         var inventory = player.getInventory();
         totalCobwebs = 0;
         hotbarCobwebs = 0;
-        for (int i = 0; i < inventory.size(); i++) {
+        for (int i = 0; i < inventory.getContainerSize(); i++) {
             ItemStack stack = inventory.getItem(i);
             if (stack.is(Items.COBWEB)) {
                 totalCobwebs += stack.getCount();

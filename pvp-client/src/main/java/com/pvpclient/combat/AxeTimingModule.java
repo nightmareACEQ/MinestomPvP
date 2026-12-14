@@ -32,7 +32,7 @@ public class AxeTimingModule extends Module {
         holdingAxe = !player.getMainHandItem().isEmpty()
                 && player.getMainHandItem().getItem().toString().contains("axe");
         cooldown = player.getAttackStrengthScale(0.5f);
-        double perTick = player.getAttackCooldownProgressPerTick();
+        double perTick = player.getAttackStrengthScale(0.0f);
         msUntilFullDamage = perTick <= 0 ? 0 : (long) ((1.0 - cooldown) / perTick * 50.0);
     }
 

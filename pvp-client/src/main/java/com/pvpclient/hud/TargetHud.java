@@ -46,7 +46,7 @@ public class TargetHud extends HudElement {
         RenderUtil.drawRoundedRect(context, getX(), getY(), width, height, 6.0f, theme.getPanelBackground());
         RenderUtil.drawRoundedBorder(context, getX(), getY(), width, height, 6.0f, theme.getPanelBorder());
 
-        String name = target.getName().getString();
+        String name = target.getDisplayName().getString();
         RenderUtil.drawText(context, font, name, getX() + 6, getY() + 5, theme.getTextPrimary());
 
         float healthFraction = target.getMaxHealth() > 0 ? target.getHealth() / target.getMaxHealth() : 0.0f;
@@ -69,7 +69,7 @@ public class TargetHud extends HudElement {
             int armorX = getX() + 6;
             for (EquipmentSlot slot : slots) {
                 ItemStack stack = target.getItemBySlot(slot);
-                if (!stack.isEmpty()) context.drawItem(stack, armorX, armorY);
+                if (!stack.isEmpty()) context.item(stack, armorX, armorY);
                 armorX += 18;
             }
         }

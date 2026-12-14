@@ -19,7 +19,6 @@ public final class HudEditorScreen extends Screen {
     private int dragX, dragY;
     private boolean dragging;
     public HudEditorScreen() { super(Component.literal("PvPClient HUD Editor")); }
-    @Override public boolean shouldPause() { return false; }
 
     @Override public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
         Theme theme = PvPClient.getInstance().getConfigManager().getTheme();
@@ -71,7 +70,7 @@ public final class HudEditorScreen extends Screen {
     }
     @Override public boolean keyPressed(KeyEvent event) {
         int keyCode = event.key();
-        if (keyCode == InputConstants.KEY_ESCAPE) { close(); return true; }
+        if (keyCode == InputConstants.KEY_ESCAPE) { minecraft.gui.setScreen(null); return true; }
         if (keyCode == InputConstants.KEY_R) { int x = 20; int y = 20; for (HudElement element : HudManager.getElements()) { element.setX(x); element.setY(y); x += 10; y += 12; } HudManager.markDirty(); return true; }
         return super.keyPressed(event);
     }

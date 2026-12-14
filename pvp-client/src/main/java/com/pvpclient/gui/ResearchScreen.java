@@ -12,7 +12,6 @@ import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Util;
 
 import java.util.List;
 
@@ -22,7 +21,6 @@ public final class ResearchScreen extends Screen {
     private int selected;
     private boolean videosTab;
     public ResearchScreen() { super(Component.literal("PvP Research")); }
-    @Override public boolean shouldPause() { return false; }
     private List<ResearchRepo> repos() { return PvPClient.getInstance().getKnowledgeManager().getRepos().stream().filter(r -> query.isBlank() || (r.getName()+r.getPurpose()+r.getMechanics()).toLowerCase().contains(query.toLowerCase())).toList(); }
     private List<ResearchVideo> videos() { return PvPClient.getInstance().getKnowledgeManager().searchVideos(query); }
 
@@ -79,17 +77,17 @@ public final class ResearchScreen extends Screen {
         char chr = (char) event.codepoint(); if (!Character.isISOControl(chr)) { query += chr; selected = 0; return true; } return super.charTyped(event); }
     @Override public boolean keyPressed(KeyEvent event) {
         int keyCode = event.key();
-        if (keyCode == InputConstants.KEY_ESCAPE) { close(); return true; }
+        if (keyCode == InputConstants.KEY_ESCAPE) { minecraft.gui.setScreen(null); return true; }
         if (keyCode == InputConstants.KEY_TAB) { videosTab = !videosTab; selected = 0; return true; }
         if (keyCode == InputConstants.KEY_BACKSPACE && !query.isEmpty()) { query = query.substring(0, query.length()-1); return true; }
         if (keyCode == InputConstants.KEY_RETURN) { openSelected(); return true; }
-        if (keyCode == 65 && videosTab && !videos().isEmpty()) { PvPClient.getInstance().getKnowledgeManager().addVideoToLibrary(videos().get(Math.min(selected, videos().size()-1))); return true; }
+        if (keyCode == InputConstants.KEY_A && videosTab && !videos().isEmpty()) { PvPClient.getInstance().getKnowledgeManager().addVideoToLibrary(videos().get(Math.min(selected, videos().size()-1))); return true; }
         return super.keyPressed(event);
     }
     private void openSelected() {
         try {
-            if (videosTab && !videos().isEmpty()) Util.getOperatingSystem().open(videos().get(Math.min(selected, videos().size()-1)).getUrl());
-            else if (!videosTab && !repos().isEmpty()) Util.getOperatingSystem().open(repos().get(Math.min(selected, repos().size()-1)).getUrl());
+            if (videosTab && !videos().isEmpty()) java.awt.Desktop.getDesktop().browse(java.net.URI.create(videos().get(Math.min(selected, videos().size()-1)).getUrl()));
+            else if (!videosTab && !repos().isEmpty()) java.awt.Desktop.getDesktop().browse(java.net.URI.create(repos().get(Math.min(selected, repos().size()-1)).getUrl()));
         } catch (Exception e) { PvPClient.LOGGER.warn("Could not open research link", e); }
     }
     private static String clip(String s, int n) { if (s == null) return ""; return s.length() > n ? s.substring(0, n-1) + "…" : s; }

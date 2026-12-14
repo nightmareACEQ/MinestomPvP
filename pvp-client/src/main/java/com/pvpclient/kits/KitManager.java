@@ -95,10 +95,10 @@ public class KitManager {
         var client = net.minecraft.client.Minecraft.getInstance();
         if (client.player != null) {
             var inventory = client.player.getInventory();
-            for (int i = 0; i < inventory.size(); i++) {
+            for (int i = 0; i < inventory.getContainerSize(); i++) {
                 var stack = inventory.getItem(i);
                 if (!stack.isEmpty()) {
-                    String id = net.minecraft.registry.Registries.ITEM.getId(stack.getItem()).toString();
+                    String id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
                     items.put(id, stack.getCount());
                 }
             }

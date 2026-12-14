@@ -26,7 +26,6 @@ public final class KitScreen extends Screen {
     private int lastHits, lastMisses;
     private long lastActionMs;
     public KitScreen() { super(Component.literal("Kits and Training")); }
-    @Override public boolean shouldPause() { return false; }
     private List<Kit> kits() { return PvPClient.getInstance().getKitManager().getKits(); }
 
     @Override public void tick() {
@@ -76,7 +75,7 @@ public final class KitScreen extends Screen {
         char chr = (char) event.codepoint(); if (naming && !Character.isISOControl(chr)) { draftName += chr; return true; } return super.charTyped(event); }
     @Override public boolean keyPressed(KeyEvent event) {
         int keyCode = event.key();
-        if (keyCode == InputConstants.KEY_ESCAPE) { if (active != null) { active.finish(); lastSession = active; active = null; } close(); return true; }
+        if (keyCode == InputConstants.KEY_ESCAPE) { if (active != null) { active.finish(); lastSession = active; active = null; } minecraft.gui.setScreen(null); return true; }
         if (naming) {
             if (keyCode == InputConstants.KEY_RETURN) { if (!draftName.isBlank()) PvPClient.getInstance().getKitManager().createKitFromCurrentLoadout(draftName.trim(), "Captured client inventory preset"); naming = false; draftName = ""; return true; }
             if (keyCode == InputConstants.KEY_BACKSPACE && !draftName.isEmpty()) draftName = draftName.substring(0, draftName.length()-1);

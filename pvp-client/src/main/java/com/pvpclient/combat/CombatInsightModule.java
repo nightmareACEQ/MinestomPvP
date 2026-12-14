@@ -79,7 +79,7 @@ public class CombatInsightModule extends Module {
             case PROJECTILE_INFO -> summary = "Pearls " + count(player, Items.ENDER_PEARL) + " · charges " + count(player, Items.WIND_CHARGE);
             case TARGET_MOVEMENT -> summary = target == null ? "No target" : String.format("Speed %.2f · horizontal %.2f", target.getDeltaMovement().length(), Math.sqrt(target.getDeltaMovement().x * target.getDeltaMovement().x + target.getDeltaMovement().z * target.getDeltaMovement().z));
             case POSITIONING -> summary = target == null ? "No target" : String.format("Range %.1fm · vertical delta %.1fm", distance, target.getY() - player.getY());
-            case WEAPON_ATTRIBUTES -> summary = String.format("Attack %.1f · held %s", player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE), hand.isEmpty() ? "empty" : hand.getName().getString());
+            case WEAPON_ATTRIBUTES -> summary = String.format("Attack %.1f · held %s", player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE), hand.isEmpty() ? "empty" : hand.getDisplayName().getString());
             case REACH_INSPECTOR -> summary = target == null ? "No target · client melee reach is server-dependent" : String.format("Target %.2fm · vanilla hitbox checks apply", distance);
             case ATTRIBUTE_INSPECT -> summary = String.format("Attack %.1f · armor %.0f · toughness %.1f", player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE), CombatUtil.armorPoints(player), CombatUtil.toughness(player));
             case RANGE_INFO -> summary = target == null ? "No target" : String.format("%.2fm / %.1fm configured", distance, scanRange.getValue());
@@ -91,7 +91,7 @@ public class CombatInsightModule extends Module {
 
     private static int count(net.minecraft.client.player.LocalPlayer player, net.minecraft.world.item.Item item) {
         int total = 0;
-        for (int i = 0; i < player.getInventory().size(); i++) {
+        for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
             ItemStack stack = player.getInventory().getItem(i);
             if (stack.is(item)) total += stack.getCount();
         }

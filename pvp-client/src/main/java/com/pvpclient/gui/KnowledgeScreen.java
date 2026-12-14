@@ -23,7 +23,6 @@ public final class KnowledgeScreen extends Screen {
     private KnowledgeEntry editingEntry;
     private int selected;
     public KnowledgeScreen() { super(Component.literal("PvP Knowledge")); }
-    @Override public boolean shouldPause() { return false; }
     private List<KnowledgeEntry> results() { return PvPClient.getInstance().getKnowledgeManager().search(query); }
 
     @Override public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
@@ -75,7 +74,7 @@ public final class KnowledgeScreen extends Screen {
     }
     @Override public boolean keyPressed(KeyEvent event) {
         int keyCode = event.key();
-        if (keyCode == InputConstants.KEY_ESCAPE) { close(); return true; }
+        if (keyCode == InputConstants.KEY_ESCAPE) { minecraft.gui.setScreen(null); return true; }
         if (keyCode == InputConstants.KEY_N && !creating) { creating = true; editingEntry = null; draft = ""; return true; }
         if (keyCode == InputConstants.KEY_E && !creating && !results().isEmpty()) { editingEntry = results().get(Math.min(selected, results().size()-1)); draft = editingEntry.getMechanic() + " | " + editingEntry.getExplanation(); creating = true; return true; }
         if (keyCode == InputConstants.KEY_BACKSPACE) { if (creating && !draft.isEmpty()) draft = draft.substring(0, draft.length()-1); else if (!query.isEmpty()) query = query.substring(0, query.length()-1); return true; }

@@ -26,8 +26,8 @@ public class MovementInsightModule extends Module {
     protected void onTick(Minecraft client) {
         var player = client.player;
         if (player == null) { summary = "Waiting for player"; return; }
-        boolean forward = client.options.forwardKey.isPressed();
-        boolean back = client.options.backKey.isPressed();
+        boolean forward = client.options.keyUp.isDown();
+        boolean back = client.options.keyDown.isDown();
         boolean sprint = player.isSprinting();
         double horizontal = Math.sqrt(player.getDeltaMovement().x * player.getDeltaMovement().x + player.getDeltaMovement().z * player.getDeltaMovement().z);
         if (sprint != previousSprinting) {

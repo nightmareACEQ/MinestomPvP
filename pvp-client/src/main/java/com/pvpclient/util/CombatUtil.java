@@ -96,7 +96,7 @@ public final class CombatUtil {
             return false;
         }
         if (entity instanceof LivingEntity living) {
-            return living.getHealth() > 0.0f && !!living.isAlive();
+            return living.getHealth() > 0.0f && living.isAlive();
         }
         return false;
     }

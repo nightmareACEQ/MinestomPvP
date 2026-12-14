@@ -30,7 +30,6 @@ public final class ClickGuiScreen extends Screen {
     private KeybindSetting binding;
 
     public ClickGuiScreen() { super(Component.literal("PvPClient ClickGUI")); for (ModuleCategory c : ModuleCategory.values()) scroll.put(c, 0); }
-    @Override public boolean shouldPause() { return false; }
 
     @Override public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
         Theme theme = PvPClient.getInstance().getConfigManager().getTheme();
@@ -103,7 +102,7 @@ public final class ClickGuiScreen extends Screen {
             if (module.isExpanded()) {
                 String status = module.getStatusText();
                 if (status != null && !status.isBlank() && cursor + 14 <= bottom) {
-                    String compactStatus = font.trimToWidth(status, w - 22);
+                    String compactStatus = (status.length() > 24 ? status.substring(0, 23) + "…" : status);
                     RenderUtil.drawText(context, font, compactStatus, x + 10, cursor + 3, theme.getTextSecondary());
                     cursor += 14;
                 }
@@ -196,7 +195,7 @@ public final class ClickGuiScreen extends Screen {
     @Override public boolean keyPressed(KeyEvent event) {
         int keyCode = event.key();
         if (binding != null) { binding.setValue(keyCode); binding = null; markDirty(); return true; }
-        if (keyCode == InputConstants.KEY_ESCAPE) { if (editingString != null) { editingString = null; return true; } close(); return true; }
+        if (keyCode == InputConstants.KEY_ESCAPE) { if (editingString != null) { editingString = null; return true; } minecraft.gui.setScreen(null); return true; }
         if (keyCode == InputConstants.KEY_BACKSPACE) {
             if (editingString != null && !editingString.getValue().isEmpty()) editingString.setValue(editingString.getValue().substring(0, editingString.getValue().length() - 1));
             else if (!search.isEmpty()) search = search.substring(0, search.length() - 1);

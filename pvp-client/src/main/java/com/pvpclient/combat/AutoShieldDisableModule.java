@@ -39,14 +39,14 @@ public class AutoShieldDisableModule extends Module {
         LivingEntity target = CombatState.get().getTarget();
         if (target == null || target.distanceTo(player) > range.getValue()) {
             if (switched && switchBack.getValue() && previousSlot >= 0) {
-                player.getInventory().selectedSlot = previousSlot;
+                player.getInventory().setSelectedSlot(previousSlot);
                 switched = false;
             }
             return;
         }
         if (!target.isBlocking()) {
             if (switched && switchBack.getValue() && previousSlot >= 0) {
-                player.getInventory().selectedSlot = previousSlot;
+                player.getInventory().setSelectedSlot(previousSlot);
                 switched = false;
             }
             return;
@@ -59,8 +59,8 @@ public class AutoShieldDisableModule extends Module {
         }
         int axeSlot = findAxe(player);
         if (axeSlot >= 0) {
-            previousSlot = player.getInventory().selectedSlot;
-            player.getInventory().selectedSlot = axeSlot;
+            previousSlot = player.getInventory().getSelectedSlot();
+            player.getInventory().setSelectedSlot(axeSlot);
             switched = true;
         }
     }
@@ -83,7 +83,7 @@ public class AutoShieldDisableModule extends Module {
     @Override
     protected void onDisable() {
         var player = Minecraft.getInstance().player;
-        if (switched && player != null && previousSlot >= 0) player.getInventory().selectedSlot = previousSlot;
+        if (switched && player != null && previousSlot >= 0) player.getInventory().setSelectedSlot(previousSlot);
         switched = false;
         previousSlot = -1;
     }

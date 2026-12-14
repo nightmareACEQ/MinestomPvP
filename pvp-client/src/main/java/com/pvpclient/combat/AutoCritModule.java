@@ -10,7 +10,6 @@ import com.pvpclient.util.CombatUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.network.protocol.game.ServerboundMovePlayerPacket;
 
 import java.util.List;
 
@@ -61,8 +60,8 @@ public class AutoCritModule extends Module {
             queuedTarget = null;
             replayingAttack = true;
             try {
-                client.interactionManager.attackEntity(player, target);
-                player.swingHand(net.minecraft.world.InteractionHand.MAIN_HAND);
+                client.gameMode.attackEntity(player, target);
+                player.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
             } finally {
                 replayingAttack = false;
                 restoreSprint(player);
@@ -87,8 +86,11 @@ public class AutoCritModule extends Module {
             player.jump();
             return true;
         }
-        if (mode.is("Packet") && !CombatUtil.canCrit(player, CombatState.get().getFallDistance())) {
-            sendCritPackets(player);
+        if (mode.is("Packet") && player.onGround()) {
+            queuedTarget = target;
+            queuedSinceMs = System.currentTimeMillis();
+            player.jump();
+            return true;
         }
         return false;
     }
@@ -107,7 +109,7 @@ public class AutoCritModule extends Module {
 
     private boolean clientForwardHeld() {
         Minecraft client = Minecraft.getInstance();
-        return client.options != null && client.options.forwardKey.isPressed();
+        return client.options != null && client.options.keyUp.isDown();
     }
 
     private boolean isCritWeapon(LocalPlayer player) {
@@ -119,17 +121,6 @@ public class AutoCritModule extends Module {
                 || item == net.minecraft.world.item.Items.MACE;
     }
 
-    private void sendCritPackets(LocalPlayer player) {
-        double y = player.getY();
-        player.networkHandler.sendPacket(new ServerboundMovePlayerPacket.PositionAndOnGround(
-                player.getX(), y + 0.0625, player.getZ(), false));
-        player.networkHandler.sendPacket(new ServerboundMovePlayerPacket.PositionAndOnGround(
-                player.getX(), y, player.getZ(), false));
-        player.networkHandler.sendPacket(new ServerboundMovePlayerPacket.PositionAndOnGround(
-                player.getX(), y + 0.011, player.getZ(), false));
-        player.networkHandler.sendPacket(new ServerboundMovePlayerPacket.PositionAndOnGround(
-                player.getX(), y, player.getZ(), false));
-    }
 
     public ModeSetting getMode() {
         return mode;

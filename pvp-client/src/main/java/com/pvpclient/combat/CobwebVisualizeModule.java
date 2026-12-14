@@ -48,9 +48,9 @@ public class CobwebVisualizeModule extends Module {
             for (int y = -2; y <= 2; y++) {
                 for (int z = -radius; z <= radius; z++) {
                     if (x * x + z * z > radius * radius) continue;
-                    BlockPos pos = center.add(x, y, z);
+                    BlockPos pos = center.offset(x, y, z);
                     if (client.level.getBlockState(pos).is(net.minecraft.world.level.block.Blocks.COBWEB)) {
-                        nearbyCobwebs.add(pos.toImmutable());
+                        nearbyCobwebs.add(pos.immutable());
                     }
                 }
             }
@@ -64,7 +64,7 @@ public class CobwebVisualizeModule extends Module {
     public String summary() {
         StringBuilder builder = new StringBuilder("Cobwebs " + nearbyCobwebs.size());
         if (!nearbyCobwebs.isEmpty()) {
-            BlockPos nearest = nearbyCobwebs.stream().min(java.util.Comparator.comparingDouble(pos -> pos.getSquaredDistance(net.minecraft.client.Minecraft.getInstance().player.blockPosition()))).orElseThrow();
+            BlockPos nearest = nearbyCobwebs.stream().min(java.util.Comparator.comparingDouble(pos -> pos.getCenter().distanceToSqr(net.minecraft.client.Minecraft.getInstance().player.position()))).orElseThrow();
             builder.append(" nearest ").append(nearest.toShortString());
         }
         if (showBestBlock.getValue() && CombatState.get().getTarget() != null) {

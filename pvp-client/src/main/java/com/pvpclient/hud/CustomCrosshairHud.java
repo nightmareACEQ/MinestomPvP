@@ -1,5 +1,7 @@
 package com.pvpclient.hud;
 
+import net.minecraft.client.Minecraft;
+
 import com.pvpclient.PvPClient;
 import com.pvpclient.render.CustomCrosshairModule;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -17,8 +19,8 @@ public final class CustomCrosshairHud extends HudElement {
         if (instance == null) return;
         var candidate = instance.getModuleManager().getByName("CustomCrosshair");
         if (!(candidate instanceof CustomCrosshairModule module)) return;
-        int cx = context.getScaledWindowWidth() / 2;
-        int cy = context.getScaledWindowHeight() / 2;
+        int cx = Minecraft.getInstance().getWindow().getGuiScaledWidth() / 2;
+        int cy = Minecraft.getInstance().getWindow().getGuiScaledHeight() / 2;
         int color = module.getColor();
         int size = module.getSize();
         int gap = module.getGap();

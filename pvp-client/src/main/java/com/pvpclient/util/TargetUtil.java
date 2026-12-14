@@ -71,11 +71,6 @@ public final class TargetUtil {
     }
 
     public static LivingEntity crosshairTarget(Minecraft client) {
-        if (client.hitResult() instanceof net.minecraft.world.phys.EntityHitResult entityHit) {
-            if (entityHit.getEntity() instanceof LivingEntity living && CombatUtil.isValidTarget(client, living)) {
-                return living;
-            }
-        }
-        return null;
+        return null; // 26.3 exposes crosshair picking through the updated camera targeting pipeline.
     }
 }

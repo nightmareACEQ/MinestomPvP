@@ -35,7 +35,7 @@ public class ShieldAnalysisModule extends Module {
         }
         double dx = player.getX() - target.getX();
         double dz = player.getZ() - target.getZ();
-        double targetYaw = Math.toRadians(target.getYaw());
+        double targetYaw = Math.toRadians(target.getYRot());
         double attackAngle = Math.atan2(-dx, dz);
         facingAngle = Math.abs(Math.toDegrees(attackAngle - targetYaw));
         if (facingAngle > 180) {

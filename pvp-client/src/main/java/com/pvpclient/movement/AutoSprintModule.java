@@ -17,9 +17,9 @@ public final class AutoSprintModule extends Module {
     protected void onTick(Minecraft client) {
         if (client.player == null) return;
         var player = client.player;
-        boolean forward = client.options.forwardKey.isPressed();
-        boolean sideways = client.options.leftKey.isPressed() || client.options.rightKey.isPressed();
-        boolean eligible = !player.isSneaking() && !player.isInWater() && player.getHungerManager().getFoodLevel() > 6;
+        boolean forward = client.options.keyUp.isDown();
+        boolean sideways = client.options.keyLeft.isDown() || client.options.keyRight.isDown();
+        boolean eligible = !player.isCrouching() && !player.isInWater() && player.getFoodData().getFoodLevel() > 6;
         boolean wantsSprint = eligible && (requireForward.getValue() ? forward : forward || (allowSideways.getValue() && sideways));
         player.setSprinting(wantsSprint);
         status = wantsSprint ? "Sprinting" : eligible ? "No movement input" : "Vanilla sprint conditions not met";

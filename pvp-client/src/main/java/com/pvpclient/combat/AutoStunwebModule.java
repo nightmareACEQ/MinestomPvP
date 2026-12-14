@@ -11,7 +11,6 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.network.protocol.game.ServerboundSetCarriedItemPacket;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.core.BlockPos;
@@ -42,7 +41,7 @@ public class AutoStunwebModule extends Module {
     @Override
     protected void onTick(Minecraft client) {
         LocalPlayer player = client.player;
-        if (player == null || client.level == null || client.interactionManager == null) {
+        if (player == null || client.level == null || client.gameMode == null) {
             return;
         }
         if (System.currentTimeMillis() - lastPlaceMs < cooldownMs.getValue()) {
@@ -55,7 +54,7 @@ public class AutoStunwebModule extends Module {
         if (CombatUtil.isInCobweb(client.level, target)) {
             return;
         }
-        if (onlyWhenTargetMoving.getValue() && target.getDeltaMovement().lengthSquared() < 0.001) {
+        if (onlyWhenTargetMoving.getValue() && target.getDeltaMovement().lengthSqr() < 0.001) {
             return;
         }
         BlockPos feet = target.blockPosition();
@@ -67,19 +66,19 @@ public class AutoStunwebModule extends Module {
             return;
         }
         if (!autoSelectCobweb.getValue() && !player.getMainHandItem().is(Items.COBWEB)) return;
-        if (autoSelectCobweb.getValue() && cobwebSlot != player.getInventory().selectedSlot) {
-            previousSlot = player.getInventory().selectedSlot;
-            player.getInventory().selectedSlot = cobwebSlot;
-            player.networkHandler.sendPacket(new ServerboundSetCarriedItemPacket(cobwebSlot));
+        if (autoSelectCobweb.getValue() && cobwebSlot != player.getInventory().getSelectedSlot()) {
+            previousSlot = player.getInventory().getSelectedSlot();
+            player.getInventory().setSelectedSlot(cobwebSlot);
+
         }
-        BlockPos below = feet.down();
-        if (!client.level.getBlockState(below).isSolidBlock(client.level, below)) {
+        BlockPos below = feet.below();
+        if (!client.level.getBlockState(below).blocksMotion()) {
             restoreSlot(player);
             return;
         }
-        BlockHitResult hit = new BlockHitResult(feet.toCenterPos(), Direction.UP, below, false);
-        client.interactionManager.interactBlock(player, InteractionHand.MAIN_HAND, hit);
-        player.swingHand(InteractionHand.MAIN_HAND);
+        BlockHitResult hit = new BlockHitResult(feet.getCenter(), Direction.UP, below, false);
+        client.gameMode.useItemOn(player, InteractionHand.MAIN_HAND, hit);
+        player.swing(InteractionHand.MAIN_HAND);
         lastPlaceMs = System.currentTimeMillis();
         CombatState.get().onStunwebAttempt();
         restoreSlot(player);
@@ -87,8 +86,8 @@ public class AutoStunwebModule extends Module {
 
     private void restoreSlot(LocalPlayer player) {
         if (autoSelectCobweb.getValue() && previousSlot >= 0) {
-            player.getInventory().selectedSlot = previousSlot;
-            player.networkHandler.sendPacket(new ServerboundSetCarriedItemPacket(previousSlot));
+            player.getInventory().setSelectedSlot(previousSlot);
+
             previousSlot = -1;
         }
     }

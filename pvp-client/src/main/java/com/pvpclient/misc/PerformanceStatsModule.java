@@ -14,7 +14,7 @@ public final class PerformanceStatsModule extends Module {
         Runtime runtime = Runtime.getRuntime();
         long used = (runtime.totalMemory() - runtime.freeMemory()) / (1024 * 1024);
         long allocated = runtime.totalMemory() / (1024 * 1024);
-        summary = "FPS " + client.getCurrentFps();
+        summary = "FPS " + client.getFps();
         if (showMemory.getValue()) summary += " · heap " + used + "/" + allocated + " MiB";
     }
     public String summary() { return summary; }

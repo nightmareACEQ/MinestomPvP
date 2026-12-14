@@ -24,7 +24,7 @@ import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.InteractionResult;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
-import net.fabricmc.fabric.api.client.rendering.v1.HudElementRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
@@ -63,7 +63,7 @@ public class PvPClient implements ClientModInitializer {
         kitManager.init();
 
         clickGuiKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-                "key.pvpclient.clickgui", InputConstants.Type.KEYBOARD, InputConstants.KEY_RIGHT_SHIFT, KeyMapping.Category.MISC));
+                "key.pvpclient.clickgui", InputConstants.Type.KEYBOARD, 229, KeyMapping.Category.MISC));
 
         AttackEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
             if (player == Minecraft.getInstance().player) {
