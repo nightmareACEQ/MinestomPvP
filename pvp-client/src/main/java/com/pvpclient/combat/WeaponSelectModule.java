@@ -7,11 +7,11 @@ import com.pvpclient.setting.ModeSetting;
 import com.pvpclient.setting.NumberSetting;
 import com.pvpclient.util.CombatState;
 import com.pvpclient.util.EnchantUtil;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.entity.LivingEntity;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
 import java.util.List;
 
@@ -32,8 +32,8 @@ public class WeaponSelectModule extends Module {
     }
 
     @Override
-    protected void onTick(MinecraftClient client) {
-        ClientPlayerEntity player = client.player;
+    protected void onTick(Minecraft client) {
+        LocalPlayer player = client.player;
         if (player == null) {
             return;
         }
@@ -48,7 +48,7 @@ public class WeaponSelectModule extends Module {
         }
     }
 
-    private int findBestSlot(ClientPlayerEntity player) {
+    private int findBestSlot(LocalPlayer player) {
         int bestSlot = -1;
         double bestDamage = -1.0;
         for (int i = 0; i < 9; i++) {
@@ -86,7 +86,7 @@ public class WeaponSelectModule extends Module {
     }
 
     @Override public String getStatusText() {
-        var player = MinecraftClient.getInstance().player;
+        var player = Minecraft.getInstance().player;
         return player == null ? "Waiting for player" : "Held " + player.getMainHandStack().getName().getString() + " · " + prefer.getValue();
     }
 

@@ -4,14 +4,14 @@ import com.pvpclient.PvPClient;
 import com.pvpclient.module.Module;
 import com.pvpclient.module.ModuleCategory;
 import com.pvpclient.setting.BooleanSetting;
-import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.Minecraft;
 
 /** Compact client, world and PvPClient state diagnostics. */
 public final class DebugInfoModule extends Module {
     private final BooleanSetting showCoordinates = registerSetting(new BooleanSetting("Coordinates", "Include local coordinates in diagnostic output", false));
     private String summary = "No world";
     public DebugInfoModule() { super("DebugInfo", "Compact diagnostics for client and module state", ModuleCategory.MISC); }
-    @Override protected void onTick(MinecraftClient client) {
+    @Override protected void onTick(Minecraft client) {
         if (client.player == null || client.world == null) { summary = "No world"; return; }
         int count = PvPClient.getInstance() == null ? 0 : PvPClient.getInstance().getModuleManager().getModules().size();
         summary = "Dimension " + client.world.getRegistryKey().getValue() + " · modules " + count;

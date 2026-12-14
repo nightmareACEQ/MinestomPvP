@@ -3,10 +3,10 @@ package com.pvpclient.hud;
 import com.pvpclient.PvPClient;
 import com.pvpclient.config.Theme;
 import com.pvpclient.util.RenderUtil;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.font.TextRenderer;
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.player.LocalPlayer;
 
 /**
  * Attack cooldown indicator: progress bar + percentage, color shifts when full.
@@ -19,18 +19,18 @@ public class CooldownHud extends HudElement {
     @Override
     public boolean shouldRender() {
         var client = com.pvpclient.PvPClient.getInstance();
-        return MinecraftClient.getInstance().player != null && client != null
+        return Minecraft.getInstance().player != null && client != null
                 && client.getModuleManager().getByName("AttackCooldown").isEnabled();
     }
 
     @Override
-    public void render(DrawContext context) {
-        MinecraftClient client = MinecraftClient.getInstance();
-        ClientPlayerEntity player = client.player;
+    public void render(GuiGraphics context) {
+        Minecraft client = Minecraft.getInstance();
+        LocalPlayer player = client.player;
         if (player == null) {
             return;
         }
-        TextRenderer textRenderer = client.textRenderer;
+        Font textRenderer = client.textRenderer;
         Theme theme = PvPClient.getInstance().getConfigManager().getTheme();
 
         float progress = player.getAttackCooldownProgress(0.5f);

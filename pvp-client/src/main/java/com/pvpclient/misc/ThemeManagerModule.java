@@ -5,7 +5,7 @@ import com.pvpclient.config.Theme;
 import com.pvpclient.module.Module;
 import com.pvpclient.module.ModuleCategory;
 import com.pvpclient.setting.ModeSetting;
-import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.Minecraft;
 
 import java.util.List;
 
@@ -15,7 +15,7 @@ public final class ThemeManagerModule extends Module {
     private String applied = "";
     public ThemeManagerModule() { super("ThemeManager", "Apply one of the built-in dark GUI themes", ModuleCategory.MISC); }
     @Override protected void onEnable() { applied = ""; applyPreset(); }
-    @Override protected void onTick(MinecraftClient client) { applyPreset(); }
+    @Override protected void onTick(Minecraft client) { applyPreset(); }
     public void cyclePreset() {
         Theme current = PvPClient.getInstance().getConfigManager().getTheme();
         int currentIndex = Theme.presetNames().indexOf(current.getName());

@@ -4,9 +4,9 @@ import com.pvpclient.module.Module;
 import com.pvpclient.module.ModuleCategory;
 import com.pvpclient.setting.BooleanSetting;
 import com.pvpclient.util.EnchantUtil;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.item.ItemStack;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.item.ItemStack;
 
 /**
  * Sword combat analysis: attack damage, attack speed, DPS, Sharpness,
@@ -29,8 +29,8 @@ public class SwordAnalysisModule extends Module {
     }
 
     @Override
-    protected void onTick(MinecraftClient client) {
-        ClientPlayerEntity player = client.player;
+    protected void onTick(Minecraft client) {
+        LocalPlayer player = client.player;
         if (player == null) {
             return;
         }
@@ -39,11 +39,11 @@ public class SwordAnalysisModule extends Module {
         if (!holdingSword) {
             return;
         }
-        damage = player.getAttributeValue(net.minecraft.entity.attribute.EntityAttributes.GENERIC_ATTACK_DAMAGE);
-        speed = player.getAttributeValue(net.minecraft.entity.attribute.EntityAttributes.GENERIC_ATTACK_SPEED);
+        damage = player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
+        speed = player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_SPEED);
         sharpness = EnchantUtil.sharpness(held);
         fireAspect = EnchantUtil.fireAspect(held);
-        sweepingEdge = EnchantUtil.getLevel(held, net.minecraft.enchantment.Enchantments.SWEEPING_EDGE);
+        sweepingEdge = EnchantUtil.getLevel(held, net.minecraft.world.item.enchantment.Enchantments.SWEEPING_EDGE);
         double effectiveDamage = damage + 1.0 + 0.5 * sharpness;
         double attacksPerSecond = (speed + 4.0) / 20.0;
         dps = effectiveDamage * attacksPerSecond;

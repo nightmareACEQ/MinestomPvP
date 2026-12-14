@@ -8,10 +8,10 @@ import com.pvpclient.setting.NumberSetting;
 import com.pvpclient.util.CombatState;
 import com.pvpclient.util.CombatUtil;
 import com.pvpclient.util.EnchantUtil;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.entity.LivingEntity;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
 import java.util.List;
 
@@ -43,7 +43,7 @@ public class CombatInsightModule extends Module {
     }
 
     @Override
-    protected void onTick(MinecraftClient client) {
+    protected void onTick(Minecraft client) {
         if (client.player == null || client.world == null) {
             summary = "Waiting for world";
             return;
@@ -79,9 +79,9 @@ public class CombatInsightModule extends Module {
             case PROJECTILE_INFO -> summary = "Pearls " + count(player, Items.ENDER_PEARL) + " · charges " + count(player, Items.WIND_CHARGE);
             case TARGET_MOVEMENT -> summary = target == null ? "No target" : String.format("Speed %.2f · horizontal %.2f", target.getVelocity().length(), Math.sqrt(target.getVelocity().x * target.getVelocity().x + target.getVelocity().z * target.getVelocity().z));
             case POSITIONING -> summary = target == null ? "No target" : String.format("Range %.1fm · vertical delta %.1fm", distance, target.getY() - player.getY());
-            case WEAPON_ATTRIBUTES -> summary = String.format("Attack %.1f · held %s", player.getAttributeValue(net.minecraft.entity.attribute.EntityAttributes.GENERIC_ATTACK_DAMAGE), hand.isEmpty() ? "empty" : hand.getName().getString());
+            case WEAPON_ATTRIBUTES -> summary = String.format("Attack %.1f · held %s", player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE), hand.isEmpty() ? "empty" : hand.getName().getString());
             case REACH_INSPECTOR -> summary = target == null ? "No target · client melee reach is server-dependent" : String.format("Target %.2fm · vanilla hitbox checks apply", distance);
-            case ATTRIBUTE_INSPECT -> summary = String.format("Attack %.1f · armor %.0f · toughness %.1f", player.getAttributeValue(net.minecraft.entity.attribute.EntityAttributes.GENERIC_ATTACK_DAMAGE), CombatUtil.armorPoints(player), CombatUtil.toughness(player));
+            case ATTRIBUTE_INSPECT -> summary = String.format("Attack %.1f · armor %.0f · toughness %.1f", player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE), CombatUtil.armorPoints(player), CombatUtil.toughness(player));
             case RANGE_INFO -> summary = target == null ? "No target" : String.format("%.2fm / %.1fm configured", distance, scanRange.getValue());
         }
         if (target != null && distance > scanRange.getValue() && detail.is("Detailed")) {
@@ -89,7 +89,7 @@ public class CombatInsightModule extends Module {
         }
     }
 
-    private static int count(net.minecraft.client.network.ClientPlayerEntity player, net.minecraft.item.Item item) {
+    private static int count(net.minecraft.client.player.LocalPlayer player, net.minecraft.item.Item item) {
         int total = 0;
         for (int i = 0; i < player.getInventory().size(); i++) {
             ItemStack stack = player.getInventory().getStack(i);
@@ -98,7 +98,7 @@ public class CombatInsightModule extends Module {
         return total;
     }
 
-    private static int countHotbar(net.minecraft.client.network.ClientPlayerEntity player, net.minecraft.item.Item item) {
+    private static int countHotbar(net.minecraft.client.player.LocalPlayer player, net.minecraft.item.Item item) {
         int total = 0;
         for (int i = 0; i < 9; i++) {
             ItemStack stack = player.getInventory().getStack(i);

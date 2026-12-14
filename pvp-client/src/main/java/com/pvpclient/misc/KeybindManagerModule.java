@@ -3,13 +3,13 @@ package com.pvpclient.misc;
 import com.pvpclient.PvPClient;
 import com.pvpclient.module.Module;
 import com.pvpclient.module.ModuleCategory;
-import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.Minecraft;
 
 /** Reports configured module hotkeys; per-module bindings are persisted by ConfigManager. */
 public final class KeybindManagerModule extends Module {
     private int boundCount;
     public KeybindManagerModule() { super("KeybindManager", "Audit and manage module keybinds in the ClickGUI", ModuleCategory.MISC); }
-    @Override protected void onTick(MinecraftClient client) {
+    @Override protected void onTick(Minecraft client) {
         if (PvPClient.getInstance() == null || PvPClient.getInstance().getModuleManager() == null) return;
         boundCount = (int) PvPClient.getInstance().getModuleManager().getModules().stream().filter(m -> m.getKeybind().isBound()).count();
     }

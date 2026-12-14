@@ -5,7 +5,7 @@ import com.pvpclient.module.Module;
 import com.pvpclient.module.ModuleCategory;
 import com.pvpclient.setting.ModeSetting;
 import com.pvpclient.setting.StringSetting;
-import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.Minecraft;
 
 import java.util.List;
 
@@ -36,7 +36,7 @@ public final class ConfigManagerModule extends Module {
         }
         setEnabled(false);
     }
-    @Override protected void onTick(MinecraftClient client) { }
+    @Override protected void onTick(Minecraft client) { }
     public String status() { return status; }
     @Override public String getStatusText() { return status(); }
 }

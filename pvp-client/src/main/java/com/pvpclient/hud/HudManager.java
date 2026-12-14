@@ -3,8 +3,8 @@ package com.pvpclient.hud;
 import com.google.gson.JsonObject;
 import com.pvpclient.PvPClient;
 import com.pvpclient.config.ConfigManager;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -33,8 +33,8 @@ public final class HudManager {
         return ELEMENTS.get(id);
     }
 
-    public static void render(DrawContext context, float tickDelta) {
-        MinecraftClient client = MinecraftClient.getInstance();
+    public static void render(GuiGraphics context, float tickDelta) {
+        Minecraft client = Minecraft.getInstance();
         if (client.player == null || client.world == null) {
             return;
         }

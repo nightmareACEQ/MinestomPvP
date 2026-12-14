@@ -3,9 +3,9 @@ package com.pvpclient.combat;
 import com.pvpclient.module.Module;
 import com.pvpclient.module.ModuleCategory;
 import com.pvpclient.setting.KeybindSetting;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.item.ItemStack;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.item.ItemStack;
 import org.lwjgl.glfw.GLFW;
 
 import java.util.HashMap;
@@ -53,7 +53,7 @@ public class WeaponSwitchModule extends Module {
         return false;
     }
 
-    public void pollKeys(MinecraftClient client) {
+    public void pollKeys(Minecraft client) {
         if (client.player == null || !isEnabled()) return;
         int[] keys = {swordKey.getValue(), axeKey.getValue(), maceKey.getValue(), shieldKey.getValue()};
         for (int key : keys) {
@@ -70,7 +70,7 @@ public class WeaponSwitchModule extends Module {
     }
 
     private void switchTo(String keyword) {
-        ClientPlayerEntity player = MinecraftClient.getInstance().player;
+        LocalPlayer player = Minecraft.getInstance().player;
         if (player == null) {
             return;
         }

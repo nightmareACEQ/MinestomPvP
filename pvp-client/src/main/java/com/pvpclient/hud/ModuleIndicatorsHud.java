@@ -5,9 +5,9 @@ import com.pvpclient.config.Theme;
 import com.pvpclient.module.Module;
 import com.pvpclient.render.ModuleIndicatorsModule;
 import com.pvpclient.util.RenderUtil;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.font.TextRenderer;
-import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -28,9 +28,9 @@ public class ModuleIndicatorsHud extends HudElement {
     }
 
     @Override
-    public void render(DrawContext context) {
-        MinecraftClient client = MinecraftClient.getInstance();
-        TextRenderer textRenderer = client.textRenderer;
+    public void render(GuiGraphics context) {
+        Minecraft client = Minecraft.getInstance();
+        Font textRenderer = client.textRenderer;
         Theme theme = PvPClient.getInstance().getConfigManager().getTheme();
         ModuleIndicatorsModule module = module();
         if (module == null) {

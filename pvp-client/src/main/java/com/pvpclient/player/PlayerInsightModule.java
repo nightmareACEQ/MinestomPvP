@@ -6,9 +6,9 @@ import com.pvpclient.setting.BooleanSetting;
 import com.pvpclient.setting.NumberSetting;
 import com.pvpclient.util.CombatState;
 import com.pvpclient.util.CombatUtil;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.entity.EquipmentSlot;
-import net.minecraft.item.ItemStack;
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ItemStack;
 
 /** Player-category telemetry modules share sampling code but each reports a distinct data set. */
 public class PlayerInsightModule extends Module {
@@ -19,7 +19,7 @@ public class PlayerInsightModule extends Module {
     private String summary = "Waiting for player";
     protected PlayerInsightModule(String name, String description, Metric metric) { super(name, description, ModuleCategory.PLAYER); this.metric = metric; }
 
-    @Override protected void onTick(MinecraftClient client) {
+    @Override protected void onTick(Minecraft client) {
         var player = client.player;
         if (player == null) { summary = "Waiting for player"; return; }
         var target = CombatState.get().getTarget();
