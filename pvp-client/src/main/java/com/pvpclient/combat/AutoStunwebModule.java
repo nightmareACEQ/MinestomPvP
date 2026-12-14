@@ -66,7 +66,7 @@ public class AutoStunwebModule extends Module {
         if (cobwebSlot < 0) {
             return;
         }
-        if (!autoSelectCobweb.getValue() && !player.getMainHandItem().isOf(Items.COBWEB)) return;
+        if (!autoSelectCobweb.getValue() && !player.getMainHandItem().is(Items.COBWEB)) return;
         if (autoSelectCobweb.getValue() && cobwebSlot != player.getInventory().selectedSlot) {
             previousSlot = player.getInventory().selectedSlot;
             player.getInventory().selectedSlot = cobwebSlot;
@@ -96,7 +96,7 @@ public class AutoStunwebModule extends Module {
     private int findCobweb(LocalPlayer player) {
         for (int i = 0; i < 9; i++) {
             ItemStack stack = player.getInventory().getItem(i);
-            if (stack.isOf(Items.COBWEB)) {
+            if (stack.is(Items.COBWEB)) {
                 return i;
             }
         }

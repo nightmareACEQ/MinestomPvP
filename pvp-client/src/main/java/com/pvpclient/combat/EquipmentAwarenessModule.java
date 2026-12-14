@@ -37,12 +37,12 @@ public class EquipmentAwarenessModule extends Module {
         int totalDurability = 0;
         int pieces = 0;
         for (EquipmentSlot slot : slots) {
-            ItemStack stack = target.getEquippedStack(slot);
+            ItemStack stack = target.getItemBySlot(slot);
             if (!stack.isEmpty()) {
                 pieces++;
                 totalProtection += EnchantUtil.protection(stack);
-                if (stack.isDamageable()) {
-                    totalDurability += stack.getMaxDamage() - stack.getDamage();
+                if (stack.isDamageableItem()) {
+                    totalDurability += stack.getMaxDamage() - stack.getDamageValue();
                 }
             }
         }

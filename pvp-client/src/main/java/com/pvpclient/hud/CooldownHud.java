@@ -5,7 +5,7 @@ import com.pvpclient.config.Theme;
 import com.pvpclient.util.RenderUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
 
 /**
@@ -24,18 +24,18 @@ public class CooldownHud extends HudElement {
     }
 
     @Override
-    public void render(GuiGraphics context) {
+    public void render(GuiGraphicsExtractor context) {
         Minecraft client = Minecraft.getInstance();
         LocalPlayer player = client.player;
         if (player == null) {
             return;
         }
-        Font textRenderer = client.textRenderer;
+        Font font = client.font;
         Theme theme = PvPClient.getInstance().getConfigManager().getTheme();
 
         float progress = player.getAttackStrengthScale(0.5f);
         String label = String.format("Cooldown %d%%", Math.round(progress * 100));
-        int width = textRenderer.width(label) + 12;
+        int width = font.width(label) + 12;
         int height = 16;
         setSize(width, height);
 
@@ -48,6 +48,6 @@ public class CooldownHud extends HudElement {
         if (fill > 0) {
             context.fill(barX, barY, barX + fill, barY + 3, progress >= 1.0f ? 0xFF4ADE80 : theme.getAccentPrimary());
         }
-        RenderUtil.drawText(context, textRenderer, label, getX() + 6, getY() + 2, theme.getTextPrimary());
+        RenderUtil.drawText(context, font, label, getX() + 6, getY() + 2, theme.getTextPrimary());
     }
 }

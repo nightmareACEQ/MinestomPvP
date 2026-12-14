@@ -7,7 +7,7 @@ import com.pvpclient.potion.PotionTracker;
 import com.pvpclient.util.RenderUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 import java.util.Comparator;
 import java.util.List;
@@ -28,9 +28,9 @@ public class PotionTimerHud extends HudElement {
     }
 
     @Override
-    public void render(GuiGraphics context) {
+    public void render(GuiGraphicsExtractor context) {
         Minecraft client = Minecraft.getInstance();
-        Font textRenderer = client.textRenderer;
+        Font font = client.font;
         Theme theme = PvPClient.getInstance().getConfigManager().getTheme();
         PotionTimerModule module = module();
         if (module == null) {
@@ -47,7 +47,7 @@ public class PotionTimerHud extends HudElement {
         int width = 0;
         for (PotionTracker.EffectInfo effect : effects) {
             String label = label(effect);
-            width = Math.max(width, textRenderer.width(label) + 10);
+            width = Math.max(width, font.width(label) + 10);
         }
         int height = effects.size() * lineHeight + 4;
         setSize(width, height);
@@ -57,7 +57,7 @@ public class PotionTimerHud extends HudElement {
         for (PotionTracker.EffectInfo effect : effects) {
             int color = effect.durationSeconds() <= module.getWarningThresholdSeconds(effect.key())
                     ? 0xFFF87171 : theme.getTextPrimary();
-            RenderUtil.drawText(context, textRenderer, label(effect), getX() + 5, cursorY, color);
+            RenderUtil.drawText(context, font, label(effect), getX() + 5, cursorY, color);
             cursorY += lineHeight;
         }
     }

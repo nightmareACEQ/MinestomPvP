@@ -61,17 +61,17 @@ public class CombatInsightModule extends Module {
             case STUN_SLAM_TIMING -> summary = target == null ? "No target" : String.format("Window %dms · target %.1fm", CombatState.get().stunSlamWindowRemainingMs((long) (threshold.getValue() * 1000)), distance);
             case STUN_SLAM_ANALYSIS -> summary = String.format("Slam %d/%d", CombatState.get().getStunSlamSuccesses(), CombatState.get().getStunSlamAttempts());
             case WIND_CHARGE_INDICATORS -> summary = String.format("Charges %d · fall %.1fm", count(player, Items.WIND_CHARGE), CombatState.get().getFallDistance());
-            case MACE_MECHANICS -> summary = hand.isOf(Items.MACE) ? "Mace · Density " + EnchantUtil.density(hand) + " · Breach " + EnchantUtil.breach(hand) + " · Wind Burst " + EnchantUtil.windBurst(hand) : "Hold mace for analysis";
+            case MACE_MECHANICS -> summary = hand.is(Items.MACE) ? "Mace · Density " + EnchantUtil.density(hand) + " · Breach " + EnchantUtil.breach(hand) + " · Wind Burst " + EnchantUtil.windBurst(hand) : "Hold mace for analysis";
             case FALL_DISTANCE -> summary = String.format("Fall %.2fm · crit %s", CombatState.get().getFallDistance(), CombatState.get().getFallDistance() > 0 ? "possible" : "no");
-            case MACE_CRIT -> summary = hand.isOf(Items.MACE) ? String.format("Mace ready · fall %.1fm", CombatState.get().getFallDistance()) : "Mace not held";
-            case SMASH_INFO -> summary = hand.isOf(Items.MACE) ? String.format("Smash window · fall %.1fm · Density %d", CombatState.get().getFallDistance(), EnchantUtil.density(hand)) : "Mace not held";
+            case MACE_CRIT -> summary = hand.is(Items.MACE) ? String.format("Mace ready · fall %.1fm", CombatState.get().getFallDistance()) : "Mace not held";
+            case SMASH_INFO -> summary = hand.is(Items.MACE) ? String.format("Smash window · fall %.1fm · Density %d", CombatState.get().getFallDistance(), EnchantUtil.density(hand)) : "Mace not held";
             case DAMAGE_CALC -> {
                 double damage = CombatUtil.estimateMeleeDamage(player);
                 summary = showEstimate.getValue() ? String.format("Base melee estimate %.1f", damage) : "Damage estimate hidden";
             }
             case MACE_EQUIPMENT -> summary = "Mace " + count(player, Items.MACE) + " · Density " + EnchantUtil.density(hand) + " · Breach " + EnchantUtil.breach(hand);
             case MACE_TRAINING -> summary = String.format("Mace practice · hits %d · best combo %d", CombatState.get().getTotalHits(), CombatState.get().getBestCombo());
-            case MACE_INDICATORS -> summary = String.format("Fall %.1fm · mace %s", CombatState.get().getFallDistance(), hand.isOf(Items.MACE) ? "ready" : "not held");
+            case MACE_INDICATORS -> summary = String.format("Fall %.1fm · mace %s", CombatState.get().getFallDistance(), hand.is(Items.MACE) ? "ready" : "not held");
             case PEARL_ASSIST -> summary = "Pearls " + count(player, Items.ENDER_PEARL) + " · target " + (target == null ? "none" : String.format("%.1fm", distance));
             case POTION_ASSIST -> summary = client.player.getActiveEffects().size() + " active effects · health " + String.format("%.1f", player.getHealth());
             case KNOCKBACK_INFO -> summary = target == null ? "No target" : String.format("Target velocity %.2f blocks/tick", target.getDeltaMovement().length());
@@ -93,7 +93,7 @@ public class CombatInsightModule extends Module {
         int total = 0;
         for (int i = 0; i < player.getInventory().size(); i++) {
             ItemStack stack = player.getInventory().getItem(i);
-            if (stack.isOf(item)) total += stack.getCount();
+            if (stack.is(item)) total += stack.getCount();
         }
         return total;
     }
@@ -102,7 +102,7 @@ public class CombatInsightModule extends Module {
         int total = 0;
         for (int i = 0; i < 9; i++) {
             ItemStack stack = player.getInventory().getItem(i);
-            if (stack.isOf(item)) total += stack.getCount();
+            if (stack.is(item)) total += stack.getCount();
         }
         return total;
     }

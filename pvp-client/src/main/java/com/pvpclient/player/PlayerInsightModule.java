@@ -36,7 +36,7 @@ public class PlayerInsightModule extends Module {
             case EQUIPMENT -> {
                 int remaining = 0; int pieces = 0;
                 EquipmentSlot[] slots = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
-                for (EquipmentSlot slot : slots) { ItemStack stack = player.getEquippedStack(slot); if (!stack.isEmpty()) { pieces++; if (stack.isDamageable()) remaining += stack.getMaxDamage() - stack.getDamage(); } }
+                for (EquipmentSlot slot : slots) { ItemStack stack = player.getItemBySlot(slot); if (!stack.isEmpty()) { pieces++; if (stack.isDamageableItem()) remaining += stack.getMaxDamage() - stack.getDamageValue(); } }
                 summary = "Armor " + pieces + "/4 · durability " + remaining + (includeOffhand.getValue() ? " · offhand " + player.getOffhandItem().getName().getString() : "");
             }
             case STATS -> summary = String.format("Hits %d · misses %d · best combo %d · accuracy %.0f%%", CombatState.get().getTotalHits(), CombatState.get().getTotalMisses(), CombatState.get().getBestCombo(), CombatState.get().getTotalHits() + CombatState.get().getTotalMisses() == 0 ? 0 : 100.0 * CombatState.get().getTotalHits() / (CombatState.get().getTotalHits() + CombatState.get().getTotalMisses()));

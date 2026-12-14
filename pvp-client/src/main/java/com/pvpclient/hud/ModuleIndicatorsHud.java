@@ -7,7 +7,7 @@ import com.pvpclient.render.ModuleIndicatorsModule;
 import com.pvpclient.util.RenderUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -28,9 +28,9 @@ public class ModuleIndicatorsHud extends HudElement {
     }
 
     @Override
-    public void render(GuiGraphics context) {
+    public void render(GuiGraphicsExtractor context) {
         Minecraft client = Minecraft.getInstance();
-        Font textRenderer = client.textRenderer;
+        Font font = client.font;
         Theme theme = PvPClient.getInstance().getConfigManager().getTheme();
         ModuleIndicatorsModule module = module();
         if (module == null) {
@@ -43,12 +43,12 @@ public class ModuleIndicatorsHud extends HudElement {
                 enabled.add(candidate);
             }
         }
-        enabled.sort(Comparator.comparingInt(candidate -> -textRenderer.width(candidate.getName())));
+        enabled.sort(Comparator.comparingInt(candidate -> -font.width(candidate.getName())));
 
         int lineHeight = (int) (9 * getScale()) + 3;
         int width = 0;
         for (Module candidate : enabled) {
-            width = Math.max(width, textRenderer.width(candidate.getName()) + 12);
+            width = Math.max(width, font.width(candidate.getName()) + 12);
         }
         int height = enabled.size() * lineHeight + 4;
         setSize(width, height);
@@ -56,7 +56,7 @@ public class ModuleIndicatorsHud extends HudElement {
         int y = getY();
         for (Module candidate : enabled) {
             RenderUtil.drawRoundedRect(context, getX(), y, width, lineHeight - 1, 4.0f, theme.getPanelBackground());
-            RenderUtil.drawText(context, textRenderer, candidate.getName(), getX() + 6, y + 2, theme.getAccentPrimary());
+            RenderUtil.drawText(context, font, candidate.getName(), getX() + 6, y + 2, theme.getAccentPrimary());
             y += lineHeight;
         }
     }

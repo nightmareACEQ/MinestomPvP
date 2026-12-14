@@ -3,7 +3,7 @@ package com.pvpclient.util;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 /**
  * Rounded-rectangle and text helpers that reproduce the reference GUI look:
@@ -13,7 +13,7 @@ public final class RenderUtil {
     private RenderUtil() {
     }
 
-    public static void drawRoundedRect(GuiGraphics context, int x, int y, int width, int height, float radius, int color) {
+    public static void drawRoundedRect(GuiGraphicsExtractor context, int x, int y, int width, int height, float radius, int color) {
         if (width <= 0 || height <= 0) {
             return;
         }
@@ -33,7 +33,7 @@ public final class RenderUtil {
         }
     }
 
-    public static void drawRoundedBorder(GuiGraphics context, int x, int y, int width, int height, float radius, int color) {
+    public static void drawRoundedBorder(GuiGraphicsExtractor context, int x, int y, int width, int height, float radius, int color) {
         int r = (int) Math.min(radius, Math.min(width, height) / 2.0f);
         context.fill(x + r, y, x + width - r, y + 1, color);
         context.fill(x + r, y + height - 1, x + width - r, y + height, color);
@@ -50,7 +50,7 @@ public final class RenderUtil {
         }
     }
 
-    public static void drawShadow(GuiGraphics context, int x, int y, int width, int height, float radius) {
+    public static void drawShadow(GuiGraphicsExtractor context, int x, int y, int width, int height, float radius) {
         drawRoundedRect(context, x + 2, y + 3, width, height, radius, 0x40000000);
     }
 
@@ -67,13 +67,13 @@ public final class RenderUtil {
         return Math.round(from + (to - from) * t);
     }
 
-    public static void drawText(GuiGraphics context, Font textRenderer, String text, int x, int y, int color) {
-        context.drawText(textRenderer, text, x, y, color, true);
+    public static void drawText(GuiGraphicsExtractor context, Font font, String text, int x, int y, int color) {
+        context.text(font, text, x, y, color, true);
     }
 
-    public static void drawCenteredText(GuiGraphics context, Font textRenderer, String text, int centerX, int y, int color) {
-        int width = textRenderer.width(text);
-        context.drawText(textRenderer, text, centerX - width / 2, y, color, true);
+    public static void drawCenteredText(GuiGraphicsExtractor context, Font font, String text, int centerX, int y, int color) {
+        int width = font.width(text);
+        context.text(font, text, centerX - width / 2, y, color, true);
     }
 
     public static boolean isHovered(double mouseX, double mouseY, int x, int y, int width, int height) {
@@ -82,6 +82,6 @@ public final class RenderUtil {
 
     public static String keyName(int keyCode) {
         if (keyCode == -1) return "None";
-        return InputConstants.getKey(keyCode, 0).getDisplayName().getString();
+        return InputConstants.Type.KEYBOARD.getOrCreate(keyCode).getDisplayName().getString();
     }
 }

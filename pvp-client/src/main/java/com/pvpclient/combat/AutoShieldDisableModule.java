@@ -72,8 +72,8 @@ public class AutoShieldDisableModule extends Module {
     private int findAxe(LocalPlayer player) {
         for (int i = 0; i < 9; i++) {
             ItemStack stack = player.getInventory().getItem(i);
-            if (stack.isOf(Items.NETHERITE_AXE) || stack.isOf(Items.DIAMOND_AXE)
-                    || stack.isOf(Items.IRON_AXE) || stack.isOf(Items.STONE_AXE)) {
+            if (stack.is(Items.NETHERITE_AXE) || stack.is(Items.DIAMOND_AXE)
+                    || stack.is(Items.IRON_AXE) || stack.is(Items.STONE_AXE)) {
                 return i;
             }
         }

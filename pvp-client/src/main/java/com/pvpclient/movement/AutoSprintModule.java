@@ -19,7 +19,7 @@ public final class AutoSprintModule extends Module {
         var player = client.player;
         boolean forward = client.options.forwardKey.isPressed();
         boolean sideways = client.options.leftKey.isPressed() || client.options.rightKey.isPressed();
-        boolean eligible = !player.isSneaking() && !player.isTouchingWater() && player.getHungerManager().getFoodLevel() > 6;
+        boolean eligible = !player.isSneaking() && !player.isInWater() && player.getHungerManager().getFoodLevel() > 6;
         boolean wantsSprint = eligible && (requireForward.getValue() ? forward : forward || (allowSideways.getValue() && sideways));
         player.setSprinting(wantsSprint);
         status = wantsSprint ? "Sprinting" : eligible ? "No movement input" : "Vanilla sprint conditions not met";

@@ -4,7 +4,7 @@ import com.google.gson.JsonObject;
 import com.pvpclient.PvPClient;
 import com.pvpclient.config.ConfigManager;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -33,12 +33,12 @@ public final class HudManager {
         return ELEMENTS.get(id);
     }
 
-    public static void render(GuiGraphics context, float tickDelta) {
+    public static void render(GuiGraphicsExtractor context, float tickDelta) {
         Minecraft client = Minecraft.getInstance();
         if (client.player == null || client.level == null) {
             return;
         }
-        if (client.currentScreen != null && !(client.currentScreen instanceof com.pvpclient.gui.HudEditorScreen)) {
+        if (client.gui.screen() != null && !(client.gui.screen() instanceof com.pvpclient.gui.HudEditorScreen)) {
             return;
         }
         for (HudElement element : ELEMENTS.values()) {

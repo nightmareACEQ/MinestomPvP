@@ -5,7 +5,6 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.AxeItem;
 
 /**
  * Central combat telemetry shared by all combat modules: current target, fall
@@ -54,7 +53,7 @@ public final class CombatState {
             return;
         }
         double y = player.getY();
-        if (player.isOnGround()) {
+        if (player.onGround()) {
             fallDistance = 0.0f;
         } else if (y < lastY) {
             fallDistance += (float) (lastY - y);
@@ -125,13 +124,13 @@ public final class CombatState {
             pendingStunSlam = false;
         }
         lastAttackMs = now;
-        if (heldItem != null && heldItem.getItem() instanceof AxeItem) lastAxeHitMs = now;
+        if (heldItem != null && heldItem.getItem().toString().endsWith("_axe")) lastAxeHitMs = now;
         if (attemptedTarget == null) return;
         setTarget(attemptedTarget);
         pendingAttackTarget = attemptedTarget;
         pendingAttackHealth = attemptedTarget.getHealth();
         pendingAttackDeadlineMs = now + 1000L;
-        pendingStunSlam = heldItem != null && heldItem.isOf(Items.MACE)
+        pendingStunSlam = heldItem != null && heldItem.is(Items.MACE)
                 && lastAxeHitMs > 0 && now - lastAxeHitMs <= 1800L;
         if (pendingStunSlam) stunSlamAttempts++;
     }

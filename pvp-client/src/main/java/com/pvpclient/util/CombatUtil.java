@@ -9,7 +9,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ArmorItem;
 
 /**
  * Shared combat math: armor reduction, crit conditions, damage estimates.
@@ -28,9 +27,9 @@ public final class CombatUtil {
     public static double armorPoints(LivingEntity entity) {
         double points = 0.0;
         for (EquipmentSlot slot : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
-            ItemStack stack = entity.getEquippedStack(slot);
+            ItemStack stack = entity.getItemBySlot(slot);
             if (!stack.isEmpty()) {
-                points += stack.getItem() instanceof ArmorItem ? armorValue(stack) : 0.0;
+                points += armorValue(stack);
             }
         }
         return points;
@@ -63,7 +62,7 @@ public final class CombatUtil {
     public static double toughness(LivingEntity entity) {
         double toughness = 0.0;
         for (EquipmentSlot slot : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
-            ItemStack stack = entity.getEquippedStack(slot);
+            ItemStack stack = entity.getItemBySlot(slot);
             if (!stack.isEmpty()) {
                 String id = stack.getItem().toString();
                 if (id.contains("netherite")) {
@@ -83,12 +82,12 @@ public final class CombatUtil {
         if (player == null) {
             return false;
         }
-        return !player.isOnGround()
+        return !player.onGround()
                 && fallDistance > 0.0f
-                && !player.isTouchingWater()
+                && !player.isInWater()
                 && !player.isInLava()
-                && !player.hasVehicle()
-                && !player.isClimbing()
+                && !player.isPassenger()
+                && !player.onClimbable()
                 && !player.isSprinting();
     }
 
@@ -97,7 +96,7 @@ public final class CombatUtil {
             return false;
         }
         if (entity instanceof LivingEntity living) {
-            return living.getHealth() > 0.0f && !living.isDead();
+            return living.getHealth() > 0.0f && !!living.isAlive();
         }
         return false;
     }
@@ -118,14 +117,14 @@ public final class CombatUtil {
     }
 
     public static boolean isInCobweb(Level world, Entity entity) {
-        return world != null && entity != null && world.getBlockState(entity.blockPosition()).isOf(Blocks.COBWEB);
+        return world != null && entity != null && world.getBlockState(entity.blockPosition()).is(Blocks.COBWEB);
     }
 
     public static double distanceTo(Entity from, Entity to) {
         if (from == null || to == null) {
             return Double.MAX_VALUE;
         }
-        return from.getPos().distanceTo(to.getPos());
+        return from.position().distanceTo(to.position());
     }
 
     public static String formatTime(int ticks) {

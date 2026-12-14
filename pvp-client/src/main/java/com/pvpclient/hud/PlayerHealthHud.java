@@ -5,7 +5,7 @@ import com.pvpclient.config.Theme;
 import com.pvpclient.util.RenderUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
 
 /**
@@ -24,25 +24,25 @@ public class PlayerHealthHud extends HudElement {
     }
 
     @Override
-    public void render(GuiGraphics context) {
+    public void render(GuiGraphicsExtractor context) {
         Minecraft client = Minecraft.getInstance();
         LocalPlayer player = client.player;
         if (player == null) {
             return;
         }
-        Font textRenderer = client.textRenderer;
+        Font font = client.font;
         Theme theme = PvPClient.getInstance().getConfigManager().getTheme();
 
         String health = String.format("HP %.1f / %.1f", player.getHealth(), player.getMaxHealth());
         String absorption = player.getAbsorptionAmount() > 0 ? String.format("  +%.1f Abs", player.getAbsorptionAmount()) : "";
-        String armor = String.format("  Armor %d", player.getArmor());
+        String armor = String.format("  Armor %d", player.getArmorValue());
         String label = health + absorption + armor;
-        int width = textRenderer.width(label) + 12;
+        int width = font.width(label) + 12;
         int height = 14;
         setSize(width, height);
 
         RenderUtil.drawRoundedRect(context, getX(), getY(), width, height, 5.0f, theme.getPanelBackground());
         int color = player.getHealth() <= 6.0f ? 0xFFF87171 : theme.getTextPrimary();
-        RenderUtil.drawText(context, textRenderer, label, getX() + 6, getY() + 3, color);
+        RenderUtil.drawText(context, font, label, getX() + 6, getY() + 3, color);
     }
 }

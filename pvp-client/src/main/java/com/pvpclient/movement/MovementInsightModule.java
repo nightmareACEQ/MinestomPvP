@@ -41,7 +41,7 @@ public class MovementInsightModule extends Module {
             case S_TAP -> summary = "Back " + (back ? "held" : "idle") + " · forward " + (forward ? "held" : "idle");
             case SPRINT_RESET -> summary = "Sprint transitions " + sprintTransitions + " · last " + (lastSprintToggle == 0 ? "—" : (System.currentTimeMillis() - lastSprintToggle) + "ms");
             case SPEED -> summary = String.format("Horizontal %.3f blocks/tick", horizontal);
-            case JUMP -> summary = String.format("Jump %s · vertical %.3f", player.isOnGround() ? "grounded" : "airborne", player.getDeltaMovement().y);
+            case JUMP -> summary = String.format("Jump %s · vertical %.3f", player.onGround() ? "grounded" : "airborne", player.getDeltaMovement().y);
             case STATS -> summary = String.format("Speed %.3f · sprint %s · %s", horizontal, sprint ? "on" : "off", showVertical.getValue() ? String.format("Y %.3f", player.getDeltaMovement().y) : "vertical hidden");
         }
         if (horizontal < threshold.getValue() && metric == Metric.SPEED) summary += " · below threshold";

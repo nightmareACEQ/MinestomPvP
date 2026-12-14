@@ -49,7 +49,7 @@ public class CobwebVisualizeModule extends Module {
                 for (int z = -radius; z <= radius; z++) {
                     if (x * x + z * z > radius * radius) continue;
                     BlockPos pos = center.add(x, y, z);
-                    if (client.level.getBlockState(pos).isOf(net.minecraft.world.level.block.Blocks.COBWEB)) {
+                    if (client.level.getBlockState(pos).is(net.minecraft.world.level.block.Blocks.COBWEB)) {
                         nearbyCobwebs.add(pos.toImmutable());
                     }
                 }

@@ -10,9 +10,9 @@ public final class HudEditorModule extends Module {
     public HudEditorModule() { super("HudEditor", "Open live HUD positioning and scaling editor", ModuleCategory.RENDER); }
     @Override protected void onEnable() {
         Minecraft client = Minecraft.getInstance();
-        if (client.currentScreen == null || client.currentScreen instanceof HudEditorScreen || client.currentScreen instanceof com.pvpclient.gui.ClickGuiScreen) client.setScreen(new HudEditorScreen());
+        if (client.gui.screen() == null || client.gui.screen() instanceof HudEditorScreen || client.gui.screen() instanceof com.pvpclient.gui.ClickGuiScreen) client.gui.setScreen(new HudEditorScreen());
     }
     @Override protected void onTick(Minecraft client) {
-        if (!(client.currentScreen instanceof HudEditorScreen)) setEnabled(false);
+        if (!(client.gui.screen() instanceof HudEditorScreen)) setEnabled(false);
     }
 }

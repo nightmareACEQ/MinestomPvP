@@ -63,7 +63,7 @@ public final class TargetUtil {
     public static boolean hasLineOfSight(LocalPlayer player, Entity candidate) {
         Vec3 eye = player.getEyePosition();
         Vec3 target = candidate.getEyePosition();
-        var raycast = player.level.clip(new net.minecraft.world.level.ClipContext(
+        var raycast = player.level().clip(new net.minecraft.world.level.ClipContext(
                 eye, target, net.minecraft.world.level.ClipContext.Block.COLLIDER,
                 net.minecraft.world.level.ClipContext.Fluid.NONE, player));
         return raycast.getType() == net.minecraft.world.phys.HitResult.Type.MISS
@@ -71,7 +71,7 @@ public final class TargetUtil {
     }
 
     public static LivingEntity crosshairTarget(Minecraft client) {
-        if (client.crosshairTarget instanceof net.minecraft.world.phys.EntityHitResult entityHit) {
+        if (client.hitResult() instanceof net.minecraft.world.phys.EntityHitResult entityHit) {
             if (entityHit.getEntity() instanceof LivingEntity living && CombatUtil.isValidTarget(client, living)) {
                 return living;
             }

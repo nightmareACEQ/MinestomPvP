@@ -5,8 +5,12 @@ import com.pvpclient.config.Theme;
 import com.pvpclient.hud.HudElement;
 import com.pvpclient.hud.HudManager;
 import com.pvpclient.util.RenderUtil;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
+import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.client.input.CharacterEvent;
+import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
 /** Live editor: drag elements, mouse-wheel resize, right-click visibility, R resets layout. */
@@ -17,12 +21,12 @@ public final class HudEditorScreen extends Screen {
     public HudEditorScreen() { super(Component.literal("PvPClient HUD Editor")); }
     @Override public boolean shouldPause() { return false; }
 
-    @Override public void render(GuiGraphics context, int mouseX, int mouseY, float delta) {
+    @Override public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
         Theme theme = PvPClient.getInstance().getConfigManager().getTheme();
         context.fill(0, 0, width, height, 0x30000000);
         RenderUtil.drawRoundedRect(context, 10, 10, 250, 42, 7, theme.getPanelBackground());
-        RenderUtil.drawText(context, textRenderer, "HUD Editor · drag to move · wheel to resize", 20, 18, theme.getTextPrimary());
-        RenderUtil.drawText(context, textRenderer, "Right-click toggle · R reset · Esc close", 20, 32, theme.getTextSecondary());
+        RenderUtil.drawText(context, font, "HUD Editor · drag to move · wheel to resize", 20, 18, theme.getTextPrimary());
+        RenderUtil.drawText(context, font, "Right-click toggle · R reset · Esc close", 20, 32, theme.getTextSecondary());
         for (HudElement element : HudManager.getElements()) {
             if (!element.isVisible()) continue;
             int w = Math.max(32, element.width()); int h = Math.max(16, element.getHeight());
@@ -32,12 +36,14 @@ public final class HudEditorScreen extends Screen {
             context.fill(element.getX() - 1, element.getY() + h, element.getX() + w + 1, element.getY() + h + 1, color);
             context.fill(element.getX() - 1, element.getY(), element.getX(), element.getY() + h, color);
             context.fill(element.getX() + w, element.getY(), element.getX() + w + 1, element.getY() + h, color);
-            RenderUtil.drawText(context, textRenderer, element.getDisplayName(), element.getX(), Math.max(0, element.getY() - 12), theme.getTextPrimary());
+            RenderUtil.drawText(context, font, element.getDisplayName(), element.getX(), Math.max(0, element.getY() - 12), theme.getTextPrimary());
         }
-        super.render(context, mouseX, mouseY, delta);
+        super.extractRenderState(context, mouseX, mouseY, delta);
     }
 
-    @Override public boolean mouseClicked(double mouseX, double mouseY, int button) {
+    @Override public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+        double mouseX = event.x(), mouseY = event.y();
+        int button = event.button();
         for (HudElement element : HudManager.getElements()) {
             if (element.contains(mouseX, mouseY)) {
                 selected = element;
@@ -45,26 +51,28 @@ public final class HudEditorScreen extends Screen {
                 if (button == 0) { dragX = (int) mouseX - element.getX(); dragY = (int) mouseY - element.getY(); dragging = true; return true; }
             }
         }
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(event, doubleClick);
     }
 
-    @Override public boolean mouseDragged(double mouseX, double mouseY, int button, double deltaX, double deltaY) {
+    @Override public boolean mouseDragged(MouseButtonEvent event, double deltaX, double deltaY) {
+        double mouseX = event.x(), mouseY = event.y();
         if (dragging && selected != null) {
             selected.setX(Math.max(0, Math.min(width - 20, (int) mouseX - dragX)));
             selected.setY(Math.max(0, Math.min(height - 20, (int) mouseY - dragY)));
             HudManager.markDirty(); return true;
         }
-        return super.mouseDragged(mouseX, mouseY, button, deltaX, deltaY);
+        return super.mouseDragged(event, deltaX, deltaY);
     }
 
-    @Override public boolean mouseReleased(double mouseX, double mouseY, int button) { dragging = false; return super.mouseReleased(mouseX, mouseY, button); }
+    @Override public boolean mouseReleased(MouseButtonEvent event) { dragging = false; return super.mouseReleased(event); }
     @Override public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
         if (selected != null) { selected.setScale(selected.getScale() + (verticalAmount > 0 ? 0.1f : -0.1f)); HudManager.markDirty(); return true; }
         return super.mouseScrolled(mouseX, mouseY, horizontalAmount, verticalAmount);
     }
-    @Override public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
-        if (keyCode == 256) { close(); return true; }
-        if (keyCode == 82) { int x = 20; int y = 20; for (HudElement element : HudManager.getElements()) { element.setX(x); element.setY(y); x += 10; y += 12; } HudManager.markDirty(); return true; }
-        return super.keyPressed(keyCode, scanCode, modifiers);
+    @Override public boolean keyPressed(KeyEvent event) {
+        int keyCode = event.key();
+        if (keyCode == InputConstants.KEY_ESCAPE) { close(); return true; }
+        if (keyCode == InputConstants.KEY_R) { int x = 20; int y = 20; for (HudElement element : HudManager.getElements()) { element.setX(x); element.setY(y); x += 10; y += 12; } HudManager.markDirty(); return true; }
+        return super.keyPressed(event);
     }
 }

@@ -2,7 +2,7 @@ package com.pvpclient.hud;
 
 import com.pvpclient.PvPClient;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
@@ -23,7 +23,7 @@ public class ArmorHud extends HudElement {
     }
 
     @Override
-    public void render(GuiGraphics context) {
+    public void render(GuiGraphicsExtractor context) {
         Minecraft client = Minecraft.getInstance();
         LocalPlayer player = client.player;
         if (player == null) {
@@ -36,11 +36,11 @@ public class ArmorHud extends HudElement {
         int x = getX() + 2;
         int y = getY() + 2;
         for (EquipmentSlot slot : slots) {
-            ItemStack stack = player.getEquippedStack(slot);
+            ItemStack stack = player.getItemBySlot(slot);
             if (!stack.isEmpty()) {
                 context.drawItem(stack, x, y);
-                if (stack.isDamageable()) {
-                    float fraction = 1.0f - (float) stack.getDamage() / stack.getMaxDamage();
+                if (stack.isDamageableItem()) {
+                    float fraction = 1.0f - (float) stack.getDamageValue() / stack.getMaxDamage();
                     int barWidth = 16;
                     int barX = x;
                     int barY = y + 17;

@@ -7,7 +7,7 @@ import com.pvpclient.util.CombatState;
 import com.pvpclient.util.RenderUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -28,9 +28,9 @@ public class TargetHud extends HudElement {
     }
 
     @Override
-    public void render(GuiGraphics context) {
+    public void render(GuiGraphicsExtractor context) {
         Minecraft client = Minecraft.getInstance();
-        Font textRenderer = client.textRenderer;
+        Font font = client.font;
         Theme theme = PvPClient.getInstance().getConfigManager().getTheme();
         TargetHudModule module = module();
         LivingEntity target = CombatState.get().getTarget();
@@ -47,7 +47,7 @@ public class TargetHud extends HudElement {
         RenderUtil.drawRoundedBorder(context, getX(), getY(), width, height, 6.0f, theme.getPanelBorder());
 
         String name = target.getName().getString();
-        RenderUtil.drawText(context, textRenderer, name, getX() + 6, getY() + 5, theme.getTextPrimary());
+        RenderUtil.drawText(context, font, name, getX() + 6, getY() + 5, theme.getTextPrimary());
 
         float healthFraction = target.getMaxHealth() > 0 ? target.getHealth() / target.getMaxHealth() : 0.0f;
         int barX = getX() + 6;
@@ -61,14 +61,14 @@ public class TargetHud extends HudElement {
             context.fill(barX, barY, barX + fillWidth, barY + barHeight, healthColor);
         }
         String healthText = String.format("%.1f", target.getHealth());
-        RenderUtil.drawText(context, textRenderer, healthText, barX + barWidth - textRenderer.width(healthText), barY - 8, theme.getTextSecondary());
+        RenderUtil.drawText(context, font, healthText, barX + barWidth - font.width(healthText), barY - 8, theme.getTextSecondary());
 
         int armorY = barY + barHeight + 5;
         if (module.showArmor()) {
             EquipmentSlot[] slots = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET, EquipmentSlot.MAINHAND, EquipmentSlot.OFFHAND};
             int armorX = getX() + 6;
             for (EquipmentSlot slot : slots) {
-                ItemStack stack = target.getEquippedStack(slot);
+                ItemStack stack = target.getItemBySlot(slot);
                 if (!stack.isEmpty()) context.drawItem(stack, armorX, armorY);
                 armorX += 18;
             }
@@ -78,7 +78,7 @@ public class TargetHud extends HudElement {
             if (target.isBlocking()) info += "  Blocking";
             else if (CombatState.get().isTargetTrapped()) info += "  Trapped";
             else if (target.isSprinting()) info += "  Sprinting";
-            RenderUtil.drawText(context, textRenderer, info, getX() + 6, armorY + (module.showArmor() ? 18 : 7), theme.getTextSecondary());
+            RenderUtil.drawText(context, font, info, getX() + 6, armorY + (module.showArmor() ? 18 : 7), theme.getTextSecondary());
         }
     }
 

@@ -38,9 +38,9 @@ public class ShieldStatusModule extends Module {
         }
         targetBlocking = target.isBlocking();
         blockDurationMs = CombatState.get().getTargetBlockDurationMs();
-        ItemStack offhand = target.getEquippedStack(EquipmentSlot.OFFHAND);
-        if (offhand.isOf(Items.SHIELD)) {
-            shieldDurability = offhand.getMaxDamage() - offhand.getDamage();
+        ItemStack offhand = target.getItemBySlot(EquipmentSlot.OFFHAND);
+        if (offhand.is(Items.SHIELD)) {
+            shieldDurability = offhand.getMaxDamage() - offhand.getDamageValue();
         } else {
             shieldDurability = -1;
         }

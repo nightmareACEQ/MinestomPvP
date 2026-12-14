@@ -48,10 +48,10 @@ public final class PotionTracker {
         List<EffectInfo> infos = new ArrayList<>();
         Map<String, Integer> seen = new LinkedHashMap<>();
         for (MobEffectInstance instance : effects) {
-            String key = instance.getTranslationKey();
+            String key = instance.getEffect().value().getDescriptionId();
             String display = displayName(key);
             infos.add(new EffectInfo(key, display, instance.getAmplifier(), instance.getDuration(),
-                    instance.getEffectType().value().getCategory() == MobEffectCategory.HARMFUL));
+                    instance.getEffect().value().getCategory() == MobEffectCategory.HARMFUL));
             seen.put(key, instance.getDuration());
             firstSeenMs.putIfAbsent(key, System.currentTimeMillis());
         }

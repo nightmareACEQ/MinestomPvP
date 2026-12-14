@@ -24,8 +24,10 @@ import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.InteractionResult;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
-import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.HudElementRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.Minecraft;
+import net.minecraft.resources.Identifier;
 import net.minecraft.client.KeyMapping;
 import com.mojang.blaze3d.platform.InputConstants;
 import org.slf4j.Logger;
@@ -33,7 +35,7 @@ import org.slf4j.LoggerFactory;
 
 /**
  * PvPClient entrypoint. Wires together modules, config, HUD, knowledge and kits.
- * Target: Minecraft 1.21.1, Fabric Loader 0.16.x, Fabric API 0.102.x, Java 21.
+ * Target: Minecraft 26.3, Fabric Loader 0.20.x, Fabric API 0.169.x, Java 25.
  */
 public class PvPClient implements ClientModInitializer {
     public static final String MOD_ID = "pvpclient";
@@ -77,7 +79,8 @@ public class PvPClient implements ClientModInitializer {
             return InteractionResult.PASS;
         });
         ClientTickEvents.END_CLIENT_TICK.register(this::onTick);
-        HudRenderCallback.EVENT.register((drawContext, tickCounter) -> HudManager.render(drawContext, tickCounter.getTickDelta(false)));
+        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, Identifier.fromNamespaceAndPath(MOD_ID, "hud"),
+                (graphics, deltaTracker) -> HudManager.render(graphics, deltaTracker.getGameTimeDeltaPartialTick(false)));
 
         LOGGER.info("PvPClient initialized ({} modules)", moduleManager.getModules().size());
     }
@@ -96,10 +99,10 @@ public class PvPClient implements ClientModInitializer {
 
     private void onTick(Minecraft client) {
         if (clickGuiKey.consumeClick()) {
-            if (client.currentScreen == null) {
-                client.setScreen(new ClickGuiScreen());
-            } else if (client.currentScreen instanceof ClickGuiScreen) {
-                client.setScreen(null);
+            if (client.gui.screen() == null) {
+                client.gui.setScreen(new ClickGuiScreen());
+            } else if (client.gui.screen() instanceof ClickGuiScreen) {
+                client.gui.setScreen(null);
             }
         }
         CombatState.get().tick(client);

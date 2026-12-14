@@ -6,8 +6,12 @@ import com.pvpclient.module.Module;
 import com.pvpclient.module.ModuleCategory;
 import com.pvpclient.setting.*;
 import com.pvpclient.util.RenderUtil;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
+import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.client.input.CharacterEvent;
+import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
 import java.util.ArrayList;
@@ -28,7 +32,7 @@ public final class ClickGuiScreen extends Screen {
     public ClickGuiScreen() { super(Component.literal("PvPClient ClickGUI")); for (ModuleCategory c : ModuleCategory.values()) scroll.put(c, 0); }
     @Override public boolean shouldPause() { return false; }
 
-    @Override public void render(GuiGraphics context, int mouseX, int mouseY, float delta) {
+    @Override public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
         Theme theme = PvPClient.getInstance().getConfigManager().getTheme();
         float scale = theme.getGuiScale();
         context.fill(0, 0, width, height, 0x35000000);
@@ -49,7 +53,7 @@ public final class ClickGuiScreen extends Screen {
         int searchW = 190;
         int sx = (width - searchW) / 2;
         RenderUtil.drawRoundedRect(context, sx, Math.max(8, top - 29), searchW, 20, 6, theme.getPanelBackground());
-        RenderUtil.drawText(context, textRenderer, "⌕ " + (search.isEmpty() ? "Search modules…" : search), sx + 8, Math.max(8, top - 29) + 6, search.isEmpty() ? theme.getTextSecondary() : theme.getTextPrimary());
+        RenderUtil.drawText(context, font, "⌕ " + (search.isEmpty() ? "Search modules…" : search), sx + 8, Math.max(8, top - 29) + 6, search.isEmpty() ? theme.getTextSecondary() : theme.getTextPrimary());
         int navY = Math.min(height - 24, top + panelHeight + 10);
         String[] nav = {"Knowledge", "Kits", "Research"};
         int buttonW = 72;
@@ -57,28 +61,28 @@ public final class ClickGuiScreen extends Screen {
         for (int i = 0; i < nav.length; i++) {
             int x = start + i * (buttonW + 5);
             RenderUtil.drawRoundedRect(context, x, navY, buttonW, 18, 5, theme.getPanelBackground());
-            RenderUtil.drawText(context, textRenderer, nav[i], x + 7, navY + 5, theme.getAccentPrimary());
+            RenderUtil.drawText(context, font, nav[i], x + 7, navY + 5, theme.getAccentPrimary());
         }
         int themeX = width - 164;
         int themeY = height - 88;
         RenderUtil.drawShadow(context, themeX, themeY, 154, 78, 8);
         RenderUtil.drawRoundedRect(context, themeX, themeY, 154, 78, 8, theme.getPanelBackground());
         RenderUtil.drawRoundedBorder(context, themeX, themeY, 154, 78, 8, theme.getPanelBorder());
-        RenderUtil.drawText(context, textRenderer, "• Themes", themeX + 10, themeY + 9, theme.getTextPrimary());
+        RenderUtil.drawText(context, font, "• Themes", themeX + 10, themeY + 9, theme.getTextPrimary());
         String activeTheme = PvPClient.getInstance().getConfigManager().getTheme().getName();
-        RenderUtil.drawText(context, textRenderer, "■  " + activeTheme + "  · click to cycle", themeX + 12, themeY + 29, theme.getAccentPrimary());
+        RenderUtil.drawText(context, font, "■  " + activeTheme + "  · click to cycle", themeX + 12, themeY + 29, theme.getAccentPrimary());
         context.fill(themeX + 116, themeY + 25, themeX + 136, themeY + 45, theme.getAccentPrimary());
         context.fill(themeX + 138, themeY + 25, themeX + 148, themeY + 45, theme.getAccentSecondary());
-        RenderUtil.drawText(context, textRenderer, "Pink · Purple · Rose · Cyan", themeX + 10, themeY + 57, theme.getTextSecondary());
-        super.render(context, mouseX, mouseY, delta);
+        RenderUtil.drawText(context, font, "Pink · Purple · Rose · Cyan", themeX + 10, themeY + 57, theme.getTextSecondary());
+        super.extractRenderState(context, mouseX, mouseY, delta);
     }
 
-    private void drawPanel(GuiGraphics context, Theme theme, int x, int y, int w, int h, ModuleCategory category, int header, int rowHeight, int mx, int my) {
+    private void drawPanel(GuiGraphicsExtractor context, Theme theme, int x, int y, int w, int h, ModuleCategory category, int header, int rowHeight, int mx, int my) {
         RenderUtil.drawShadow(context, x, y, w, h, 9);
         RenderUtil.drawRoundedRect(context, x, y, w, h, 9, theme.getPanelBackground());
         RenderUtil.drawRoundedBorder(context, x, y, w, h, 9, theme.getPanelBorder());
         String title = category.getIcon() + " " + category.getDisplayName();
-        RenderUtil.drawCenteredText(context, textRenderer, title, x + w / 2, y + 10, theme.getTextPrimary());
+        RenderUtil.drawCenteredText(context, font, title, x + w / 2, y + 10, theme.getTextPrimary());
         context.fill(x + 1, y + header, x + w - 1, y + header + 1, theme.getAccentSecondary() & 0x44FFFFFF);
         int rowY = y + header + 5;
         int bottom = y + h - 6;
@@ -92,15 +96,15 @@ public final class ClickGuiScreen extends Screen {
             RenderUtil.drawRoundedRect(context, x + 6, cursor, w - 12, rowHeight - 1, 5, hover ? theme.getModuleBackgroundHover() : theme.getModuleBackground());
             int labelColor = module.isEnabled() ? theme.getAccentPrimary() : theme.getTextSecondary();
             String label = module.getName().length() > 18 ? module.getName().substring(0, 17) + "…" : module.getName();
-            RenderUtil.drawCenteredText(context, textRenderer, label, x + w / 2, cursor + 5, labelColor);
+            RenderUtil.drawCenteredText(context, font, label, x + w / 2, cursor + 5, labelColor);
             context.fill(x + w - 16, cursor + 8, x + w - 12, cursor + 12, module.isEnabled() ? theme.getEnabledDot() : theme.getDisabledDot());
             hits.add(new Hit(x + 6, cursor, w - 12, rowHeight - 1, module, null));
             cursor += rowHeight;
             if (module.isExpanded()) {
                 String status = module.getStatusText();
                 if (status != null && !status.isBlank() && cursor + 14 <= bottom) {
-                    String compactStatus = textRenderer.trimToWidth(status, w - 22);
-                    RenderUtil.drawText(context, textRenderer, compactStatus, x + 10, cursor + 3, theme.getTextSecondary());
+                    String compactStatus = font.trimToWidth(status, w - 22);
+                    RenderUtil.drawText(context, font, compactStatus, x + 10, cursor + 3, theme.getTextSecondary());
                     cursor += 14;
                 }
                 for (Setting<?> setting : module.getSettings()) {
@@ -112,10 +116,10 @@ public final class ClickGuiScreen extends Screen {
             }
         }
         String count = filtered.size() + " modules";
-        RenderUtil.drawText(context, textRenderer, count, x + 8, y + h - 14, theme.getTextSecondary());
+        RenderUtil.drawText(context, font, count, x + 8, y + h - 14, theme.getTextSecondary());
     }
 
-    private void drawSetting(GuiGraphics context, Theme theme, Setting<?> setting, int x, int y, int w) {
+    private void drawSetting(GuiGraphicsExtractor context, Theme theme, Setting<?> setting, int x, int y, int w) {
         String name = setting.getName();
         String value;
         if (setting instanceof BooleanSetting b) value = b.getValue() ? "ON" : "OFF";
@@ -127,7 +131,7 @@ public final class ClickGuiScreen extends Screen {
         else value = String.valueOf(setting.getValue());
         String label = name + ": " + value;
         if (label.length() > 30) label = label.substring(0, 29) + "…";
-        RenderUtil.drawText(context, textRenderer, label, x, y + 3, theme.getTextSecondary());
+        RenderUtil.drawText(context, font, label, x, y + 3, theme.getTextSecondary());
         if (setting instanceof NumberSetting n) {
             int trackY = y + 12; int trackW = w - 2;
             context.fill(x, trackY, x + trackW, trackY + 2, theme.getSliderTrack());
@@ -136,7 +140,9 @@ public final class ClickGuiScreen extends Screen {
         }
     }
 
-    @Override public boolean mouseClicked(double mouseX, double mouseY, int button) {
+    @Override public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+        double mouseX = event.x(), mouseY = event.y();
+        int button = event.button();
         int panelHeight = Math.min(330, Math.max(200, height / 2));
         int top = Math.max(24, (height - panelHeight) / 2 - 4);
         int navY = Math.min(height - 24, top + panelHeight + 10);
@@ -149,9 +155,9 @@ public final class ClickGuiScreen extends Screen {
         }
         if (mouseY >= navY && mouseY <= navY + 20 && mouseX >= navStart && mouseX <= navStart + 3 * 77) {
             int selected = (int) ((mouseX - navStart) / 77);
-            if (selected == 0) { client.setScreen(new KnowledgeScreen()); return true; }
-            if (selected == 1) { client.setScreen(new KitScreen()); return true; }
-            if (selected == 2) { client.setScreen(new ResearchScreen()); return true; }
+            if (selected == 0) { minecraft.gui.setScreen(new KnowledgeScreen()); return true; }
+            if (selected == 1) { minecraft.gui.setScreen(new KitScreen()); return true; }
+            if (selected == 2) { minecraft.gui.setScreen(new ResearchScreen()); return true; }
         }
         for (int i = hits.size() - 1; i >= 0; i--) {
             Hit hit = hits.get(i);
@@ -162,7 +168,7 @@ public final class ClickGuiScreen extends Screen {
             return true;
         }
         if (button == 0 && mouseY < 35) { search = ""; editingString = null; }
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(event, doubleClick);
     }
 
     private void interactSetting(Setting<?> setting, double mouseX, int x, int w) {
@@ -180,28 +186,30 @@ public final class ClickGuiScreen extends Screen {
         if (PvPClient.getInstance() != null) PvPClient.getInstance().getConfigManager().markDirty();
     }
 
-    @Override public boolean charTyped(char chr, int modifiers) {
+    @Override public boolean charTyped(CharacterEvent event) {
+        char chr = (char) event.codepoint();
         if (editingString != null && !Character.isISOControl(chr)) { editingString.setValue(editingString.getValue() + chr); markDirty(); return true; }
         if (binding == null && !Character.isISOControl(chr)) { search += chr; return true; }
-        return super.charTyped(chr, modifiers);
+        return super.charTyped(event);
     }
 
-    @Override public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+    @Override public boolean keyPressed(KeyEvent event) {
+        int keyCode = event.key();
         if (binding != null) { binding.setValue(keyCode); binding = null; markDirty(); return true; }
-        if (keyCode == 256) { if (editingString != null) { editingString = null; return true; } close(); return true; }
-        if (keyCode == 259) {
+        if (keyCode == InputConstants.KEY_ESCAPE) { if (editingString != null) { editingString = null; return true; } close(); return true; }
+        if (keyCode == InputConstants.KEY_BACKSPACE) {
             if (editingString != null && !editingString.getValue().isEmpty()) editingString.setValue(editingString.getValue().substring(0, editingString.getValue().length() - 1));
             else if (!search.isEmpty()) search = search.substring(0, search.length() - 1);
             return true;
         }
-        if (keyCode == 258) { client.setScreen(new KnowledgeScreen()); return true; }
-        if (keyCode == 82) {
+        if (keyCode == InputConstants.KEY_TAB) { minecraft.gui.setScreen(new KnowledgeScreen()); return true; }
+        if (keyCode == InputConstants.KEY_R) {
             for (Module module : PvPClient.getInstance().getModuleManager().getModules()) {
                 if (module.isExpanded()) module.resetSettingsToDefault();
             }
             markDirty(); return true;
         }
-        return super.keyPressed(keyCode, scanCode, modifiers);
+        return super.keyPressed(event);
     }
 
     @Override public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {

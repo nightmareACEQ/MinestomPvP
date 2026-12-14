@@ -25,13 +25,13 @@ public final class EnchantUtil {
         if (client.level == null) {
             return 0;
         }
-        var entry = client.level.getRegistryManager().get(Registries.ENCHANTMENT).getEntry(key);
+        var entry = client.level.registryAccess().get(Registries.ENCHANTMENT).getEntry(key);
         if (entry.isEmpty()) {
             return 0;
         }
         ItemEnchantments enchantments = stack.get(DataComponents.ENCHANTMENTS);
         if (enchantments == null) {
-            enchantments = ItemEnchantments.DEFAULT;
+            enchantments = ItemEnchantments.EMPTY;
         }
         return enchantments.getLevel(entry.get());
     }
@@ -81,6 +81,6 @@ public final class EnchantUtil {
         if (client.level == null) {
             return null;
         }
-        return client.level.getRegistryManager().get(Registries.ENCHANTMENT).getEntry(key).orElse(null);
+        return client.level.registryAccess().get(Registries.ENCHANTMENT).getEntry(key).orElse(null);
     }
 }

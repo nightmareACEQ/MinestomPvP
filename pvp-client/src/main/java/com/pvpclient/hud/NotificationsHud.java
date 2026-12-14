@@ -6,7 +6,7 @@ import com.pvpclient.misc.NotificationsModule;
 import com.pvpclient.util.RenderUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 import java.util.Deque;
 
@@ -25,9 +25,9 @@ public class NotificationsHud extends HudElement {
     }
 
     @Override
-    public void render(GuiGraphics context) {
+    public void render(GuiGraphicsExtractor context) {
         Minecraft client = Minecraft.getInstance();
-        Font textRenderer = client.textRenderer;
+        Font font = client.font;
         Theme theme = PvPClient.getInstance().getConfigManager().getTheme();
         NotificationsModule module = module();
         if (module == null) {
@@ -37,7 +37,7 @@ public class NotificationsHud extends HudElement {
         int lineHeight = 18;
         int width = 0;
         for (NotificationsModule.Notification notification : notifications) {
-            width = Math.max(width, textRenderer.width(notification.title() + ": " + notification.message()) + 16);
+            width = Math.max(width, font.width(notification.title() + ": " + notification.message()) + 16);
         }
         int height = notifications.size() * lineHeight + 4;
         setSize(width, height);
@@ -46,7 +46,7 @@ public class NotificationsHud extends HudElement {
         for (NotificationsModule.Notification notification : notifications) {
             RenderUtil.drawRoundedRect(context, getX(), y, width, lineHeight - 2, 4.0f, theme.getPanelBackground());
             context.fill(getX() + 3, y + 4, getX() + 5, y + lineHeight - 6, notification.color());
-            RenderUtil.drawText(context, textRenderer, notification.title() + ": " + notification.message(),
+            RenderUtil.drawText(context, font, notification.title() + ": " + notification.message(),
                     getX() + 9, y + 4, theme.getTextPrimary());
             y += lineHeight;
         }

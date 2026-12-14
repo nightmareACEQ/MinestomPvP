@@ -7,7 +7,7 @@ import com.pvpclient.util.CombatUtil;
 import com.pvpclient.util.RenderUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 /**
  * Combat statistics HUD: combo, hits, accuracy, session time, fall distance.
@@ -25,9 +25,9 @@ public class CombatStatsHud extends HudElement {
     }
 
     @Override
-    public void render(GuiGraphics context) {
+    public void render(GuiGraphicsExtractor context) {
         Minecraft client = Minecraft.getInstance();
-        Font textRenderer = client.textRenderer;
+        Font font = client.font;
         Theme theme = PvPClient.getInstance().getConfigManager().getTheme();
         CombatState state = CombatState.get();
 
@@ -56,7 +56,7 @@ public class CombatStatsHud extends HudElement {
         String[] lines = lineList.toArray(String[]::new);
         int width = 0;
         for (String line : lines) {
-            width = Math.max(width, textRenderer.width(line) + 12);
+            width = Math.max(width, font.width(line) + 12);
         }
         int height = lines.length * 10 + 6;
         setSize(width, height);
@@ -64,7 +64,7 @@ public class CombatStatsHud extends HudElement {
         RenderUtil.drawRoundedRect(context, getX(), getY(), width, height, 5.0f, theme.getPanelBackground());
         int y = getY() + 3;
         for (String line : lines) {
-            RenderUtil.drawText(context, textRenderer, line, getX() + 6, y, theme.getTextPrimary());
+            RenderUtil.drawText(context, font, line, getX() + 6, y, theme.getTextPrimary());
             y += 10;
         }
     }

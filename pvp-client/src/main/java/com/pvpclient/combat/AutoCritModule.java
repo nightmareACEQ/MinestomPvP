@@ -77,7 +77,7 @@ public class AutoCritModule extends Module {
         if (onlyWithSword.getValue() && !isCritWeapon(player)) return false;
         if (requireTarget.getValue() && target.distanceTo(player) > 4.5) return false;
         if (player.getAttackStrengthScale(0.5f) < cooldownThreshold.getValue()) return false;
-        if ((mode.is("Jump") || mode.is("Hybrid")) && player.isOnGround()) {
+        if ((mode.is("Jump") || mode.is("Hybrid")) && player.onGround()) {
             queuedTarget = target;
             queuedSinceMs = System.currentTimeMillis();
             if (stopSprint.getValue() && player.isSprinting()) {

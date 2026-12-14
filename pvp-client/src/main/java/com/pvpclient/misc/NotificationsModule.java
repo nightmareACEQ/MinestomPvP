@@ -8,7 +8,7 @@ import com.pvpclient.setting.StringSetting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
@@ -18,8 +18,8 @@ import java.util.Deque;
  * titles), optional sounds, per-category toggles.
  */
 public class NotificationsModule extends Module {
-    private static final SoundEvent NOTIFY_SOUND = SoundEvent.of(ResourceLocation.of("minecraft:ui.button.click"));
-    private static final SoundEvent WARNING_SOUND = SoundEvent.of(ResourceLocation.of("minecraft:block.note_block.bass"));
+    private static final SoundEvent NOTIFY_SOUND = SoundEvent.of(Identifier.fromNamespaceAndPath("minecraft", "ui.button.click"));
+    private static final SoundEvent WARNING_SOUND = SoundEvent.of(Identifier.fromNamespaceAndPath("minecraft", "block.note_block.bass"));
 
     private final BooleanSetting showModuleToggles = registerSetting(
             new BooleanSetting("Module toggles", "Notify when modules are enabled/disabled", true));
@@ -58,7 +58,7 @@ public class NotificationsModule extends Module {
             client.player.playSound(warning ? WARNING_SOUND : NOTIFY_SOUND, 0.4f, warning ? 0.8f : 1.0f);
         }
         if (client.player != null) {
-            client.player.sendMessage(Component.literal("[" + prefix.getValue() + "] " + title + ": " + message), false);
+            client.player.sendSystemMessage(Component.literal("[" + prefix.getValue() + "] " + title + ": " + message));
         }
     }
 
