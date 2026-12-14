@@ -1,0 +1,200 @@
+[
+  {
+    "id": "sword-sprint-reset",
+    "mechanic": "Sprint reset (W-tap / S-tap)",
+    "category": "Sword combat",
+    "explanation": "A player can briefly interrupt forward/sprint input around an attack to re-enter sprint and alter the knockback context. Exact behavior depends on game rules, server implementation, latency and input timing; the client records movement and combat telemetry but does not claim a universal timing window.",
+    "minecraftVersion": "Java 1.21.x; server-dependent",
+    "relevantSettings": "WTapping: forward key state; STapping: back key state; SprintReset: transition counter and recency; MovementStats: speed threshold",
+    "sourceLinks": "https://www.youtube.com/watch?v=bx2PfMev28w",
+    "researchNotes": "Video page description and transcript were accessed. The creator describes S-tapping in 1.9 combat and notes aim/timing; the video itself was not watched. This is community technique, not a guaranteed vanilla damage rule.",
+    "lastVerified": "2026-12-14"
+  },
+  {
+    "id": "critical-hit-conditions",
+    "mechanic": "Vanilla critical-hit context",
+    "category": "Combat fundamentals",
+    "explanation": "The client's local indicator checks airborne falling state and excludes obvious states such as ground contact, water/lava, vehicles, climbing and sprinting. Server-side combat rules remain authoritative; the indicator is advisory and does not synthesize critical-hit packets.",
+    "minecraftVersion": "Java 1.21.1",
+    "relevantSettings": "AutoCrit mode is restricted to jump timing; CritInfo exposes local condition context",
+    "sourceLinks": "https://github.com/CCBlueX/LiquidBounce/blob/main/src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/combat/criticals/ModuleCriticals.kt; https://github.com/CCBlueX/LiquidBounce/blob/main/src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/combat/criticals/modes/CriticalsJump.kt",
+    "researchNotes": "The inspected reference shows mode-based critical logic and gating. This client deliberately avoids packet-based critical spoofing and provides context indicators only. Verify local exact conditions against the 1.21.1 mapped implementation before treating as a complete vanilla truth table.",
+    "lastVerified": "2026-12-14"
+  },
+  {
+    "id": "attack-cooldown",
+    "mechanic": "Attack cooldown and attack-speed attribute",
+    "category": "Combat fundamentals",
+    "explanation": "Java melee attack strength recovers according to the attack-speed attribute. A client-side cooldown display is an estimate unless tied to the exact server rules and attack event; it is useful for consistent timing but cannot guarantee damage on a modded server.",
+    "minecraftVersion": "Java 1.21.1; server/mod dependent",
+    "relevantSettings": "AttackCooldown, CooldownTrack and WeaponAttributes",
+    "sourceLinks": "https://github.com/CCBlueX/LiquidBounce/blob/main/src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/combat/ModuleNoMissCooldown.kt",
+    "researchNotes": "Repository source is an architectural reference, not an authoritative vanilla specification. The current client exposes the local ATTACK_DAMAGE attribute, not a server-confirmed hit-strength value.",
+    "lastVerified": "2026-12-14"
+  },
+  {
+    "id": "shield-disable",
+    "mechanic": "Axe shield disable and shield state",
+    "category": "Axe and shield combat",
+    "explanation": "An axe attack can disable a blocking shield under the game's relevant combat conditions. The client's ShieldStatus and AxeTiming features report observed blocking and local timing; server outcome and shield disable duration can vary with version or server modifications.",
+    "minecraftVersion": "Java 1.21.1; server-dependent",
+    "relevantSettings": "AutoShieldDisable: target-only, range and cooldown; AxeTiming: cooldown and reach context; ShieldStatus: state display",
+    "sourceLinks": "https://www.youtube.com/watch?v=ttkeMY68JwU",
+    "researchNotes": "The video transcript explains a shield-stun sequence in the context of mace PvP; it does not constitute a measured universal disable-duration reference. No code copied.",
+    "lastVerified": "2026-12-14"
+  },
+  {
+    "id": "stun-slam",
+    "mechanic": "Stun slamming (axe-to-mace sequence)",
+    "category": "Mace combat",
+    "explanation": "Community-described stun slamming combines shield interaction with a rapid follow-up mace hit while managing fall distance and aim. It is a technique, not a guaranteed built-in mode; timing windows depend on shield state, ping, target movement, and server combat logic.",
+    "minecraftVersion": "Video dummy commands specify 1.21.4; client target 1.21.1 requires in-game verification",
+    "relevantSettings": "StunSlamTiming: observed axe window and target distance; FallDistance and MaceIndicators: local fall context; StunSlamAnalysis: event telemetry",
+    "sourceLinks": "https://www.youtube.com/watch?v=ttkeMY68JwU",
+    "researchNotes": "Page description and transcript accessed, not video watched. Transcript sections: 0:24 definition, 1:08 practice, 2:22 dummy commands, 3:21 timing technique. Its commands state 1.21.4 only, so do not copy them blindly to 1.21.1.",
+    "lastVerified": "2026-12-14"
+  },
+  {
+    "id": "wind-charge-launch",
+    "mechanic": "Wind charge launch and movement",
+    "category": "Wind-charge combat",
+    "explanation": "Wind charges produce an explosion impulse and can be used for self-launch or to move targets. Resulting motion depends on collision geometry and server behavior. The client reports inventory counts and observed velocity; it does not claim to predict exact launch vectors.",
+    "minecraftVersion": "Java 1.21.1; server-dependent",
+    "relevantSettings": "WindChargeAware: inventory and vertical velocity threshold; WindChargeTiming: target range; LaunchAnalysis: three-axis observed velocity",
+    "sourceLinks": "https://www.youtube.com/watch?v=8umTAgH356g",
+    "researchNotes": "That video page presents a beginner wind-charge/mace practice drill, but transcript appears to describe Pocket Edition. Treat it as a lead only, not Java SMP validation; video itself was not watched.",
+    "lastVerified": "2026-12-14"
+  },
+  {
+    "id": "mace-fall-damage",
+    "mechanic": "Mace smash and fall-distance context",
+    "category": "Mace combat",
+    "explanation": "Mace smash damage depends on qualifying fall distance and weapon enchantments such as Density or Breach. This client surfaces local fall distance and enchantment levels. DamageCalc reports ordinary held-weapon melee estimates only and does not currently model the complete mace smash formula.",
+    "minecraftVersion": "Java 1.21.1; server-dependent",
+    "relevantSettings": "MaceMechanics: enchantment details; FallDistance: local descent; MaceCrit and SmashInfo: readiness context; DamageCalc: explicitly approximate base melee value",
+    "sourceLinks": "https://www.youtube.com/watch?v=ttkeMY68JwU; https://www.youtube.com/watch?v=8umTAgH356g",
+    "researchNotes": "The first video transcript discusses shield stun and mace follow-up; the second describes mace/wind-charge practice but may concern Pocket Edition. These references are not used to derive numeric damage formulas.",
+    "lastVerified": "2026-12-14"
+  },
+  {
+    "id": "cobweb-trap",
+    "mechanic": "Cobweb and stunweb placement",
+    "category": "Cobweb combat",
+    "explanation": "A cobweb can obstruct entity movement when placed in a valid block position. Actual placement requires a reachable interactable face, a replaceable target block, available item and server acceptance. AutoStunweb checks target feet, a solid support block, range, cooldown and existing web state; failed attempts are not counted as successful traps.",
+    "minecraftVersion": "Java 1.21.1; server and protection-plugin dependent",
+    "relevantSettings": "AutoStunweb: range, cooldown, movement gate and hotbar selection; CobwebAssist: prediction distance and validity; CobwebInventory: total count, hotbar count and low-stock threshold",
+    "sourceLinks": "",
+    "researchNotes": "Placement assistance is client-side and uses the ordinary interaction manager. Anti-cheat, reach, line-of-sight and server region rules can reject placement. No claim of guaranteed stunweb success.",
+    "lastVerified": "2026-12-14"
+  },
+  {
+    "id": "mace-enchantments",
+    "mechanic": "Mace enchantment awareness",
+    "category": "Mace combat",
+    "explanation": "The client reads the held stack's Density, Breach and Wind Burst enchantment components through the active enchantment registry. It displays levels for awareness and does not claim an exact damage result against a target.",
+    "minecraftVersion": "Java 1.21.1",
+    "relevantSettings": "MaceMechanics, MaceEquipment and SmashInfo",
+    "sourceLinks": "https://github.com/CCBlueX/LiquidBounce; https://github.com/clickcrystals-development/ClickCrystals",
+    "researchNotes": "Repository links are implementation-architecture references and do not document mace balance. The enchantment registry is versioned; names and effects should be checked against the selected game version.",
+    "lastVerified": "2026-12-14"
+  },
+  {
+    "id": "armor-toughness",
+    "mechanic": "Armor points, toughness and protection",
+    "category": "Equipment",
+    "explanation": "The client reports equipped armor slots, a tier-based armor estimate and observed Protection enchantment levels. Vanilla damage mitigation also depends on incoming damage, toughness, enchantments, effects and server changes; the compact HUD is not a full damage simulator.",
+    "minecraftVersion": "Java 1.21.1; mod/server dependent",
+    "relevantSettings": "ArmorInfo, EquipmentInfo, EquipmentAwareness and TargetInfo",
+    "sourceLinks": "https://github.com/clickcrystals-development/ClickCrystals/blob/main/src/main/java/io/github/itzispyder/clickcrystals/gui/hud/positionable/ArmorPositionableHud.java",
+    "researchNotes": "The referenced source demonstrates armor item HUD rendering only. Client armor estimate is tier-based and approximate for unusual/custom items.",
+    "lastVerified": "2026-12-14"
+  },
+  {
+    "id": "target-selection",
+    "mechanic": "Target selection and identification",
+    "category": "Combat information",
+    "explanation": "The shared combat target is obtained by the target selector or a confirmed hit event; this allows target HUD and equipment panels to share a single entity reference. Out-of-view targets and unloaded entities are not inferred from hidden server state.",
+    "minecraftVersion": "Java 1.21.1",
+    "relevantSettings": "TargetSelect: selection mode, range and players-only; TargetHud: size, armor and distance; EquipmentAwareness: Protection summary",
+    "sourceLinks": "https://github.com/Lopata12958/PulseVisuals/blob/main/src/main/java/com/pulse/visuals/client/visual/TargetHUD.java",
+    "researchNotes": "Inspected implementation updates a crosshair-selected living target on a short tick interval, then exposes name, health, armor and distance. This project shares target state and does not use a hidden-information source.",
+    "lastVerified": "2026-12-14"
+  },
+  {
+    "id": "reach-and-range",
+    "mechanic": "Client-observed range versus server reach",
+    "category": "Attributes and range",
+    "explanation": "The client reports the measured distance to the selected target and configured analysis range. It does not increase or spoof interaction reach. Actual hit acceptance is determined by the server and can differ due to version, attributes, latency and server configuration.",
+    "minecraftVersion": "Java 1.21.1; server-dependent",
+    "relevantSettings": "ReachInspector: observation only; RangeInfo: configured scan range; Positioning: distance/elevation",
+    "sourceLinks": "https://github.com/Lopata12958/PulseVisuals/blob/main/src/main/java/com/pulse/visuals/client/visual/TargetHUD.java",
+    "researchNotes": "The reference source measures client-side target distance. No reach extension is implemented. Do not interpret these numbers as proof that a hit can be registered.",
+    "lastVerified": "2026-12-14"
+  },
+  {
+    "id": "attack-attributes",
+    "mechanic": "Weapon attack attributes",
+    "category": "Attributes and range",
+    "explanation": "WeaponAttributes displays the local ATTACK_DAMAGE attribute and held-item name. AttributeInspect adds armor/toughness estimates. Server-side modifiers, effects and custom item components may alter actual combat results.",
+    "minecraftVersion": "Java 1.21.1",
+    "relevantSettings": "WeaponAttributes: local attack attribute; AttributeInspect: attack/armor/toughness; DamageCalc: estimated base melee only",
+    "sourceLinks": "",
+    "researchNotes": "Attribute reading is client-observed. Damage estimate is not a combat simulator and excludes many conditional modifiers.",
+    "lastVerified": "2026-12-14"
+  },
+  {
+    "id": "potion-expiry",
+    "mechanic": "Potion effect timers and expiration warnings",
+    "category": "Potion management",
+    "explanation": "Active player effects are sampled from the local entity and presented with remaining ticks. Warnings fire once when an effect crosses the configured threshold; expiry is detected when it disappears from the local effect collection. Effect duration updates and server packets may arrive on tick boundaries.",
+    "minecraftVersion": "Java 1.21.1",
+    "relevantSettings": "PotionWarnings has independent thresholds for Strength, Speed, Resistance, Fire Resistance, Regeneration, Absorption and a fallback. PotionTimer supports sorting, visibility and per-key warning overrides.",
+    "sourceLinks": "https://github.com/CCBlueX/LiquidBounce/blob/main/src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/render/potionfx/ModulePotionFX.kt",
+    "researchNotes": "The reference is a potion-effects rendering implementation, not a warning timing specification. This client does not infer effects on other players unless exposed by client-visible game state.",
+    "lastVerified": "2026-12-14"
+  },
+  {
+    "id": "ender-pearl-stock",
+    "mechanic": "Ender pearl inventory awareness",
+    "category": "Projectiles and utility",
+    "explanation": "PearlAssist counts pearls in inventory and shows target distance as a situational cue. It does not aim or throw pearls automatically. Travel trajectory, cooldown and collision depend on the game and server.",
+    "minecraftVersion": "Java 1.21.1; server-dependent",
+    "relevantSettings": "PearlAssist: scan range and threshold; ProjectileInfo: pearl and wind-charge stock",
+    "sourceLinks": "",
+    "researchNotes": "Inventory count is a direct client-side observation; no trajectory or teleport outcome is predicted.",
+    "lastVerified": "2026-12-14"
+  },
+  {
+    "id": "knockback-observation",
+    "mechanic": "Observed target knockback velocity",
+    "category": "Combat analysis",
+    "explanation": "KnockbackInfo and TargetMovement display the current client-observed velocity vector or magnitude. This is an observation after client synchronization, not a prediction of server knockback strength or a hidden resistance value.",
+    "minecraftVersion": "Java 1.21.1; server-dependent",
+    "relevantSettings": "KnockbackInfo: scan range and detail; TargetMovement: scan range and detail",
+    "sourceLinks": "",
+    "researchNotes": "Network interpolation and server modifications can make the client-visible velocity differ from the authoritative simulation.",
+    "lastVerified": "2026-12-14"
+  },
+  {
+    "id": "training-telemetry",
+    "mechanic": "Practice timing, accuracy and consistency",
+    "category": "Training",
+    "explanation": "Training sessions record hit/miss changes from CombatState and derive attempts, success ratio, average event spacing and consistency. These are session telemetry metrics, not an AI evaluation of aim quality or server-confirmed training outcomes.",
+    "minecraftVersion": "Client-side telemetry",
+    "relevantSettings": "KitScreen starts/stops scenario sessions; MaceTraining exposes hits and best combo; StunwebAnalysis and StunSlamAnalysis expose counted events.",
+    "sourceLinks": "https://www.youtube.com/watch?v=ttkeMY68JwU",
+    "researchNotes": "Voyeo's page description includes a practice dummy and its transcript outlines a practice segment. Video was not watched. This project stores kit item IDs; it cannot grant or apply kits on a server.",
+    "lastVerified": "2026-12-14"
+  },
+  {
+    "id": "hud-target-design",
+    "mechanic": "Compact target HUD design",
+    "category": "Interface",
+    "explanation": "A useful target panel should present name, current health, armor/equipment and distance without covering the crosshair. This project shares one CombatState target and uses registered, movable HUD elements.",
+    "minecraftVersion": "Client UI pattern",
+    "relevantSettings": "TargetHud: width, height, accent, armor and distance options; HudEditor: move, scale and visibility.",
+    "sourceLinks": "https://github.com/Lopata12958/PulseVisuals/blob/main/src/main/java/com/pulse/visuals/client/visual/TargetHUD.java; https://github.com/clickcrystals-development/ClickCrystals/blob/main/src/main/java/io/github/itzispyder/clickcrystals/gui/hud/positionable/ArmorPositionableHud.java",
+    "researchNotes": "The inspected sources demonstrate target data selection and independent HUD positioning. No source assets or implementation code copied.",
+    "lastVerified": "2026-12-14"
+  }
+]

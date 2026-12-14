@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "pvpclient",
+  "version": "${version}",
+  "name": "PvPClient",
+  "description": "Premium client-side SMP PvP client for Fabric: combat modules, potion warnings, target HUD, ClickGUI, HUD editor, PvP knowledge library, kits and training.",
+  "authors": ["PvPClient"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.pvpclient.PvPClient"]
+  },
+  "mixins": [],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=21"
+  },
+  "suggests": {},
+  "custom": {
+    "pvpclient": {
+      "minecraft": "${minecraft_version}",
+      "fabricApi": "${fabric_api_version}"
+    }
+  }
+}

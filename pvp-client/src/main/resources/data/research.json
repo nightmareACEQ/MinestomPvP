@@ -1,0 +1,69 @@
+{
+  "repos": [
+    {
+      "name": "LiquidBounce",
+      "url": "https://github.com/CCBlueX/LiquidBounce",
+      "purpose": "Fabric client utility project with combat critical-hit, sprint, cooldown, HUD and configuration implementations.",
+      "relevantFiles": "src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/combat/criticals/ModuleCriticals.kt; src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/combat/criticals/modes/CriticalsJump.kt; src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/movement/ModuleSprint.kt; src-theme/src/routes/hud/elements/targethud/TargetHud.svelte",
+      "mechanics": "Mode-driven critical-hit behavior, attack/sprint event handling, sprint eligibility and target HUD presentation. These are architectural references only; no implementation code is copied.",
+      "license": "GPL-3.0",
+      "minecraftVersions": "The current main branch declares 26.2 through <26.4 in gradle.properties; not a 1.21.1 source compatibility target.",
+      "maintained": true,
+      "lastPush": "2026-12-13",
+      "whatToLearn": "Inspect event-driven module boundaries, configurable mode groups, conditions that gate criticals, and separating HUD presentation from feature logic. GPL-3.0 applies to that repository; this client does not copy its code."
+    },
+    {
+      "name": "ClickCrystals",
+      "url": "https://github.com/clickcrystals-development/ClickCrystals",
+      "purpose": "Fabric crystal-PvP assistance project with reusable HUD and rendering architecture.",
+      "relevantFiles": "src/main/java/io/github/itzispyder/clickcrystals/gui/hud/positionable/ArmorPositionableHud.java; src/main/java/io/github/itzispyder/clickcrystals/gui/hud/fixed/EntityIndicatorHud.java; src/main/java/io/github/itzispyder/clickcrystals/gui/hud/Hud.java",
+      "mechanics": "Positionable armor HUD layout, gated HUD rendering and entity-indicator visualization/simulation. Not a general SMP mechanics authority.",
+      "license": "MIT",
+      "minecraftVersions": "Current main branch declares Minecraft 26.2, Fabric Loader 0.19.3 and Fabric API 0.154.2+26.2.",
+      "maintained": true,
+      "lastPush": "2026-09-02",
+      "whatToLearn": "Use small independently positioned HUD components, explicit render gating and a simulation/render separation for indicators. Source was inspected through GitHub Contents API; no code copied."
+    },
+    {
+      "name": "PulseVisuals",
+      "url": "https://github.com/Lopata12958/PulseVisuals",
+      "purpose": "Fabric PvP visual effects mod with target HUD, damage number and trajectory-oriented visuals.",
+      "relevantFiles": "src/main/java/com/pulse/visuals/client/visual/TargetHUD.java",
+      "mechanics": "Target acquisition from the crosshair entity hit result, cached for a short interval, followed by health, armor, name and distance presentation.",
+      "license": "MIT",
+      "minecraftVersions": "Minecraft 1.21.4, Fabric Loader 0.16.9 and Fabric API 0.110.0+1.21.4, from gradle.properties.",
+      "maintained": false,
+      "lastPush": "2025-12-08",
+      "whatToLearn": "Avoid doing an expensive target update every render frame; keep simple target cache/update boundaries and separate target selection from HUD rendering. Maintenance status is conservative: no newer push was found in the checked repository metadata."
+    }
+  ],
+  "videos": [
+    {
+      "title": "How to Stun Slam Consistently in Minecraft (Secret Technique)",
+      "channel": "Voyeo",
+      "url": "https://www.youtube.com/watch?v=ttkeMY68JwU",
+      "topic": "Mace PvP, stun slamming and shield interaction",
+      "summary": "Page description and transcript describe repeated shield stun/slam practice, a two-input axe/mace sequence, a Carpet practice dummy, and higher-speed variations. Transcript was accessed; the video itself was not watched.",
+      "mechanics": "Shield stun sequence; axe-to-mace timing; deliberate practice against a shield-holding target; aim and timing; source says its dummy commands target Minecraft 1.21.4 only.",
+      "timestamps": "0:00 intro; 0:24 stun slam definition; 1:08 practice setup; 2:22 commands; 3:21 timing technique; 4:08 tips; 5:04 outro"
+    },
+    {
+      "title": "Sword Advanced Tips & Strategies",
+      "channel": "Only_A_Squid",
+      "url": "https://www.youtube.com/watch?v=bx2PfMev28w",
+      "topic": "Sword combos, sprint resets and S-tapping",
+      "summary": "Page description and transcript cover two strafe patterns and coordinating S-taps with hits. Transcript was accessed; the video itself was not watched. The video is from 2021 and discusses 1.9 combat, so treat its advice as general technique rather than current SMP-specific validation.",
+      "mechanics": "Brief backward input around a hit to reset sprint; diagonal movement/strafe patterns; the transcript explicitly notes timing and aim matter.",
+      "timestamps": "0:00 intro; 0:27 recommendations; 0:51 sprint resetting; 1:18 first method; 2:06 second method; 2:53 outro"
+    },
+    {
+      "title": "INSANE Mace Practice Tutorial with Wind Charge Combo!",
+      "channel": "GAMER SMARTNESS",
+      "url": "https://www.youtube.com/watch?v=8umTAgH356g",
+      "topic": "Mace and wind-charge practice",
+      "summary": "The page description presents beginner flat-world practice for the mace plus wind charge. The fetched transcript is primarily Hindi and describes using a wind charge for lift followed by aiming a mace attack; it also appears to discuss Pocket Edition. The video itself was not watched, and it is not evidence for Java SMP mechanics.",
+      "mechanics": "Basic wind-charge launch and mace timing drill; platform/version details are uncertain from the page and should be verified before applying to Java 1.21.1.",
+      "timestamps": "No timestamps were provided in the page description."
+    }
+  ]
+}

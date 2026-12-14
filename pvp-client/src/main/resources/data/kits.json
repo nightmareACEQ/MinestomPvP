@@ -1,0 +1,61 @@
+[
+  {
+    "name": "Netherite SMP",
+    "description": "Reference loadout: Netherite armor, sword/axe, shield, cobwebs, charges, pearls, potions and mace. Enchantment levels are not encoded by this item-ID-only schema.",
+    "items": {
+      "minecraft:netherite_helmet": 1,
+      "minecraft:netherite_chestplate": 1,
+      "minecraft:netherite_leggings": 1,
+      "minecraft:netherite_boots": 1,
+      "minecraft:netherite_sword": 1,
+      "minecraft:netherite_axe": 1,
+      "minecraft:shield": 1,
+      "minecraft:cobweb": 16,
+      "minecraft:wind_charge": 16,
+      "minecraft:ender_pearl": 16,
+      "minecraft:potion": 7,
+      "minecraft:mace": 1
+    }
+  },
+  {
+    "name": "Diamond Practice",
+    "description": "Diamond armor and general practice supplies. Enchantment levels are not encoded by this item-ID-only schema.",
+    "items": {
+      "minecraft:diamond_helmet": 1,
+      "minecraft:diamond_chestplate": 1,
+      "minecraft:diamond_leggings": 1,
+      "minecraft:diamond_boots": 1,
+      "minecraft:diamond_sword": 1,
+      "minecraft:diamond_axe": 1,
+      "minecraft:shield": 1,
+      "minecraft:cobweb": 8,
+      "minecraft:wind_charge": 8,
+      "minecraft:ender_pearl": 8,
+      "minecraft:mace": 1
+    }
+  },
+  {
+    "name": "Stunweb Drill",
+    "description": "Cobweb-heavy practice inventory with utility and shield tools.",
+    "items": {
+      "minecraft:netherite_sword": 1,
+      "minecraft:netherite_axe": 1,
+      "minecraft:shield": 1,
+      "minecraft:cobweb": 32,
+      "minecraft:wind_charge": 8,
+      "minecraft:ender_pearl": 4
+    }
+  },
+  {
+    "name": "Mace & Wind Charge",
+    "description": "Training scenario reference for mace, wind-charge launch and shield stun practice.",
+    "items": {
+      "minecraft:mace": 1,
+      "minecraft:wind_charge": 32,
+      "minecraft:shield": 1,
+      "minecraft:netherite_axe": 1,
+      "minecraft:ender_pearl": 4,
+      "minecraft:healing_potion": 2
+    }
+  }
+]
