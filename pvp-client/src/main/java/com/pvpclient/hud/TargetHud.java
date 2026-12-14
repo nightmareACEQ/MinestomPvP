@@ -38,7 +38,7 @@ public class TargetHud extends HudElement {
             return;
         }
 
-        int width = (int) (module.width().getValue() * getScale());
+        int width = (int) (module.getWidth().getValue() * getScale());
         int height = (int) (module.getHeight().getValue() * getScale());
         setSize(width, height);
 
@@ -61,7 +61,7 @@ public class TargetHud extends HudElement {
             context.fill(barX, barY, barX + fillWidth, barY + barHeight, healthColor);
         }
         String healthText = String.format("%.1f", target.getHealth());
-        RenderUtil.drawText(context, textRenderer, healthText, barX + barWidth - textRenderer.width(healthText), barY - 8, theme.getTextSecondary());
+        RenderUtil.drawText(context, textRenderer, healthText, barX + barWidth - textRenderer.getWidth(healthText), barY - 8, theme.getTextSecondary());
 
         int armorY = barY + barHeight + 5;
         if (module.showArmor()) {

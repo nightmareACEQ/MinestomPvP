@@ -35,7 +35,7 @@ public final class HudManager {
 
     public static void render(GuiGraphics context, float tickDelta) {
         Minecraft client = Minecraft.getInstance();
-        if (client.player == null || client.level == null) {
+        if (client.player == null || client.world == null) {
             return;
         }
         if (client.currentScreen != null && !(client.currentScreen instanceof com.pvpclient.gui.HudEditorScreen)) {

@@ -36,7 +36,7 @@ public class TargetSelectModule extends Module {
 
     @Override
     protected void onTick(Minecraft client) {
-        if (client.player == null || client.level == null) {
+        if (client.player == null || client.world == null) {
             CombatState.get().setTarget(null);
             return;
         }

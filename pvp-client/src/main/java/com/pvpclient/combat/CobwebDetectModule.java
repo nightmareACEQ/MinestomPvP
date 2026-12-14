@@ -30,7 +30,7 @@ public class CobwebDetectModule extends Module {
     @Override
     protected void onTick(Minecraft client) {
         LivingEntity target = CombatState.get().getTarget();
-        boolean trapped = target != null && client.level != null && CombatUtil.isInCobweb(client.level, target);
+        boolean trapped = target != null && client.world != null && CombatUtil.isInCobweb(client.world, target);
         if (trapped && !wasTrapped) {
             trapsDetected++;
             trappedSinceMs = System.currentTimeMillis();

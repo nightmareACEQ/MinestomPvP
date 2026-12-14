@@ -31,18 +31,18 @@ public class CobwebAssistModule extends Module {
     protected void onTick(Minecraft client) {
         LocalPlayer player = client.player;
         LivingEntity target = CombatState.get().getTarget();
-        if (player == null || client.level == null || target == null) {
+        if (player == null || client.world == null || target == null) {
             bestBlock = null;
             valid = false;
             return;
         }
-        var velocity = target.getDeltaMovement();
+        var velocity = target.getVelocity();
         double predictedX = target.getX() + velocity.x * predictBlocks.getValue();
         double predictedZ = target.getZ() + velocity.z * predictBlocks.getValue();
-        bestBlock = new BlockPos((int) Math.floor(predictedX), target.blockPosition().getY(), (int) Math.floor(predictedZ));
-        valid = client.level.getBlockState(bestBlock).isAir()
-                && client.level.getBlockState(bestBlock.down()).isSolidBlock(client.level, bestBlock.down())
-                && bestBlock.getSquaredDistance(player.blockPosition()) <= 36;
+        bestBlock = new BlockPos((int) Math.floor(predictedX), target.getBlockPos().getY(), (int) Math.floor(predictedZ));
+        valid = client.world.getBlockState(bestBlock).isAir()
+                && client.world.getBlockState(bestBlock.down()).isSolidBlock(client.world, bestBlock.down())
+                && bestBlock.getSquaredDistance(player.getBlockPos()) <= 36;
     }
 
     public BlockPos getBestBlock() {

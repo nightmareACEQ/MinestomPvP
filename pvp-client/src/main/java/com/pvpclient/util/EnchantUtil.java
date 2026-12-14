@@ -22,10 +22,10 @@ public final class EnchantUtil {
             return 0;
         }
         Minecraft client = Minecraft.getInstance();
-        if (client.level == null) {
+        if (client.world == null) {
             return 0;
         }
-        var entry = client.level.getRegistryManager().get(Registries.ENCHANTMENT).getEntry(key);
+        var entry = client.world.getRegistryManager().get(Registries.ENCHANTMENT).getEntry(key);
         if (entry.isEmpty()) {
             return 0;
         }
@@ -78,9 +78,9 @@ public final class EnchantUtil {
 
     public static Holder<Enchantment> entry(ResourceKey<Enchantment> key) {
         Minecraft client = Minecraft.getInstance();
-        if (client.level == null) {
+        if (client.world == null) {
             return null;
         }
-        return client.level.getRegistryManager().get(Registries.ENCHANTMENT).getEntry(key).orElse(null);
+        return client.world.getRegistryManager().get(Registries.ENCHANTMENT).getEntry(key).orElse(null);
     }
 }

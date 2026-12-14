@@ -41,7 +41,7 @@ public class CritInfoModule extends Module {
             return;
         }
         fallDistance = CombatState.get().getFallDistance();
-        cooldown = player.getAttackStrengthScale(0.5f);
+        cooldown = player.getAttackCooldownProgress(0.5f);
         critReady = CombatUtil.canCrit(player, fallDistance) && cooldown >= 0.9f;
     }
 

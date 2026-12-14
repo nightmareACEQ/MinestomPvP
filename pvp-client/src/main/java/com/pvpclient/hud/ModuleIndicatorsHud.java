@@ -43,12 +43,12 @@ public class ModuleIndicatorsHud extends HudElement {
                 enabled.add(candidate);
             }
         }
-        enabled.sort(Comparator.comparingInt(candidate -> -textRenderer.width(candidate.getName())));
+        enabled.sort(Comparator.comparingInt(candidate -> -textRenderer.getWidth(candidate.getName())));
 
         int lineHeight = (int) (9 * getScale()) + 3;
         int width = 0;
         for (Module candidate : enabled) {
-            width = Math.max(width, textRenderer.width(candidate.getName()) + 12);
+            width = Math.max(width, textRenderer.getWidth(candidate.getName()) + 12);
         }
         int height = enabled.size() * lineHeight + 4;
         setSize(width, height);

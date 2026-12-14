@@ -37,7 +37,7 @@ public class NotificationsHud extends HudElement {
         int lineHeight = 18;
         int width = 0;
         for (NotificationsModule.Notification notification : notifications) {
-            width = Math.max(width, textRenderer.width(notification.title() + ": " + notification.message()) + 16);
+            width = Math.max(width, textRenderer.getWidth(notification.title() + ": " + notification.message()) + 16);
         }
         int height = notifications.size() * lineHeight + 4;
         setSize(width, height);

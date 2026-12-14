@@ -37,7 +37,7 @@ public class PlayerHealthHud extends HudElement {
         String absorption = player.getAbsorptionAmount() > 0 ? String.format("  +%.1f Abs", player.getAbsorptionAmount()) : "";
         String armor = String.format("  Armor %d", player.getArmor());
         String label = health + absorption + armor;
-        int width = textRenderer.width(label) + 12;
+        int width = textRenderer.getWidth(label) + 12;
         int height = 14;
         setSize(width, height);
 

@@ -25,7 +25,7 @@ public final class HudEditorScreen extends Screen {
         RenderUtil.drawText(context, textRenderer, "Right-click toggle · R reset · Esc close", 20, 32, theme.getTextSecondary());
         for (HudElement element : HudManager.getElements()) {
             if (!element.isVisible()) continue;
-            int w = Math.max(32, element.width()); int h = Math.max(16, element.getHeight());
+            int w = Math.max(32, element.getWidth()); int h = Math.max(16, element.getHeight());
             int color = element == selected ? theme.getAccentPrimary() : 0xA0FFFFFF;
             context.fill(element.getX() - 2, element.getY() - 2, element.getX() + w + 2, element.getY() + h + 2, 0x25000000);
             context.fill(element.getX() - 1, element.getY() - 1, element.getX() + w + 1, element.getY(), color);

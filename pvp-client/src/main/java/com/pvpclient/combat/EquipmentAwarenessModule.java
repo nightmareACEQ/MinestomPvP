@@ -51,7 +51,7 @@ public class EquipmentAwarenessModule extends Module {
             builder.append(" Prot ").append(totalProtection);
         }
         builder.append(" Dur ").append(totalDurability);
-        ItemStack held = target.getMainHandItem();
+        ItemStack held = target.getMainHandStack();
         if (!held.isEmpty()) {
             builder.append(" | ").append(held.getName().getString());
         }

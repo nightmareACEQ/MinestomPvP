@@ -52,7 +52,7 @@ public class WeaponSelectModule extends Module {
         int bestSlot = -1;
         double bestDamage = -1.0;
         for (int i = 0; i < 9; i++) {
-            ItemStack stack = player.getInventory().getItem(i);
+            ItemStack stack = player.getInventory().getStack(i);
             if (stack.isEmpty() || !isWeapon(stack)) {
                 continue;
             }
@@ -87,7 +87,7 @@ public class WeaponSelectModule extends Module {
 
     @Override public String getStatusText() {
         var player = Minecraft.getInstance().player;
-        return player == null ? "Waiting for player" : "Held " + player.getMainHandItem().getName().getString() + " · " + prefer.getValue();
+        return player == null ? "Waiting for player" : "Held " + player.getMainHandStack().getName().getString() + " · " + prefer.getValue();
     }
 
     private double estimateDamage(ItemStack stack) {

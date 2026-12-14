@@ -46,7 +46,7 @@ public class AutoCritModule extends Module {
     @Override
     protected void onTick(Minecraft client) {
         LocalPlayer player = client.player;
-        if (player == null || client.level == null) return;
+        if (player == null || client.world == null) return;
         if (queuedTarget == null) return;
         if (!isEnabled() || queuedTarget.isRemoved() || queuedTarget.getHealth() <= 0
                 || queuedTarget.distanceTo(player) > 4.5 || System.currentTimeMillis() - queuedSinceMs > 1800) {
@@ -56,7 +56,7 @@ public class AutoCritModule extends Module {
         }
         float fallDistance = CombatState.get().getFallDistance();
         if (CombatUtil.canCrit(player, fallDistance) && fallDistance >= minFall.getValue()
-                && player.getAttackStrengthScale(0.5f) >= cooldownThreshold.getValue()) {
+                && player.getAttackCooldownProgress(0.5f) >= cooldownThreshold.getValue()) {
             LivingEntity target = queuedTarget;
             queuedTarget = null;
             replayingAttack = true;
@@ -73,10 +73,10 @@ public class AutoCritModule extends Module {
     /** Returns true only when the vanilla attack should be delayed for a jump. */
     public boolean onAttackAttempt(Minecraft client, LivingEntity target) {
         LocalPlayer player = client.player;
-        if (!isEnabled() || replayingAttack || player == null || target == null || client.level == null) return false;
+        if (!isEnabled() || replayingAttack || player == null || target == null || client.world == null) return false;
         if (onlyWithSword.getValue() && !isCritWeapon(player)) return false;
         if (requireTarget.getValue() && target.distanceTo(player) > 4.5) return false;
-        if (player.getAttackStrengthScale(0.5f) < cooldownThreshold.getValue()) return false;
+        if (player.getAttackCooldownProgress(0.5f) < cooldownThreshold.getValue()) return false;
         if ((mode.is("Jump") || mode.is("Hybrid")) && player.isOnGround()) {
             queuedTarget = target;
             queuedSinceMs = System.currentTimeMillis();
@@ -111,7 +111,7 @@ public class AutoCritModule extends Module {
     }
 
     private boolean isCritWeapon(LocalPlayer player) {
-        var item = player.getMainHandItem().getItem();
+        var item = player.getMainHandStack().getItem();
         return item == net.minecraft.world.item.Items.NETHERITE_SWORD
                 || item == net.minecraft.world.item.Items.DIAMOND_SWORD
                 || item == net.minecraft.world.item.Items.IRON_SWORD

@@ -1,6 +1,5 @@
 package com.pvpclient.util;
 
-import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -72,7 +71,7 @@ public final class RenderUtil {
     }
 
     public static void drawCenteredText(GuiGraphics context, Font textRenderer, String text, int centerX, int y, int color) {
-        int width = textRenderer.width(text);
+        int width = textRenderer.getWidth(text);
         context.drawText(textRenderer, text, centerX - width / 2, y, color, true);
     }
 
@@ -81,7 +80,13 @@ public final class RenderUtil {
     }
 
     public static String keyName(int keyCode) {
-        if (keyCode == -1) return "None";
-        return InputConstants.getKey(keyCode, 0).getDisplayName().getString();
+        if (keyCode == org.lwjgl.glfw.GLFW.GLFW_KEY_UNKNOWN) {
+            return "None";
+        }
+        String name = org.lwjgl.glfw.GLFW.glfwGetKeyName(keyCode, 0);
+        if (name == null) {
+            return "Key " + keyCode;
+        }
+        return name.toUpperCase();
     }
 }

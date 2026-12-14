@@ -96,7 +96,7 @@ public final class CombatState {
                 targetBlockStartMs = System.currentTimeMillis();
             }
             targetWasBlocking = blocking;
-            boolean trapped = CombatUtil.isInCobweb(client.level, target);
+            boolean trapped = CombatUtil.isInCobweb(client.world, target);
             if (trapped && !targetTrapped) {
                 targetTrapStartMs = System.currentTimeMillis();
             }

@@ -63,7 +63,7 @@ public abstract class HudElement {
         this.visible = visible;
     }
 
-    public int width() {
+    public int getWidth() {
         return width;
     }
 

@@ -34,7 +34,7 @@ public class SwordAnalysisModule extends Module {
         if (player == null) {
             return;
         }
-        ItemStack held = player.getMainHandItem();
+        ItemStack held = player.getMainHandStack();
         holdingSword = !held.isEmpty() && held.getItem().toString().contains("sword");
         if (!holdingSword) {
             return;

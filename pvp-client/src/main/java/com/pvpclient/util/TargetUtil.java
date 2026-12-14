@@ -20,10 +20,10 @@ public final class TargetUtil {
 
     public static LivingEntity findTarget(Minecraft client, String mode, double range, double fovDegrees, boolean requireLineOfSight) {
         LocalPlayer player = client.player;
-        if (player == null || client.level == null) {
+        if (player == null || client.world == null) {
             return null;
         }
-        return client.level.players().stream()
+        return client.world.getPlayers().stream()
                 .filter(candidate -> candidate != player)
                 .filter(candidate -> CombatUtil.isValidTarget(client, candidate))
                 .filter(candidate -> candidate.distanceTo(player) <= range)
@@ -46,32 +46,32 @@ public final class TargetUtil {
         if (fovDegrees >= 180.0) {
             return true;
         }
-        Vec3 look = player.getLookAngle();
-        Vec3 to = candidate.getEyePosition().subtract(player.getEyePosition()).normalize();
-        double dot = Mth.clamp(look.dot(to), -1.0, 1.0);
+        Vec3 look = player.getRotationVec(1.0f);
+        Vec3 to = candidate.getEyePos().subtract(player.getEyePos()).normalize();
+        double dot = Mth.clamp(look.dotProduct(to), -1.0, 1.0);
         double angle = Math.toDegrees(Math.acos(dot));
         return angle <= fovDegrees / 2.0;
     }
 
     public static double angleTo(LocalPlayer player, Entity candidate) {
-        Vec3 look = player.getLookAngle();
-        Vec3 to = candidate.getEyePosition().subtract(player.getEyePosition()).normalize();
-        double dot = Mth.clamp(look.dot(to), -1.0, 1.0);
+        Vec3 look = player.getRotationVec(1.0f);
+        Vec3 to = candidate.getEyePos().subtract(player.getEyePos()).normalize();
+        double dot = Mth.clamp(look.dotProduct(to), -1.0, 1.0);
         return Math.toDegrees(Math.acos(dot));
     }
 
     public static boolean hasLineOfSight(LocalPlayer player, Entity candidate) {
-        Vec3 eye = player.getEyePosition();
-        Vec3 target = candidate.getEyePosition();
-        var raycast = player.level.clip(new net.minecraft.world.level.ClipContext(
-                eye, target, net.minecraft.world.level.ClipContext.Block.COLLIDER,
-                net.minecraft.world.level.ClipContext.Fluid.NONE, player));
-        return raycast.getType() == net.minecraft.world.phys.HitResult.Type.MISS
-                || raycast.getLocation().distanceTo(target) < 1.0;
+        Vec3 eye = player.getEyePos();
+        Vec3 target = candidate.getEyePos();
+        var raycast = player.getWorld().raycast(new net.minecraft.world.RaycastContext(
+                eye, target, net.minecraft.world.RaycastContext.ShapeType.COLLIDER,
+                net.minecraft.world.RaycastContext.FluidHandling.NONE, player));
+        return raycast.getType() == net.minecraft.util.hit.HitResult.Type.MISS
+                || raycast.getPos().distanceTo(target) < 1.0;
     }
 
     public static LivingEntity crosshairTarget(Minecraft client) {
-        if (client.crosshairTarget instanceof net.minecraft.world.phys.EntityHitResult entityHit) {
+        if (client.crosshairTarget instanceof net.minecraft.util.hit.EntityHitResult entityHit) {
             if (entityHit.getEntity() instanceof LivingEntity living && CombatUtil.isValidTarget(client, living)) {
                 return living;
             }

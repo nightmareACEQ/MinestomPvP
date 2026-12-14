@@ -51,10 +51,10 @@ public class AutoShieldDisableModule extends Module {
             }
             return;
         }
-        if (requireCooldown.getValue() && player.getAttackStrengthScale(0.5f) < 0.9f) {
+        if (requireCooldown.getValue() && player.getAttackCooldownProgress(0.5f) < 0.9f) {
             return;
         }
-        if (isAxe(player.getMainHandItem())) {
+        if (isAxe(player.getMainHandStack())) {
             return;
         }
         int axeSlot = findAxe(player);
@@ -71,7 +71,7 @@ public class AutoShieldDisableModule extends Module {
 
     private int findAxe(LocalPlayer player) {
         for (int i = 0; i < 9; i++) {
-            ItemStack stack = player.getInventory().getItem(i);
+            ItemStack stack = player.getInventory().getStack(i);
             if (stack.isOf(Items.NETHERITE_AXE) || stack.isOf(Items.DIAMOND_AXE)
                     || stack.isOf(Items.IRON_AXE) || stack.isOf(Items.STONE_AXE)) {
                 return i;

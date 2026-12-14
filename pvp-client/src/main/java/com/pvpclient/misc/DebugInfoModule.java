@@ -12,9 +12,9 @@ public final class DebugInfoModule extends Module {
     private String summary = "No world";
     public DebugInfoModule() { super("DebugInfo", "Compact diagnostics for client and module state", ModuleCategory.MISC); }
     @Override protected void onTick(Minecraft client) {
-        if (client.player == null || client.level == null) { summary = "No world"; return; }
+        if (client.player == null || client.world == null) { summary = "No world"; return; }
         int count = PvPClient.getInstance() == null ? 0 : PvPClient.getInstance().getModuleManager().getModules().size();
-        summary = "Dimension " + client.level.getRegistryKey().getValue() + " · modules " + count;
+        summary = "Dimension " + client.world.getRegistryKey().getValue() + " · modules " + count;
         if (showCoordinates.getValue()) summary += String.format(" · %.1f %.1f %.1f", client.player.getX(), client.player.getY(), client.player.getZ());
     }
     public String summary() { return summary; }

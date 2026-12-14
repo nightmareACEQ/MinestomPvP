@@ -32,10 +32,10 @@ public class StunwebTimingModule extends Module {
             goodTiming = false;
             return;
         }
-        targetSpeed = target.getDeltaMovement().length();
+        targetSpeed = target.getVelocity().length();
         distanceToFeet = target.distanceTo(client.player);
         double predictedDistance = distanceToFeet - targetSpeed * predictSeconds.getValue();
-        boolean trapped = CombatUtil.isInCobweb(client.level, target);
+        boolean trapped = CombatUtil.isInCobweb(client.world, target);
         goodTiming = predictedDistance <= 4.0 && !trapped;
         estimatedTrapMs = trapped ? CombatState.get().getTargetTrapDurationMs() : 0;
     }
